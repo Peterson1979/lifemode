@@ -540,14 +540,31 @@ test('8. Featured Guides Management Service: Lists existing guides and parses sc
     assert.ok(g.slug.length > 0);
     assert.ok(g.frontmatter.title.length > 0);
     assert.ok(
-      ['food-kitchen', 'cleaning-laundry', 'home-maintenance', 'storage-organization', 'everyday-how-to'].includes(
+      [
+        'food-kitchen',
+        'home-garden',
+        'health-wellness',
+        'beauty-personal-care',
+        'travel',
+        'everyday-essentials',
+        'money-personal-finance',
+        'pets-pet-care',
+        'deals-coupons',
+        'cleaning-laundry',
+        'home-maintenance',
+        'storage-organization',
+        'everyday-how-to',
+      ].includes(
         g.frontmatter.category
       ),
       `Category "${g.frontmatter.category}" must be a valid Guide category`
     );
-    assert.ok(g.frontmatter.quickSummary.length > 0);
-    assert.ok(g.frontmatter.publishedDate.length >= 10);
-    assert.ok(g.frontmatter.updatedDate.length >= 10);
+    const summary = g.frontmatter.quickSummary || (g.frontmatter as any).description || '';
+    assert.ok(summary.length > 0);
+    const pubDate = g.frontmatter.publishedDate || (g.frontmatter as any).pubDate || '';
+    assert.ok(pubDate.length >= 10);
+    const updDate = g.frontmatter.updatedDate || pubDate;
+    assert.ok(updDate.length >= 10);
   }
 });
 

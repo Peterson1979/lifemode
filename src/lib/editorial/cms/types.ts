@@ -2,13 +2,23 @@ export type GuideCategory =
   | 'food-kitchen'
   | 'home-garden'
   | 'health-wellness'
-  | 'fitness-active-living';
+  | 'beauty-personal-care'
+  | 'travel'
+  | 'everyday-essentials'
+  | 'money-personal-finance'
+  | 'pets-pet-care'
+  | 'deals-coupons';
 
 export const VALID_GUIDE_CATEGORIES: GuideCategory[] = [
   'food-kitchen',
   'home-garden',
   'health-wellness',
-  'fitness-active-living',
+  'beauty-personal-care',
+  'travel',
+  'everyday-essentials',
+  'money-personal-finance',
+  'pets-pet-care',
+  'deals-coupons',
 ];
 
 export interface GuideData {

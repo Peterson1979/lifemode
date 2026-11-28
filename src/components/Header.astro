@@ -11,12 +11,7 @@ function isActive(href: string): boolean {
   return currentPath.startsWith(href);
 }
 
-const CATEGORY_SLUGS = [
-  'food-kitchen',
-  'home-garden',
-];
-
-const isCategoryActive = CATEGORY_SLUGS.some((slug) => currentPath.startsWith(`/${slug}/`));
+const isCategoryActive = APPROVED_EDITORIAL_CATEGORIES.some((cat) => currentPath.startsWith(`/${cat.slug}/`));
 const isGuidesSectionActive = currentPath.startsWith('/guides') || isCategoryActive;
 
 const todayFormatted = new Intl.DateTimeFormat('en-US', {

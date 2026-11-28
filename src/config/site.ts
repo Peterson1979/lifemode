@@ -249,10 +249,12 @@ export const APPROVED_EDITORIAL_CATEGORIES = [
   { name: 'Food & Kitchen', href: '/food-kitchen/', slug: 'food-kitchen', color: '#ea580c' },
   { name: 'Home & Garden', href: '/home-garden/', slug: 'home-garden', color: '#16a34a' },
   { name: 'Health & Wellness', href: '/health-wellness/', slug: 'health-wellness', color: '#0d9488' },
-  { name: 'Fitness & Active Living', href: '/fitness-active-living/', slug: 'fitness-active-living', color: '#dc2626' },
   { name: 'Beauty & Personal Care', href: '/beauty-personal-care/', slug: 'beauty-personal-care', color: '#d946ef' },
   { name: 'Travel', href: '/travel/', slug: 'travel', color: '#0284c4' },
   { name: 'Everyday Essentials', href: '/everyday-essentials/', slug: 'everyday-essentials', color: '#6b46c1' },
+  { name: 'Money & Personal Finance', href: '/money-personal-finance/', slug: 'money-personal-finance', color: '#059669' },
+  { name: 'Pets & Pet Care', href: '/pets-pet-care/', slug: 'pets-pet-care', color: '#d97706' },
+  { name: 'Deals & Coupons', href: '/deals-coupons/', slug: 'deals-coupons', color: '#e11d48' },
 ] as const;
 
 export const SOCIAL_LINKS = [

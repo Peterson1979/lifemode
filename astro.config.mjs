@@ -17,6 +17,8 @@ export default defineConfig({
     // Legacy category aliases
     '/storage-organization': '/home-garden',
     '/everyday-how-to': '/home-garden',
+    // Merged Fitness category into Health & Wellness
+    '/fitness-active-living': '/health-wellness',
   },
   markdown: {
     shikiConfig: {

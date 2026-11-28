@@ -50,20 +50,7 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     badgeColor: '#0d9488', // Teal
     lightBg: '#f0fdfa',
     borderColor: '#99f6e4',
-    popularTopics: ['Everyday Movement', 'Sleep & Recovery', 'Balanced Eating', 'Stress Management', 'Habit Building'],
-  },
-  'fitness-active-living': {
-    id: 'fitness-active-living',
-    slug: 'fitness-active-living',
-    title: 'Fitness & Active Living',
-    shortTitle: 'Fitness & Active Living',
-    description: 'Practical, beginner-friendly fitness guidance for home workouts, strength training, mobility, and building an active routine that fits real life.',
-    metaDescription: 'Beginner-friendly fitness guides for home workouts, bodyweight strength exercises, resistance bands, adjustable dumbbells, and sustainable weekly routines.',
-    icon: '🏋️',
-    badgeColor: '#dc2626', // Active Red
-    lightBg: '#fef2f2',
-    borderColor: '#fecaca',
-    popularTopics: ['Home Workouts', 'Beginner Strength', 'Bodyweight Exercise', 'Mobility & Recovery', 'Active Routines'],
+    popularTopics: ['Everyday Movement & Workouts', 'Sleep & Recovery', 'Balanced Eating', 'Stress Management', 'Habit Building'],
   },
   'beauty-personal-care': {
     id: 'beauty-personal-care',
@@ -104,6 +91,45 @@ export const CATEGORIES: Record<string, CategoryMeta> = {
     borderColor: '#bfdbfe',
     popularTopics: ['Trip Planning', 'Hotel Guides', 'Vacation Rentals', 'Local Experiences', 'Travel Tips'],
   },
+  'money-personal-finance': {
+    id: 'money-personal-finance',
+    slug: 'money-personal-finance',
+    title: 'Money & Personal Finance',
+    shortTitle: 'Money & Finance',
+    description: 'Evidence-based personal finance, realistic budgeting, debt reduction strategies, and practical consumer guidance.',
+    metaDescription: 'Practical personal finance guides covering household budgeting, debt reduction, credit card management, and consumer decisions.',
+    icon: '💰',
+    badgeColor: '#059669', // Emerald
+    lightBg: '#ecfdf5',
+    borderColor: '#a7f3d0',
+    popularTopics: ['Budgeting Strategies', 'Debt Reduction', 'Consumer Protection', 'Holiday Spending', 'Emergency Funds'],
+  },
+  'pets-pet-care': {
+    id: 'pets-pet-care',
+    slug: 'pets-pet-care',
+    title: 'Pets & Pet Care',
+    shortTitle: 'Pets & Pet Care',
+    description: 'Practical guides, daily care routines, enrichment ideas, and vetted gear for dogs, cats, and companion animals.',
+    metaDescription: 'Evidence-based pet care guides covering everyday essentials, grooming routines, enrichment toys, and comfortable resting gear for dogs and cats.',
+    icon: '🐾',
+    badgeColor: '#d97706', // Amber
+    lightBg: '#fffbeb',
+    borderColor: '#fde68a',
+    popularTopics: ['Everyday Pet Care', 'Dog Comfort & Resting', 'Cat Play & Enrichment', 'Pet Hygiene & Grooming', 'Safe Home Environments'],
+  },
+  'deals-coupons': {
+    id: 'deals-coupons',
+    slug: 'deals-coupons',
+    title: 'Deals & Coupons',
+    shortTitle: 'Deals & Coupons',
+    description: 'Smart shopping strategies, verified coupon guides, price comparison techniques, and seasonal savings insights.',
+    metaDescription: 'Practical shopping guides for finding genuine discounts, avoiding overspending, verifying coupon terms, and maximizing seasonal deals.',
+    icon: '🏷️',
+    badgeColor: '#e11d48', // Rose Red
+    lightBg: '#fff1f2',
+    borderColor: '#fecdd3',
+    popularTopics: ['Smart Shopping', 'Holiday Deals', 'Coupon Verification', 'Price Comparison', 'Avoiding Impulse Spending'],
+  },
 };
 
 
@@ -111,6 +137,8 @@ export function getCategory(slug: string): CategoryMeta | undefined {
   // Legacy category aliases now resolve to the consolidated Home & Garden category.
   if (slug === 'storage-organization') return CATEGORIES['home-garden'];
   if (slug === 'everyday-how-to') return CATEGORIES['home-garden'];
+  // Merged Fitness category resolves to Health & Wellness
+  if (slug === 'fitness-active-living') return CATEGORIES['health-wellness'];
   return CATEGORIES[slug];
 }
 

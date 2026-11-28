@@ -3,7 +3,7 @@ title: "Beginner-Friendly Home Workouts: How to Build a Simple Fitness Routine"
 seoTitle: "Beginner Home Workouts: How to Build a Simple Fitness Routine"
 description: "Start exercising at home with beginner-friendly workouts, simple exercises, resistance bands, adjustable dumbbells and a realistic weekly fitness routine."
 seoDescription: "Start exercising at home with beginner-friendly workouts, simple exercises, resistance bands, adjustable dumbbells and a realistic weekly fitness routine."
-category: "fitness-active-living"
+category: "health-wellness"
 pubDate: "2026-11-24"
 updatedDate: "2026-11-24"
 author: "LifeMode Editorial"
@@ -300,4 +300,4 @@ The most useful fitness routine is the one that fits your real life and is easy 
 - [NHS – Strength Exercises](https://www.nhs.uk/live-well/exercise/strength-exercises/)
 - [NHS – Walking for Health](https://www.nhs.uk/live-well/exercise/walking-for-health/)
 
-Explore more practical guidance in the [Fitness & Active Living category](/fitness-active-living/).
+Explore more practical guidance in the [Health & Wellness category](/health-wellness/).

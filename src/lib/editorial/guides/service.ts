@@ -1,12 +1,13 @@
 import { promises as fs } from 'node:fs';
 import * as path from 'node:path';
 import { isGuidesCadenceDay, formatUtcDateString } from '../cadence.ts';
+import type { GuideCategory } from '../cms/types.ts';
 
 export interface GuideFrontmatter {
   title: string;
   seoTitle?: string;
   seoDescription?: string;
-  category: 'food-kitchen' | 'home-garden' | 'storage-organization' | 'everyday-how-to';
+  category: GuideCategory | 'storage-organization' | 'everyday-how-to' | 'cleaning-laundry' | 'home-maintenance';
   contentType?: 'reference' | 'decision';
   publishedDate: string;
   updatedDate: string;
@@ -110,6 +111,15 @@ export function parseGuideMarkdown(rawContent: string, slug: string, filePath: s
   const [, yamlBlock, bodyContent] = match;
   // Use simple deterministic YAML parser for guide frontmatter
   const frontmatter = parseSimpleYaml(yamlBlock);
+  if (!frontmatter.publishedDate && frontmatter.pubDate) {
+    frontmatter.publishedDate = String(frontmatter.pubDate);
+  }
+  if (!frontmatter.updatedDate) {
+    frontmatter.updatedDate = frontmatter.publishedDate || String(frontmatter.pubDate || '');
+  }
+  if (!frontmatter.quickSummary && frontmatter.description) {
+    frontmatter.quickSummary = frontmatter.description;
+  }
 
   return {
     slug,

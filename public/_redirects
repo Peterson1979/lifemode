@@ -13,3 +13,7 @@
 /storage-organization/  /home-garden/   301
 /everyday-how-to        /home-garden/   301
 /everyday-how-to/       /home-garden/   301
+
+# Merged Fitness category into Health & Wellness
+/fitness-active-living    /health-wellness/    301
+/fitness-active-living/   /health-wellness/    301
