@@ -286,6 +286,19 @@ describe('Affiliate link visibility without hover', () => {
     );
   });
 
+  test('the legacy inline product-callout box is styled by the shared stylesheet', () => {
+    // Raw-HTML callouts in older articles render on both /guides/ and category
+    // routes; a page-scoped block left them unstyled (dark, unboxed CTA) off the
+    // guide template.
+    assert.match(css, /^\.product-callout \{/m, 'global.css must style the callout box');
+    assert.match(css, /^\.product-affiliate-link \{/m, 'global.css must style the callout CTA');
+    const guidePage = readFileSync(resolve('src/pages/guides/[slug].astro'), 'utf8');
+    assert.ok(
+      !guidePage.includes(':global(.product-callout)'),
+      'The page-scoped callout block must not be reintroduced'
+    );
+  });
+
   test('every published article template renders inside a shared article body container', () => {
     const templates = [
       'src/pages/guides/[slug].astro',
