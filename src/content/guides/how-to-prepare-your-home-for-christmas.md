@@ -1,7 +1,7 @@
 ---
 title: How to Prepare Your Home for Christmas
 seoTitle: How to Prepare Your Home for Christmas
-description: Practical tips for preparing your home for Christmas, covering cleaning, decoration organization, guest preparation, and winter comfort.
+description: Practical tips for preparing your home for Christmas
 seoDescription: Practical tips for preparing your home for Christmas, covering cleaning, decoration organization, guest preparation, and winter comfort.
 category: home-garden
 pubDate: '2026-12-08'
