@@ -15,6 +15,12 @@ import type { PublishPackage } from '../publishing/types.ts';
 import { sanitizeArticleContent } from '../sanitization.ts';
 import { parseArticle } from '../storage/serializer.ts';
 import { releaseApprovedArticle, type ApprovalReleaseResult } from './release.ts';
+import {
+  guidePublicPath,
+  inferGuideCategoryFromText,
+  normalizeGuideCategory,
+  type GuideCategory,
+} from '../guide-categories.ts';
 
 export type ApprovalQueueStatus = 'PENDING' | 'APPROVED' | 'REVISION_REQUESTED' | 'REJECTED';
 
@@ -153,17 +159,30 @@ export function approvalContentFingerprint(request: PublishingRequest): string {
   return articleContentHash(normalizeQueuedRequest(request, request.context.contentVersion ?? 1));
 }
 
-function guideCategory(request: PublishingRequest): 'food-kitchen' | 'home-garden' | 'everyday-how-to' {
-  const text = `${request.article.title} ${request.article.slug} ${(request.context.tags || []).join(' ')}`.toLowerCase();
-  if (/(cast.?iron|skillet|cookware|kitchen|food|pan)/i.test(text)) return 'food-kitchen';
-  if (request.context.pillar === 'home') return 'home-garden';
-  // The guides collection already provides a general-purpose route for the
-  // remaining adopted editorial pillars. Keeping the fallback explicit makes
-  // future approved articles publishable without inventing a second system.
-  return 'everyday-how-to';
+const PILLAR_DEFAULT_GUIDE_CATEGORY: Record<string, GuideCategory> = {
+  health: 'health-wellness',
+  wealth: 'money-personal-finance',
+  home: 'home-garden',
+  life: 'home-garden',
+  'tech-ai': 'everyday-essentials',
+  tools: 'everyday-essentials',
+};
+
+function guideCategory(request: PublishingRequest): GuideCategory {
+  const tags = request.context.tags || [];
+  // Prefer an explicit category hint or a tag that is already a Guide category.
+  const explicit = normalizeGuideCategory((request.context as any).guideCategory);
+  if (explicit) return explicit;
+  for (const tag of tags) {
+    const fromTag = normalizeGuideCategory(tag);
+    if (fromTag) return fromTag;
+  }
+
+  const text = `${request.article.title} ${request.article.slug} ${tags.join(' ')}`;
+  return inferGuideCategoryFromText(text, PILLAR_DEFAULT_GUIDE_CATEGORY[request.context.pillar] || 'home-garden');
 }
 
-function guideFrontmatter(pkg: PublishPackage, category: 'food-kitchen' | 'home-garden' | 'everyday-how-to', publishedDate: string): string {
+function guideFrontmatter(pkg: PublishPackage, category: GuideCategory, publishedDate: string): string {
   const minutes = Math.max(1, Math.ceil(pkg.content.trim().split(/\s+/).filter(Boolean).length / 200));
   const readTime = `${minutes} min read`;
   const quote = (value: string) => JSON.stringify(value);
@@ -232,9 +251,10 @@ export async function publishApprovedPackage(
   const filePath = resolve(options.contentRoot || DEFAULT_CONTENT_ROOT, 'guides', `${pkg.slug}.md`);
   const expected = `${guideFrontmatter({ ...pkg, content: cleanContent }, category, publishedDate)}${cleanContent.trim()}\n`;
   const publicationId = pkg.id;
-  // The guides collection is served by src/pages/guides/[slug].astro, so the
-  // publication route (and therefore live verification) must match it.
-  const route = `/guides/${pkg.slug}/`;
+  // Canonical Guide route: /{category-slug}/{article-slug}/, served by
+  // src/pages/[category]/[slug].astro. The legacy /guides/{slug}/ route remains
+  // available for previously published URLs.
+  const route = guidePublicPath(category, pkg.slug);
 
   let existing: string | null = null;
   try {

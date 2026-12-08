@@ -2,12 +2,13 @@ import { promises as fs } from 'node:fs';
 import * as path from 'node:path';
 import { isGuidesCadenceDay, formatUtcDateString } from '../cadence.ts';
 import type { GuideCategory } from '../cms/types.ts';
+import { normalizeGuideCategory } from '../guide-categories.ts';
 
 export interface GuideFrontmatter {
   title: string;
   seoTitle?: string;
   seoDescription?: string;
-  category: GuideCategory | 'storage-organization' | 'everyday-how-to' | 'cleaning-laundry' | 'home-maintenance';
+  category: GuideCategory;
   contentType?: 'reference' | 'decision';
   publishedDate: string;
   updatedDate: string;
@@ -119,6 +120,10 @@ export function parseGuideMarkdown(rawContent: string, slug: string, filePath: s
   }
   if (!frontmatter.quickSummary && frontmatter.description) {
     frontmatter.quickSummary = frontmatter.description;
+  }
+  const normalizedCategory = normalizeGuideCategory(frontmatter.category);
+  if (normalizedCategory) {
+    frontmatter.category = normalizedCategory;
   }
 
   return {

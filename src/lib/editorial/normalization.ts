@@ -4,6 +4,7 @@ import {
   PILLAR_SLUGS,
   type PillarSlug,
 } from '../../config/site.ts';
+import { GUIDE_CATEGORY_SLUGS, normalizeGuideCategory } from './guide-categories.ts';
 
 const LOWERCASE_WORDS = new Set([
   'a', 'an', 'the', 'and', 'but', 'or', 'for', 'nor', 'on', 'at', 'to', 'from', 'by', 'with', 'in', 'of', 'into', 'over'
@@ -32,6 +33,15 @@ export const LEGACY_PILLAR_MAP: Record<string, ActivePillarSlug> = {
   'storage-organization': 'home',
   'everyday-how-to': 'life',
   'home-garden': 'home',
+  'health-wellness': 'health',
+  'fitness-active-living': 'health',
+  'beauty-personal-care': 'health',
+  'everyday-essentials': 'home',
+  travel: 'life',
+  'money-personal-finance': 'wealth',
+  'pets-pet-care': 'home',
+  'deals-coupons': 'wealth',
+  guides: 'home',
 };
 
 /**
@@ -315,14 +325,23 @@ export interface GuideRouting {
 
 /**
  * Public sections for guides on LifeMode.
- * Supported public sections include '/food-kitchen', '/guides', and '/home-maintenance'.
+ * Active sections come from the single Guide category registry; historical
+ * sections remain accepted so archived links keep resolving.
  */
-export const GUIDE_PUBLIC_SECTIONS = ['everyday-how-to', 'food-kitchen', 'cleaning-laundry', 'home-maintenance', 'storage-organization', 'home-garden', 'guides'] as const;
+export const GUIDE_PUBLIC_SECTIONS = [
+  ...GUIDE_CATEGORY_SLUGS,
+  'guides',
+  'everyday-how-to',
+  'cleaning-laundry',
+  'home-maintenance',
+  'storage-organization',
+  'fitness-active-living',
+] as const;
 export type GuidePublicSection = (typeof GUIDE_PUBLIC_SECTIONS)[number];
 
 /**
  * Resolves operational editorial pillar and public URL section for Guide content.
- * Discovered Guides route to explicit public sections (/food-kitchen, /guides, /home-maintenance)
+ * Discovered Guides route to explicit public sections (/food-kitchen, /guides, /home-maintenance, etc.)
  * rather than assuming their operational pillar matches their public URL segment.
  */
 export function resolveGuideRouting(
@@ -330,7 +349,9 @@ export function resolveGuideRouting(
   textForInference: string = '',
   slug: string = ''
 ): GuideRouting {
-  const normCategory = (category || '').toLowerCase().trim();
+  const rawCategory = (category || 'guides').toLowerCase().trim();
+  // Legacy Fitness & Active Living always resolves to Health & Wellness.
+  const normCategory = normalizeGuideCategory(rawCategory) || rawCategory;
 
   // 1. Resolve the public route explicitly; unknown categories fail closed.
   const supportedSections: readonly string[] = GUIDE_PUBLIC_SECTIONS;
@@ -345,6 +366,9 @@ export function resolveGuideRouting(
     // Everyday-how-to guides use keyword inference across topic title/slug to determine their operational pillar
     const combinedText = `${textForInference} ${slug}`.trim();
     pillar = inferPillarFromKeywords(combinedText, 'life');
+  } else if (normCategory === 'guides') {
+    const combinedText = `${textForInference} ${slug}`.trim();
+    pillar = inferPillarFromKeywords(combinedText, 'home');
   } else {
     const normalized = normalizePillar(normCategory);
     pillar = normalized || 'home';

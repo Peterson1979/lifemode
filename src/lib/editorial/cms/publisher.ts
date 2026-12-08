@@ -9,6 +9,11 @@ import { saveLifeHack, extractYouTubeVideoId, getYouTubeThumbnailUrl } from './l
 import { writePicksArticleFile, parseMarkdownFile } from './picks.ts';
 import { normalizePicksCategories } from '../../../utils/picks-categories.ts';
 import {
+  guidePublicPath,
+  normalizeGuideCategory,
+  type GuideCategory,
+} from '../guide-categories.ts';
+import {
   VALID_GUIDE_CATEGORIES,
   VALID_TOOL_CATEGORIES,
   VALID_TOOL_TYPES,
@@ -33,10 +38,7 @@ export const guideValidationSchema = z.object({
   tags: z.array(z.string()).default([]),
   featured: z.boolean().default(false),
   draft: z.boolean().default(false),
-  category: z.enum([
-    'food-kitchen',
-    'home-garden',
-  ]),
+  category: z.enum(VALID_GUIDE_CATEGORIES as [GuideCategory, ...GuideCategory[]]),
   format: z.string().default('practical-guide'),
   primaryIntent: z.string().default('informational'),
   contentType: z.string().default('protocol'),
@@ -61,8 +63,11 @@ export function validateGuideData(guide: GuideData): { isValid: boolean; errors:
     errors.push('Slug must be a valid kebab-case string (e.g. "how-to-clean-pan").');
   }
 
-  if (!VALID_GUIDE_CATEGORIES.includes(guide.category)) {
-    errors.push(`Category must be one of: ${VALID_GUIDE_CATEGORIES.join(', ')}.`);
+  const normalizedCategory = normalizeGuideCategory(guide.category);
+  if (!normalizedCategory) {
+    errors.push(
+      `Category must be one of: ${VALID_GUIDE_CATEGORIES.join(', ')}. Received "${guide.category || '(empty)'}".`
+    );
   }
 
   if (!guide.description || guide.description.trim().length < 15) {
@@ -77,7 +82,7 @@ export function validateGuideData(guide: GuideData): { isValid: boolean; errors:
     title: (guide.title || '').trim(),
     description: (guide.description || '').trim(),
     pubDate: new Date(),
-    category: guide.category,
+    category: normalizedCategory ?? guide.category,
     draft: false,
     lifecycleStatus: 'PUBLISHED',
     format: 'practical-guide',
@@ -110,14 +115,6 @@ export const toolValidationSchema = z.object({
   seoDescription: z.string().optional(),
   category: z.enum([
     'food-kitchen',
-    'home-garden',
-  ]),
-  format: z.string().default('practical-guide'),
-  primaryIntent: z.string().default('informational'),
-  contentType: z.string().default('protocol'),
-  lifecycleStatus: z.enum(['DRAFT', 'REVIEWED', 'APPROVED', 'STORED', 'PUBLISHED', 'ARCHIVED']).default('PUBLISHED'),
-  image: z.string().optional(),
-
     'home-garden',
     'storage-organization',
     'everyday-how-to',
@@ -200,14 +197,6 @@ export const checklistValidationSchema = z.object({
   seoDescription: z.string().optional(),
   category: z.enum([
     'food-kitchen',
-    'home-garden',
-  ]),
-  format: z.string().default('practical-guide'),
-  primaryIntent: z.string().default('informational'),
-  contentType: z.string().default('protocol'),
-  lifecycleStatus: z.enum(['DRAFT', 'REVIEWED', 'APPROVED', 'STORED', 'PUBLISHED', 'ARCHIVED']).default('PUBLISHED'),
-  image: z.string().optional(),
-
     'home-garden',
     'storage-organization',
     'everyday-how-to',
@@ -339,7 +328,14 @@ export async function publishGuide(
   guide: GuideData,
   options: PublishOptions = {}
 ): Promise<PublishResult> {
-  const validation = validateGuideData(guide);
+  // Legacy Guide categories (e.g. Fitness & Active Living) are normalized to
+  // their active replacement before validation, storage and routing.
+  const normalizedCategory = normalizeGuideCategory(guide.category);
+  const normalizedGuide: GuideData = normalizedCategory
+    ? { ...guide, category: normalizedCategory }
+    : guide;
+
+  const validation = validateGuideData(normalizedGuide);
   if (!validation.isValid) {
     return {
       status: 'validation-failed',
@@ -350,20 +346,20 @@ export async function publishGuide(
     };
   }
 
-  const slug = guide.slug.trim();
-  const route = `/guides/${slug}/`;
+  const slug = normalizedGuide.slug.trim();
+  const route = guidePublicPath(normalizedGuide.category, slug);
   const repoRoot = resolve(options.repoRoot || process.cwd());
   const git = options.gitCli || new GitCli();
   const remote = options.remote || 'origin';
   const branch = options.branch || 'master';
 
-  const absoluteFilePath = await writeGuideFile(slug, guide, 'PUBLISHED');
+  const absoluteFilePath = await writeGuideFile(slug, normalizedGuide, 'PUBLISHED');
   const relativeTarget = git.normalizeGitPath(relative(repoRoot, absoluteFilePath));
   const targetsToStage: string[] = [relativeTarget];
 
   // If guide has a local featured image (e.g. /images/guides/...), resolve and stage it if present on disk
-  if (guide.image && (guide.image.startsWith('/images/') || guide.image.startsWith('images/'))) {
-    const cleanImgRel = guide.image.replace(/^\/+/, '');
+  if (normalizedGuide.image && (normalizedGuide.image.startsWith('/images/') || normalizedGuide.image.startsWith('images/'))) {
+    const cleanImgRel = normalizedGuide.image.replace(/^\/+/, '');
     const localImgRelPath = git.normalizeGitPath(join('public', cleanImgRel.replace(/^public[/\\]/, '')));
     const localImgAbsPath = resolve(repoRoot, localImgRelPath);
     try {
@@ -381,7 +377,7 @@ export async function publishGuide(
       status: 'success',
       filePath: absoluteFilePath,
       route,
-      message: `[DRY RUN] Guide "${guide.title}" successfully formatted and written to ${relativeTarget}. No Git changes pushed.`,
+      message: `[DRY RUN] Guide "${normalizedGuide.title}" successfully formatted and written to ${relativeTarget}. No Git changes pushed.`,
     };
   }
 
@@ -389,7 +385,7 @@ export async function publishGuide(
     git,
     repoRoot,
     targetsToStage,
-    `feat: publish guide "${guide.title.replace(/[\r\n"]+/g, ' ').slice(0, 100)}"`,
+    `feat: publish guide "${normalizedGuide.title.replace(/[\r\n"]+/g, ' ').slice(0, 100)}"`,
     remote,
     branch
   );

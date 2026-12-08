@@ -4,6 +4,7 @@ import yaml from 'js-yaml';
 export type { GuideCategory, GuideData } from './types.ts';
 import { slugify } from './drafts.ts';
 import { AIRouter } from '../../ai/router.ts';
+import { normalizeGuideCategory } from '../guide-categories.ts';
 
 const GUIDES_DIR = resolve(process.cwd(), 'src', 'content', 'guides');
 
@@ -63,6 +64,12 @@ export function formatGuideMarkdown(guide: GuideData, lifecycleStatus: 'PUBLISHE
   const dateStr = guide.pubDate || baseFrontmatter.pubDate || baseFrontmatter.publishedDate || now.toISOString().slice(0, 10);
   const updatedStr = now.toISOString().slice(0, 10);
   const readingTime = guide.readingTime || baseFrontmatter.readingTime || computeReadingTime(guide.content || '');
+  // Legacy categories (e.g. fitness-active-living) are written back as their
+  // active replacement so drafts and published files never carry inactive slugs.
+  const category =
+    normalizeGuideCategory(guide.category) ||
+    normalizeGuideCategory(baseFrontmatter.category) ||
+    'home-garden';
 
   const merged: Record<string, any> = {
     ...baseFrontmatter,
@@ -70,12 +77,12 @@ export function formatGuideMarkdown(guide: GuideData, lifecycleStatus: 'PUBLISHE
     seoTitle: guide.seoTitle || baseFrontmatter.seoTitle || guide.title || 'Untitled Guide',
     description: guide.description || baseFrontmatter.description || '',
     seoDescription: guide.seoDescription || baseFrontmatter.seoDescription || guide.description || '',
-    category: guide.category || baseFrontmatter.category || 'home-garden',
+    category,
     pubDate: dateStr,
     publishedDate: dateStr,
     updatedDate: updatedStr,
     author: guide.author || baseFrontmatter.author || 'LifeMode Editorial',
-    tags: guide.tags || baseFrontmatter.tags || [(guide.category || 'home-garden').replace(/-/g, ' ')],
+    tags: guide.tags || baseFrontmatter.tags || [category.replace(/-/g, ' ')],
     draft: lifecycleStatus === 'DRAFT',
     lifecycleStatus: lifecycleStatus,
     format: baseFrontmatter.format || 'practical-guide',
@@ -345,7 +352,7 @@ export async function listPublishedGuides(): Promise<Array<{
         results.push({
           slug,
           title: frontmatter.title || slug,
-          category: (frontmatter.category || 'home-garden') as GuideCategory,
+          category: (normalizeGuideCategory(frontmatter.category) || 'home-garden') as GuideCategory,
           pubDate: frontmatter.pubDate || frontmatter.publishedDate || '',
           description: frontmatter.description || '',
           filePath,
@@ -372,7 +379,7 @@ export async function getPublishedGuide(slug: string): Promise<GuideData | null>
       ...frontmatter,
       slug,
       title: frontmatter.title || slug,
-      category: (frontmatter.category || 'home-garden') as GuideCategory,
+      category: (normalizeGuideCategory(frontmatter.category) || 'home-garden') as GuideCategory,
       description: frontmatter.description || '',
       seoTitle: frontmatter.seoTitle || '',
       seoDescription: frontmatter.seoDescription || '',

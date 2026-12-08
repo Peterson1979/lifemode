@@ -242,7 +242,7 @@ test('Concurrent approvals serialize against one queue snapshot', async () => {
       maximumConcurrentReleases = Math.max(maximumConcurrentReleases, activeReleases);
       await new Promise((resolve) => setTimeout(resolve, 10));
       activeReleases -= 1;
-      return { commitHash: 'serialized-commit', url: 'https://lifemode.life/everyday-how-to/how-to-clean-cast-iron-pan-safely/' };
+      return { commitHash: 'serialized-commit', url: 'https://lifemode.life/food-kitchen/how-to-clean-cast-iron-pan-safely/' };
     };
     const results = await Promise.all([
       approveEditorialQueueItem(queued.id, { version: 1 }, queue.path, { contentRoot: queue.contentRoot, release }),

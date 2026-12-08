@@ -1,0 +1,244 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedCluster from '../../components/RelatedCluster.astro';
+import AffiliateProductBox from '../../components/commerce/AffiliateProductBox.astro';
+import {
+  getCanonicalUrl,
+  generateArticleSchema,
+  generateBreadcrumbSchema,
+} from '../../utils/seo';
+import { isPubliclyVisibleGuide, guideSlug } from '../../utils/guides';
+import { renderMarkdownToHtml } from '../../utils/markdown-renderer';
+import {
+  GUIDE_CATEGORY_NAMES,
+  normalizeGuideCategory,
+  type GuideCategory,
+} from '../../lib/editorial/guide-categories';
+
+export async function getStaticPaths() {
+  // Canonical Guide route: /{category-slug}/{article-slug}/.
+  // Only publicly visible guides in an active category become routes.
+  const guides = await getCollection('guides', isPubliclyVisibleGuide);
+  return guides
+    .map((guide) => {
+      const category = normalizeGuideCategory(guide.data.category);
+      if (!category) return null;
+      return {
+        params: { category, slug: guideSlug(guide.id) },
+        props: { guide, category },
+      };
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+}
+
+const { guide, category } = Astro.props as { guide: any; category: GuideCategory };
+const { Content } = await render(guide);
+const slug = guideSlug(guide.id);
+const categoryName = GUIDE_CATEGORY_NAMES[category];
+
+// Guides that embed affiliate product-box directives render through the shared
+// markdown renderer so the boxes resolve inline at their source positions.
+const rawBody = guide.body || '';
+const hasProductBoxDirective = /::product-box\{|\[product-box:/.test(rawBody);
+const renderedBodyHtml = hasProductBoxDirective
+  ? renderMarkdownToHtml(rawBody, { context: 'guide' })
+  : '';
+
+const canonicalUrl = getCanonicalUrl(`/${category}/${slug}`);
+
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+const pubDateFormatted = dateFormatter.format(guide.data.pubDate);
+
+const articleSchema = generateArticleSchema({
+  title: guide.data.title,
+  description: guide.data.description,
+  url: canonicalUrl,
+  pubDate: guide.data.pubDate,
+  updatedDate: guide.data.updatedDate,
+  authorName: guide.data.author,
+  image: guide.data.image,
+  pillarName: categoryName,
+});
+
+const breadcrumbTrail = [
+  { name: 'Home', url: '/' },
+  { name: categoryName, url: `/${category}/` },
+  { name: guide.data.title, url: `/${category}/${slug}/` },
+];
+
+const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbTrail);
+const breadcrumbs = [
+  { label: 'Home', url: '/' },
+  { label: categoryName, url: `/${category}/` },
+  { label: guide.data.title, url: `/${category}/${slug}/` },
+];
+---
+
+<BaseLayout
+  title={guide.data.seoTitle || guide.data.title}
+  description={guide.data.seoDescription || guide.data.description}
+  canonicalUrl={canonicalUrl}
+  image={guide.data.image}
+  type="article"
+  pubDate={guide.data.pubDate}
+  updatedDate={guide.data.updatedDate}
+  author={guide.data.author}
+  jsonLd={[articleSchema, breadcrumbSchema]}
+>
+  <article class="container guide-article-wrapper">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="guide-article-header">
+      <a class="guide-article-category" href={`/${category}/`}>{categoryName}</a>
+      <h1 class="guide-article-title">{guide.data.title}</h1>
+      <p class="guide-article-description">{guide.data.description}</p>
+      <div class="guide-article-meta">
+        <span class="meta-item">By {guide.data.author}</span>
+        <span class="meta-item">Published {pubDateFormatted}</span>
+        {guide.data.readingTime && <span class="meta-item">⏱️ {guide.data.readingTime}</span>}
+      </div>
+    </header>
+
+    {guide.data.image && (
+      <figure class="guide-featured-image-wrapper">
+        <img
+          src={guide.data.image}
+          alt={guide.data.imageAlt || guide.data.title}
+          class="guide-featured-image"
+          loading="eager"
+          decoding="async"
+        />
+      </figure>
+    )}
+
+    <div class="guide-article-body prose">
+      {renderedBodyHtml ? <Fragment set:html={renderedBodyHtml} /> : <Content />}
+    </div>
+
+    {guide.data.affiliateProducts && guide.data.affiliateProducts.length > 0 && (
+      <section class="guide-recommended-products" aria-label="Recommended Products">
+        <h3 class="guide-recommended-heading">Recommended Gear & Tools</h3>
+        <div class="guide-product-boxes-list">
+          {guide.data.affiliateProducts.map((p: any) => {
+            const offerId = typeof p === 'string' ? p : ('id' in p ? p.id : undefined);
+            if (offerId) {
+              const note = typeof p === 'object' && 'note' in p ? p.note : undefined;
+              const cta = typeof p === 'object' && 'ctaText' in p ? p.ctaText : undefined;
+              return <AffiliateProductBox offerId={offerId} contextNote={note} ctaText={cta} />;
+            }
+            return null;
+          })}
+        </div>
+      </section>
+    )}
+
+    <RelatedCluster
+      currentCategory={guide.data.category || category}
+      relatedGuides={guide.data.relatedGuides}
+      relatedTools={guide.data.relatedTools}
+      relatedChecklists={guide.data.relatedChecklists}
+      relatedVideos={guide.data.relatedVideos}
+    />
+  </article>
+</BaseLayout>
+
+<style>
+  .guide-article-wrapper {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-20);
+    max-width: 820px;
+  }
+
+  .guide-article-header {
+    margin-bottom: var(--space-10);
+  }
+
+  .guide-article-category {
+    display: inline-block;
+    background-color: rgba(15, 118, 110, 0.1);
+    color: #0f766e;
+    border: 1px solid rgba(15, 118, 110, 0.2);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-3);
+    text-decoration: none;
+  }
+
+  .guide-article-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-text-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .guide-article-description {
+    font-size: 1.15rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+  }
+
+  .guide-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .guide-featured-image-wrapper {
+    margin: var(--space-6) 0 var(--space-8) 0;
+    border-radius: var(--radius-xl, 16px);
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    background-color: var(--color-surface, #f8fafc);
+    border: 1px solid var(--color-border-subtle, #e2e8f0);
+  }
+
+  .guide-featured-image {
+    width: 100%;
+    max-height: 480px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .guide-article-body {
+    margin-top: var(--space-2);
+  }
+
+  :global(.guide-article-body > h1:first-child) {
+    display: none;
+  }
+
+  .guide-recommended-products {
+    margin-top: var(--space-10, 2.5rem);
+    margin-bottom: var(--space-8, 2rem);
+    padding-top: var(--space-6, 1.5rem);
+    border-top: 1px solid var(--color-border-subtle, #e2e8f0);
+  }
+
+  .guide-recommended-heading {
+    font-family: var(--font-display, inherit);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-primary, #0f172a);
+    margin-bottom: var(--space-4, 1rem);
+  }
+
+  .guide-product-boxes-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6, 1.5rem);
+  }
+</style>

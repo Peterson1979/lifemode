@@ -2,6 +2,7 @@ import { promises as fs } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import type { CmsContentType, CmsDraftItem, GuideData } from './types.ts';
+import { normalizeGuideCategory } from '../guide-categories.ts';
 
 const DRAFTS_FILE = resolve(process.cwd(), 'data', 'editorial', 'drafts.json');
 
@@ -94,6 +95,9 @@ export async function saveDraft(input: Partial<CmsDraftItem>): Promise<CmsDraftI
 
   // Guide-specific fields
   if (contentType === 'guide') {
+    // Preserve the category across save/reopen while normalizing legacy slugs.
+    const normalizedCategory = normalizeGuideCategory(draft.category);
+    if (normalizedCategory) draft.category = normalizedCategory;
     draft.primaryKeyword = (input.primaryKeyword || existing?.primaryKeyword || '').trim();
     draft.image = 'image' in input ? (input.image?.trim() ? input.image.trim() : undefined) : existing?.image;
     draft.imageAlt = input.imageAlt ?? existing?.imageAlt;

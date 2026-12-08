@@ -1,25 +1,6 @@
-export type GuideCategory =
-  | 'food-kitchen'
-  | 'home-garden'
-  | 'health-wellness'
-  | 'beauty-personal-care'
-  | 'travel'
-  | 'everyday-essentials'
-  | 'money-personal-finance'
-  | 'pets-pet-care'
-  | 'deals-coupons';
-
-export const VALID_GUIDE_CATEGORIES: GuideCategory[] = [
-  'food-kitchen',
-  'home-garden',
-  'health-wellness',
-  'beauty-personal-care',
-  'travel',
-  'everyday-essentials',
-  'money-personal-finance',
-  'pets-pet-care',
-  'deals-coupons',
-];
+export type { GuideCategory } from '../guide-categories.ts';
+export { VALID_GUIDE_CATEGORIES } from '../guide-categories.ts';
+import type { GuideCategory } from '../guide-categories.ts';
 
 export interface GuideData {
   id?: string;

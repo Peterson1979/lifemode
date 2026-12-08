@@ -5,7 +5,13 @@ import { listPublishedGuides, getPublishedGuide, computeReadingTime, formatGuide
 import { listMediaAssets, uploadMediaAsset } from '../src/lib/editorial/cms/media.ts';
 import { validateGuideData, publishGuide } from '../src/lib/editorial/cms/publisher.ts';
 import { renderMarkdownToHtml } from '../src/utils/markdown-renderer.ts';
-import type { GuideData } from '../src/lib/editorial/cms/types.ts';
+import { VALID_GUIDE_CATEGORIES, type GuideData } from '../src/lib/editorial/cms/types.ts';
+import {
+  GUIDE_CATEGORY_NAMES,
+  filterGuidesByCategory,
+  guidePublicPath,
+  normalizeGuideCategory,
+} from '../src/lib/editorial/guide-categories.ts';
 
 test('slugify helper converts title to clean URL slug', () => {
   assert.equal(slugify('How to Cook with Stainless Steel Without Sticking!'), 'how-to-cook-with-stainless-steel-without-sticking');
@@ -88,7 +94,7 @@ test('validateGuideData rejects invalid categories, short content, and empty slu
   const shortContent: any = {
     title: 'Valid Title Here',
     slug: 'valid-slug',
-    category: 'home-maintenance',
+    category: 'home-garden',
     description: 'A valid description of sufficient length.',
     content: 'Too short',
   };
@@ -110,10 +116,92 @@ test('publishGuide dryRun mode validates and prepares markdown without git commi
   assert.equal(result.status, 'success');
   assert.match(result.message, /\[DRY RUN\]/);
   assert.match(result.filePath, /test-dry-run-winterization-guide\.md/);
+  assert.equal(result.route, '/home-garden/test-dry-run-winterization-guide/');
 
   // Clean up test dryRun file
   const fs = await import('node:fs/promises');
   await fs.unlink(result.filePath).catch(() => {});
+});
+
+test('all nine official Guide categories validate and route to their canonical public URL', () => {
+  assert.equal(VALID_GUIDE_CATEGORIES.length, 9);
+  assert.deepEqual(VALID_GUIDE_CATEGORIES, [
+    'food-kitchen',
+    'home-garden',
+    'health-wellness',
+    'beauty-personal-care',
+    'travel',
+    'everyday-essentials',
+    'money-personal-finance',
+    'pets-pet-care',
+    'deals-coupons',
+  ]);
+
+  for (const category of VALID_GUIDE_CATEGORIES) {
+    assert.ok(GUIDE_CATEGORY_NAMES[category], `Category ${category} needs a readable name`);
+    const guide: GuideData = {
+      title: `Complete Guide For ${category}`,
+      slug: `complete-guide-for-${category}`,
+      category,
+      description: 'A sufficiently long description for Guide validation.',
+      content: 'A'.repeat(100),
+    };
+    const validation = validateGuideData(guide);
+    assert.equal(validation.isValid, true, `${category} must be valid: ${validation.errors.join(' | ')}`);
+    assert.equal(guidePublicPath(category, guide.slug), `/${category}/${guide.slug}/`);
+  }
+});
+
+test('inactive and legacy Guide categories are rejected or normalized deliberately', () => {
+  assert.equal(normalizeGuideCategory('fitness-active-living'), 'health-wellness');
+  assert.equal(normalizeGuideCategory('home-maintenance'), null);
+  assert.equal(normalizeGuideCategory('cleaning-laundry'), null);
+
+  const legacy: GuideData = {
+    title: 'Legacy Fitness Guide',
+    slug: 'legacy-fitness-guide',
+    category: 'fitness-active-living' as any,
+    description: 'A sufficiently long description for Guide validation.',
+    content: 'A'.repeat(100),
+  };
+  assert.equal(validateGuideData(legacy).isValid, true, 'Legacy Fitness assignments normalize to Health & Wellness');
+});
+
+test('Guide category filters return only the matching Guides', () => {
+  const sample = VALID_GUIDE_CATEGORIES.map((category, index) => ({ slug: `guide-${index}`, category }));
+  for (const category of VALID_GUIDE_CATEGORIES) {
+    const filtered = filterGuidesByCategory(sample, category);
+    assert.equal(filtered.length, 1);
+    assert.equal(filtered[0].category, category);
+  }
+  assert.equal(filterGuidesByCategory(sample, 'fitness-active-living').length, 1);
+  assert.equal(filterGuidesByCategory(sample, 'fitness-active-living')[0].category, 'health-wellness');
+  assert.equal(filterGuidesByCategory(sample, '').length, sample.length);
+});
+
+test('Guide drafts preserve every official category across save and reload', async () => {
+  const savedIds: string[] = [];
+  try {
+    for (const category of VALID_GUIDE_CATEGORIES) {
+      const saved = await saveDraft({
+        contentType: 'guide',
+        title: `Draft In ${GUIDE_CATEGORY_NAMES[category]}`,
+        slug: `draft-in-${category}`,
+        category,
+        description: 'A draft description used to verify category persistence.',
+        content: '## Draft body\nSufficient draft content for persistence checks.',
+      });
+      savedIds.push(saved.id);
+      assert.equal(saved.category, category);
+
+      const reloaded = await getDraft(saved.id);
+      assert.equal(reloaded?.category, category, `Draft in ${category} must reload with the same category`);
+    }
+  } finally {
+    for (const id of savedIds) {
+      await deleteDraft(id);
+    }
+  }
 });
 
 test('media upload rejects invalid mime types and accepts valid base64 images', async () => {

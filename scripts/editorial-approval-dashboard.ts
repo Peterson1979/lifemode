@@ -12,6 +12,7 @@ import { listMediaAssets, uploadMediaAsset } from '../src/lib/editorial/cms/medi
 import { publishGuide, publishTool, publishChecklist, publishLifeHack, publishPicksArticle } from '../src/lib/editorial/cms/publisher.ts';
 import { listPublishedPicksArticles, getPublishedPicksArticle, writePicksArticleFile } from '../src/lib/editorial/cms/picks.ts';
 import { getAllPicksCategories, PICKS_CATEGORIES } from '../src/utils/picks-categories.ts';
+import { GUIDE_CATEGORIES, GUIDE_CATEGORY_NAMES, normalizeGuideCategory } from '../src/lib/editorial/guide-categories.ts';
 import {
   VALID_GUIDE_CATEGORIES,
   VALID_TOOL_CATEGORIES,
@@ -86,6 +87,13 @@ async function readJson(request: IncomingMessage): Promise<any> {
     if (body.length > 10_000_000) throw new Error('Request body is too large (max 10 MB).');
   }
   return JSON.parse(body || '{}');
+}
+
+function guideCategoryOptionsHtml(selected = 'home-garden'): string {
+  return GUIDE_CATEGORIES.map(
+    (category) =>
+      `<option value="${category.slug}"${category.slug === selected ? ' selected' : ''}>${escapeHtml(category.name)}</option>`
+  ).join('\n          ');
 }
 
 function dashboardHtml(): string {
@@ -247,7 +255,12 @@ header h1{margin:0;font-size:1.5rem;font-weight:700;color:var(--text)}
 <section id="tab-editor" class="tab-pane active">
   <div class="card" style="margin-bottom:1rem;padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem">
     <div><strong>Create &amp; Edit Guide Article</strong> — <span style="font-size:.85rem;color:var(--muted)">Complete Article Editor</span></div>
-    <div style="display:flex;align-items:center;gap:.5rem">
+    <div style="display:flex;align-items:center;gap:.5rem;flex-wrap:wrap">
+      <label for="guide-category-filter" style="font-size:.8rem;color:var(--muted)">Filter by Category:</label>
+      <select id="guide-category-filter" style="font-size:.85rem;padding:.3rem .5rem" onchange="applyGuideCategoryFilter()">
+        <option value="">All Categories</option>
+        ${guideCategoryOptionsHtml('')}
+      </select>
       <label for="select-load-guide" style="font-size:.8rem;color:var(--muted)">Load Published Guide:</label>
       <select id="select-load-guide" style="font-size:.85rem;padding:.3rem .5rem"><option value="">-- Choose Guide --</option></select>
     </div>
@@ -261,14 +274,9 @@ header h1{margin:0;font-size:1.5rem;font-weight:700;color:var(--text)}
       <div class="form-group" style="margin-bottom:0">
         <label for="field-category" style="font-weight:700">Guide Category *</label>
         <select id="field-category" name="category" required style="font-size:.95rem;padding:.6rem .75rem">
-          <option value="food-kitchen">Food &amp; Kitchen</option>
-          <option value="home-maintenance">Home Maintenance</option>
-          <option value="cleaning-laundry">Cleaning &amp; Laundry</option>
-          <option value="home-organization">Home Organization</option>
-          <option value="smart-home">Smart Home</option>
-          <option value="home-garden">Home &amp; Garden</option>
+          ${guideCategoryOptionsHtml('home-garden')}
         </select>
-        <small style="color:var(--muted);margin-top:.25rem">Official LifeMode category for content routing and navigation.</small>
+        <small style="color:var(--muted);margin-top:.25rem">Official LifeMode Guides category for content routing and navigation. The public URL uses this category.</small>
       </div>
 
       <div class="form-group" style="margin-bottom:0">
@@ -1285,6 +1293,8 @@ Check out the [Product Name](aff:product-id)."></textarea>
 
 <script>
 const token = new URLSearchParams(window.location.search).get('token') || '';
+const GUIDE_CATEGORY_LABELS = ${JSON.stringify(GUIDE_CATEGORY_NAMES)};
+const VALID_GUIDE_CATEGORY_SLUGS = ${JSON.stringify(VALID_GUIDE_CATEGORIES)};
 let currentDrafts = [];
 let currentPublished = { guides: [], tools: [], checklists: [], lifeHacks: [] };
 let currentMedia = [];
@@ -1300,6 +1310,20 @@ let historyFilter = 'all';
 
 function esc(str) {
   return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+function guideCategoryName(slug) {
+  return GUIDE_CATEGORY_LABELS[slug] || slug || '';
+}
+
+function normalizeEditorGuideCategory(slug) {
+  if (VALID_GUIDE_CATEGORY_SLUGS.indexOf(slug) !== -1) return slug;
+  if (slug === 'fitness-active-living') return 'health-wellness';
+  return 'home-garden';
+}
+
+function guidePublicPath(category, slug) {
+  return '/' + normalizeEditorGuideCategory(category) + '/' + String(slug || '') + '/';
 }
 
 function slugify(text) {
@@ -1529,7 +1553,7 @@ async function updateGuidePreview() {
     const res = await api('/api/preview', { method: 'POST', body: JSON.stringify({ markdown: md }) });
     let headerHtml = '<div style="margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid #e2e8f0">';
     headerHtml += '<div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem">';
-    headerHtml += '<span class="badge-pill blue">' + esc(cat) + '</span>';
+    headerHtml += '<span class="badge-pill blue">' + esc(guideCategoryName(cat)) + '</span>';
     if (readingTime) {
       headerHtml += '<span style="font-size:.8rem;color:var(--muted)">⏱️ ' + readingTime + '</span>';
     }
@@ -1544,7 +1568,7 @@ async function updateGuidePreview() {
     if (title || slug) {
       headerHtml += '<div style="background:#f8fafc;padding:.75rem 1rem;border-radius:6px;border:1px solid #e2e8f0;font-size:.85rem;margin-bottom:1rem">';
       if (title) headerHtml += '<div><strong>Target Title:</strong> ' + esc(title) + '</div>';
-      if (slug) headerHtml += '<div style="color:var(--muted)"><strong>URL:</strong> /guides/' + esc(slug) + '/</div>';
+      if (slug) headerHtml += '<div style="color:var(--muted)"><strong>URL:</strong> ' + esc(guidePublicPath(cat, slug)) + '</div>';
       if (primaryKw) headerHtml += '<div style="color:var(--muted)"><strong>Keyword:</strong> ' + esc(primaryKw) + '</div>';
       if (desc) headerHtml += '<div style="color:var(--muted);margin-top:.25rem;font-style:italic">' + esc(desc) + '</div>';
       headerHtml += '</div>';
@@ -1655,7 +1679,7 @@ function loadGuideIntoEditor(guide) {
   document.querySelector('#field-id').value = guide.id || '';
   document.querySelector('#field-title').value = guide.title || '';
   document.querySelector('#field-slug').value = guide.slug || '';
-  document.querySelector('#field-category').value = guide.category || 'food-kitchen';
+  document.querySelector('#field-category').value = normalizeEditorGuideCategory(guide.category);
   document.querySelector('#field-image').value = guide.image || guide.featuredImage || guide.heroImage || '';
   document.querySelector('#field-description').value = guide.description || guide.summary || '';
   document.querySelector('#field-seo-title').value = guide.seoTitle || '';
@@ -2287,7 +2311,10 @@ function renderDraftsTable() {
       else if (type === 'life-hack') typePill = '<span class="badge-pill cyan">🎬 Life Hack</span>';
       else if (type === 'picks') typePill = '<span class="badge-pill amber">⭐ Picks</span>';
 
-      return '<tr><td>' + typePill + '</td><td><strong>' + esc(d.title) + '</strong></td><td><span class="badge-pill">' + esc(d.category || (Array.isArray(d.categories) ? d.categories.join(', ') : 'General')) + '</span></td><td><code>' + esc(d.slug || d.id) + '</code></td><td>' + esc((d.updatedAt || d.createdAt || '').slice(0, 10)) + '</td><td><button class="btn btn-primary btn-sm" onclick="openDraft(\\'' + esc(d.id) + '\\')">Edit</button> <button class="btn btn-danger btn-sm" onclick="removeDraft(\\'' + esc(d.id) + '\\')">Delete</button></td></tr>';
+      const categoryLabel = type === 'guide'
+        ? guideCategoryName(d.category)
+        : (d.category || (Array.isArray(d.categories) ? d.categories.join(', ') : 'General'));
+      return '<tr><td>' + typePill + '</td><td><strong>' + esc(d.title) + '</strong></td><td><span class="badge-pill">' + esc(categoryLabel) + '</span></td><td><code>' + esc(d.slug || d.id) + '</code></td><td>' + esc((d.updatedAt || d.createdAt || '').slice(0, 10)) + '</td><td><button class="btn btn-primary btn-sm" onclick="openDraft(\\'' + esc(d.id) + '\\')">Edit</button> <button class="btn btn-danger btn-sm" onclick="removeDraft(\\'' + esc(d.id) + '\\')">Delete</button></td></tr>';
     }).join('') +
     '</tbody></table>';
 }
@@ -2348,15 +2375,8 @@ async function loadHistory() {
 }
 
 function populateLoadSelectors() {
-  // Guides
-  const selG = document.querySelector('#select-load-guide');
-  selG.innerHTML = '<option value="">-- Choose Guide --</option>' +
-    currentPublished.guides.map(g => '<option value="' + esc(g.slug) + '">' + esc(g.title) + '</option>').join('');
-  selG.onchange = async () => {
-    if (!selG.value) return;
-    const full = await api('/api/guides/' + encodeURIComponent(selG.value));
-    loadGuideIntoEditor(full);
-  };
+  // Guides (filtered by the Guide category selector)
+  applyGuideCategoryFilter();
 
   // Tools
   const selT = document.querySelector('#select-load-tool');
@@ -2401,6 +2421,20 @@ function populateLoadSelectors() {
   }
 }
 
+window.applyGuideCategoryFilter = () => {
+  const selG = document.querySelector('#select-load-guide');
+  const filter = document.querySelector('#guide-category-filter').value;
+  if (!selG) return;
+  const guides = currentPublished.guides.filter(g => !filter || g.category === filter);
+  selG.innerHTML = '<option value="">-- Choose Guide --</option>' +
+    guides.map(g => '<option value="' + esc(g.slug) + '">' + esc(g.title) + ' [' + esc(guideCategoryName(g.category)) + ']</option>').join('');
+  selG.onchange = async () => {
+    if (!selG.value) return;
+    const full = await api('/api/guides/' + encodeURIComponent(selG.value));
+    loadGuideIntoEditor(full);
+  };
+};
+
 window.filterHistory = (type) => {
   historyFilter = type;
   document.querySelectorAll('#tab-history .filter-pill').forEach(btn => {
@@ -2437,7 +2471,7 @@ function renderHistoryTable() {
   container.innerHTML = '<table class="list-table"><thead><tr><th>Type</th><th>Title</th><th>Category</th><th>Slug / Identifier</th><th>Actions</th></tr></thead><tbody>' +
     items.map(item => {
       let typePill = '<span class="badge-pill purple">📘 Guide</span>';
-      let livePath = '/guides/' + item.slug + '/';
+      let livePath = guidePublicPath(item.category, item.slug);
       if (item.type === 'tool') {
         typePill = '<span class="badge-pill blue">⚙️ Tool</span>';
         livePath = '/tools/' + item.slug + '/';
@@ -2452,7 +2486,8 @@ function renderHistoryTable() {
         livePath = '/picks/articles/' + item.slug + '/';
       }
 
-      return '<tr><td>' + typePill + '</td><td><strong>' + esc(item.title) + '</strong></td><td><span class="badge-pill">' + esc(item.category || 'General') + '</span></td><td><code>' + esc(item.slug || item.id) + '</code></td><td><button class="btn btn-secondary btn-sm" onclick="loadPublishedItem(\\'' + item.type + '\\', \\'' + esc(item.slug || item.id) + '\\')">Load in Editor</button> <a href="' + livePath + '" target="_blank" class="btn btn-secondary btn-sm" style="text-decoration:none">View</a></td></tr>';
+      const categoryText = item.type === 'guide' ? guideCategoryName(item.category) : (item.category || 'General');
+      return '<tr><td>' + typePill + '</td><td><strong>' + esc(item.title) + '</strong></td><td><span class="badge-pill">' + esc(categoryText) + '</span></td><td><code>' + esc(item.slug || item.id) + '</code></td><td><button class="btn btn-secondary btn-sm" onclick="loadPublishedItem(\\'' + item.type + '\\', \\'' + esc(item.slug || item.id) + '\\')">Load in Editor</button> <a href="' + livePath + '" target="_blank" class="btn btn-secondary btn-sm" style="text-decoration:none">View</a></td></tr>';
     }).join('') +
     '</tbody></table>';
 }
@@ -4173,6 +4208,17 @@ const server = createServer(async (request, response) => {
 
     if (url.pathname === '/api/drafts' && request.method === 'POST') {
       const body = await readJson(request);
+      const contentType = body.contentType || 'guide';
+      if (contentType === 'guide' && body.category) {
+        const normalizedCategory = normalizeGuideCategory(body.category);
+        if (!normalizedCategory) {
+          sendJson(response, 400, {
+            error: `Invalid Guide category "${body.category}". Choose one of: ${VALID_GUIDE_CATEGORIES.join(', ')}.`,
+          });
+          return;
+        }
+        body.category = normalizedCategory;
+      }
       const saved = await saveDraft(body);
       sendJson(response, 200, saved);
       return;
@@ -4199,14 +4245,32 @@ const server = createServer(async (request, response) => {
     // Process Guide Article (Title parsing, slug, SEO metadata generation with AI/fallback)
     if (url.pathname === '/api/guides/process' && request.method === 'POST') {
       const body = await readJson(request);
-      const result = await processArticleMetadata(body.markdown || '', body.category);
+      const normalizedCategory = body.category ? normalizeGuideCategory(body.category) : 'home-garden';
+      if (!normalizedCategory) {
+        sendJson(response, 400, {
+          error: `Invalid Guide category "${body.category}". Choose one of: ${VALID_GUIDE_CATEGORIES.join(', ')}.`,
+        });
+        return;
+      }
+      const result = await processArticleMetadata(body.markdown || '', normalizedCategory);
       sendJson(response, 200, result);
       return;
     }
 
     // 3. Published Guides Catalog
     if (url.pathname === '/api/guides' && request.method === 'GET') {
-      const guides = await listPublishedGuides();
+      const categoryFilter = url.searchParams.get('category');
+      let guides = await listPublishedGuides();
+      if (categoryFilter) {
+        const normalizedCategory = normalizeGuideCategory(categoryFilter);
+        if (!normalizedCategory) {
+          sendJson(response, 400, {
+            error: `Invalid Guide category "${categoryFilter}". Choose one of: ${VALID_GUIDE_CATEGORIES.join(', ')}.`,
+          });
+          return;
+        }
+        guides = guides.filter((guide) => guide.category === normalizedCategory);
+      }
       sendJson(response, 200, guides);
       return;
     }

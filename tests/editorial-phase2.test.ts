@@ -260,7 +260,7 @@ test('Guides module integrity: all 19 guides and guide validation remain untouch
   const validGuide: any = {
     title: 'Valid Guide Title Sample',
     slug: 'valid-guide-title-sample',
-    category: 'home-maintenance',
+    category: 'home-garden',
     description: 'A valid description of sufficient length for test.',
     content: 'A'.repeat(80),
   };

@@ -78,7 +78,7 @@ const hasResources = sortedGuides.length > 0 || allTools.length > 0 || allCheckl
           {sortedGuides.map((guide) => {
             const slug = guideSlug(guide.id);
             return (
-              <a href={`/guides/${slug}/`} class="guide-card" style={`--accent-color: ${category.badgeColor};`}>
+              <a href={`/${category.slug}/${slug}/`} class="guide-card" style={`--accent-color: ${category.badgeColor};`}>
                 {guide.data.image ? (
                   <div class="guide-card-image-wrapper">
                     <img
