@@ -2119,5 +2119,41 @@
     "currency": "USD",
     "createdAt": "2026-12-08T11:52:50.364Z",
     "updatedAt": "2026-12-08T11:52:50.364Z"
+  },
+  {
+    "id": "hgrv7cpgh8b",
+    "title": "Target",
+    "name": "Target",
+    "affiliateUrl": "https://mavely.app.link/hGrv7CPGH8b",
+    "brand": "Target",
+    "merchant": "mavely.app.link",
+    "offerType": "physical",
+    "status": "ACTIVE",
+    "state": "ACTIVE",
+    "priceRange": "",
+    "badge": "",
+    "defaultCtaText": "View recommendation",
+    "eligibleForGuides": true,
+    "eligibleForStore": false,
+    "eligibleForPicks": false,
+    "description": "Target : Expect More. Pay Less.\nShop Target online and in-store for everything from groceries and essentials to clothing and electronics. Choose contactless pickup or delivery today.",
+    "editorialNote": "",
+    "imageUrl": "https://pub-8fcd679c40fd4aaa851f6ee7cdd4d083.r2.dev/guides/pexels-karola-g-5650016-b95318b4238f.jpg",
+    "imageAlt": "pexels-karola-g-5650016",
+    "images": [
+      {
+        "url": "https://pub-8fcd679c40fd4aaa851f6ee7cdd4d083.r2.dev/guides/pexels-karola-g-5650016-b95318b4238f.jpg",
+        "alt": "pexels-karola-g-5650016",
+        "isPrimary": true,
+        "displayOrder": 0
+      }
+    ],
+    "category": "home",
+    "program": "Editorial recommendation",
+    "topic": "home",
+    "subtopic": "Storage & Organization",
+    "currency": "USD",
+    "createdAt": "2026-12-08T13:57:28.686Z",
+    "updatedAt": "2026-12-08T13:57:28.686Z"
   }
 ]
