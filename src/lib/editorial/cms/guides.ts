@@ -402,19 +402,77 @@ export async function getPublishedGuide(slug: string): Promise<GuideData | null>
 
 export async function writeGuideFile(slug: string, guide: GuideData, lifecycleStatus: 'PUBLISHED' | 'DRAFT' = 'PUBLISHED'): Promise<string> {
   await fs.mkdir(GUIDES_DIR, { recursive: true });
-  const filePath = join(GUIDES_DIR, `${slug}.md`);
 
+  // Resolve the canonical target path for the requested slug.
+  const targetFilePath = join(GUIDES_DIR, `${slug}.md`);
+
+  // Determine the existing file to update. If a file with the target slug
+  // already exists, update it in place. Otherwise, scan for an existing
+  // guide file whose frontmatter title matches the guide being published
+  // (handles the case where the on-disk filename differs from the slug,
+  // e.g. a long descriptive filename vs. a short suggested slug). In that
+  // case we update the existing file's content and rename it to the target
+  // slug so the canonical file becomes the published artifact.
+  let filePath = targetFilePath;
   let baseFrontmatter: Record<string, any> = {};
+
+  // 1. Try the direct target path first.
+  let existingRaw: string | null = null;
   try {
-    const existingRaw = await fs.readFile(filePath, 'utf8');
+    existingRaw = await fs.readFile(targetFilePath, 'utf8');
+  } catch (err: any) {
+    if (err?.code !== 'ENOENT') throw err;
+  }
+
+  // 2. If the target file does not exist, search for a matching existing
+  //    guide by title so we update the real canonical file instead of
+  //    silently creating a duplicate under a new slug.
+  if (existingRaw === null) {
+    try {
+      const files = await fs.readdir(GUIDES_DIR);
+      for (const file of files) {
+        if (!file.endsWith('.md')) continue;
+        const candidatePath = join(GUIDES_DIR, file);
+        try {
+          const candidateRaw = await fs.readFile(candidatePath, 'utf8');
+          const { frontmatter } = parseMarkdownFile(candidateRaw);
+          const existingTitle = String(frontmatter?.title || '').trim().toLowerCase();
+          const incomingTitle = String(guide.title || '').trim().toLowerCase();
+          // Match by title (case-insensitive) when the slug differs.
+          if (existingTitle && incomingTitle && existingTitle === incomingTitle) {
+            existingRaw = candidateRaw;
+            filePath = candidatePath;
+            break;
+          }
+        } catch {
+          // Skip unreadable files
+        }
+      }
+    } catch {
+      // Directory read failed; fall through to create a new file.
+    }
+  }
+
+  if (existingRaw !== null) {
     const parsed = parseMarkdownFile(existingRaw);
     baseFrontmatter = parsed.frontmatter || {};
-  } catch {
-    // New file, no existing frontmatter
   }
 
   const markdown = formatGuideMarkdown(guide, lifecycleStatus, baseFrontmatter);
   await fs.writeFile(filePath, markdown, 'utf8');
+
+  // 3. If the resolved file path differs from the target slug path, rename
+  //    the file so the canonical artifact lives at `${slug}.md`. This
+  //    prevents stale duplicate files from remaining on disk.
+  if (filePath !== targetFilePath && existingRaw !== null) {
+    try {
+      await fs.rename(filePath, targetFilePath);
+      filePath = targetFilePath;
+    } catch {
+      // Rename failed (e.g. target exists); keep the existing file path.
+    }
+  }
+
   return filePath;
 }
 
