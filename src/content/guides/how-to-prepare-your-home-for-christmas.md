@@ -18,6 +18,8 @@ contentType: protocol
 readingTime: 7 min read
 readTime: 7 min read
 quickSummary: 'Practical tips for preparing your home for Christmas, covering cleaning, decoration organization, guest preparation, and winter comfort.'
+image: '/images/guides/pexels-walls-io-440716388-1938-d9db7d55d3d9.jpg'
+imageAlt: 'How to Prepare Your Home for Christmas'
 primaryKeyword: prepare home christmas
 ---
 
