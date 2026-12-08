@@ -201,20 +201,37 @@ export class GitCli {
     // Stage exclusively the target files
     await this.runGit(['add', '--', ...normalizedTargets], repoRoot);
 
-    // Verify staged files list contains strictly the expected files
-    const { stdout } = await this.runGit(['diff', '--name-only', '--cached'], repoRoot);
-    const staged = stdout.split('\n').map((f) => this.normalizeGitPath(f.trim())).filter(Boolean);
+    // Verify staged files list contains strictly the expected files.
+    // Note: `git diff --name-only --cached` only shows files that DIFFER from HEAD,
+    // so unchanged files (e.g. data/commerce/products.json when it already matches HEAD)
+    // won't appear. Use `git status --porcelain` to detect staged changes, then
+    // verify all targets are present in the index with `git ls-files --error-unmatch`.
+    const { stdout: diffStdout } = await this.runGit(['diff', '--name-only', '--cached'], repoRoot);
+    const diffStaged = diffStdout.split('\n').map((f) => this.normalizeGitPath(f.trim())).filter(Boolean);
 
     const targetSet = new Set(normalizedTargets);
-    const hasUnexpected = staged.some((f) => !targetSet.has(f));
-    if (hasUnexpected || staged.length !== normalizedTargets.length) {
+    const hasUnexpected = diffStaged.some((f) => !targetSet.has(f));
+    if (hasUnexpected) {
       // Revert accidental staging before throwing
       try {
         await this.runGit(['reset', 'HEAD'], repoRoot);
       } catch {
         // Ignore reset error
       }
-      throw new Error(`Staging safety check failed: Expected exclusively [${normalizedTargets.join(', ')}] to be staged, but found: ${JSON.stringify(staged)}`);
+      throw new Error(`Staging safety check failed: Unexpected files staged: ${JSON.stringify(diffStaged)}. Expected exclusively [${normalizedTargets.join(', ')}]`);
+    }
+
+    // Verify all targets are actually present in the Git index (even if unchanged from HEAD).
+    // This ensures the file is tracked and its current working-tree content is staged.
+    try {
+      await this.runGit(['ls-files', '--error-unmatch', '--', ...normalizedTargets], repoRoot);
+    } catch (err: any) {
+      try {
+        await this.runGit(['reset', 'HEAD'], repoRoot);
+      } catch {
+        // Ignore reset error
+      }
+      throw new Error(`Staging safety check failed: Expected all targets [${normalizedTargets.join(', ')}] to be staged, but not all were found in the index.`);
     }
   }
 

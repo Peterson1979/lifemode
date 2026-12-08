@@ -3,6 +3,7 @@ import { stat, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { z } from 'zod';
 import { GitCli } from '../git-publisher/git-cli.ts';
+import { listOfferRecords } from '../../commerce/offer-store.ts';
 import { writeGuideFile, computeReadingTime } from './guides.ts';
 import { writeToolFile } from './tools.ts';
 import { writeChecklistFile } from './checklists.ts';
@@ -13,6 +14,7 @@ import {
   extractProductBoxIds,
   findUnrenderableProductBoxIds,
 } from '../../commerce/affiliate-renderer.ts';
+import { getPrimaryProductImage } from '../../commerce/types.ts';
 import {
   guidePublicPath,
   normalizeGuideCategory,
@@ -440,6 +442,32 @@ export async function publishGuide(
   });
   if (affiliateCatalogTarget && !targetsToStage.includes(affiliateCatalogTarget)) {
     targetsToStage.push(affiliateCatalogTarget);
+  }
+
+  // If guide has product-box references, stage the product box images referenced in the offers
+  if (normalizedGuide.content && normalizedGuide.content.includes('::product-box') || normalizedGuide.content && normalizedGuide.content.includes('[product-box:')) {
+    const boxIds = extractProductBoxIds(normalizedGuide.content);
+    const catalog = await listOfferRecords(resolve(repoRoot, 'data/commerce/products.json'));
+    const boxImages = boxIds
+      .map((id) => catalog.find((o) => o.id === id))
+      .filter((offer): offer is any => offer != null)
+      .flatMap((offer) => {
+        const primary = getPrimaryProductImage(offer);
+        return primary ? [primary.url] : [];
+      });
+    for (const imgUrl of boxImages) {
+      const cleanImgRel = imgUrl.replace(/^\/+/, '');
+      const localImgRelPath = git.normalizeGitPath(join('public', cleanImgRel.replace(/^public[/\\]/, '')));
+      const localImgAbsPath = resolve(repoRoot, localImgRelPath);
+      try {
+        const imgStat = await stat(localImgAbsPath);
+        if (imgStat.isFile()) {
+          targetsToStage.push(localImgRelPath);
+        }
+      } catch {
+        // Local image not found on disk; continue
+      }
+    }
   }
 
   if (options.dryRun) {
