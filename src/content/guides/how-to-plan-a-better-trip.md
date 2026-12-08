@@ -27,12 +27,9 @@ relatedTools: []
 relatedChecklists: []
 relatedVideos: []
 affiliateProducts:
-  - id: "mavely-e-IJ6tnHOX8Qb"
+  - id: "mavely-ij6tnhox8qb"
     note: ""
     ctaText: "Explore Tripadvisor Reviews & Experiences"
-  - id: "mavely-e-IJ6tnHOX8Qb"
-    note: ""
-    ctaText: "Compare Hotel Deals & Book Your Stay"
 ---
 
 # How to Plan a Better Trip: Reviews, Attractions, Hotels and Local Experiences

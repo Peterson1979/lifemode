@@ -88,7 +88,3 @@ Useful pet purchases should make everyday life easier for both animals and their
 An interactive toy can create more opportunities for shared play, while a suitable dog bed can provide a dedicated place to rest. The best choice depends on the animal, the household routine, and the practical requirements of the product.
 
 Both options are worth comparing if you are looking for straightforward additions to a pet-friendly home.
-
-::product-box{id="meohui-interactive-cat-toy-set"}
-
-::product-box{id="eheyciga-orthopedic-dog-bed"}

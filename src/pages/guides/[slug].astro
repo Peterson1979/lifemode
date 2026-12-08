@@ -10,7 +10,8 @@ import {
   generateBreadcrumbSchema,
 } from '../../utils/seo';
 import { isPubliclyVisibleGuide, guideSlug } from '../../utils/guides';
-import { renderMarkdownToHtml } from '../../utils/markdown-renderer';
+import { renderMarkdownToHtml, needsAffiliateAwareRendering } from '../../utils/markdown-renderer';
+import { getArticleSummaryProducts } from '../../lib/commerce/affiliate-renderer';
 
 export async function getStaticPaths() {
   // Only publicly published guides become routes; DRAFT/REVIEWED/APPROVED/STORED
@@ -25,14 +26,17 @@ export async function getStaticPaths() {
 const { guide } = Astro.props;
 const { Content } = await render(guide);
 const slug = guideSlug(guide.id);
-// Guides that embed affiliate product-box directives are rendered through the
-// shared markdown renderer so the boxes resolve inline at their source positions
-// instead of being appended after the article. Other guides keep Astro's renderer.
+// Guides that embed affiliate markup (product-box directives or aff: links) are
+// rendered through the shared markdown renderer so boxes/links resolve inline at
+// their source positions. The same check runs in the editorial preview, so the
+// two rendering paths cannot drift apart.
 const rawBody = guide.body || '';
-const hasProductBoxDirective = /::product-box\{|\[product-box:/.test(rawBody);
-const renderedBodyHtml = hasProductBoxDirective
+const renderedBodyHtml = needsAffiliateAwareRendering(rawBody)
   ? renderMarkdownToHtml(rawBody, { context: 'guide' })
   : '';
+// The end-of-article summary only carries products that are not already embedded
+// inline at their contextual position and that can actually render publicly.
+const summaryProducts = getArticleSummaryProducts(rawBody, guide.data.affiliateProducts);
 
 const canonicalUrl = getCanonicalUrl(`/guides/${slug}`);
 
@@ -108,11 +112,11 @@ const breadcrumbs = [
       {renderedBodyHtml ? <Fragment set:html={renderedBodyHtml} /> : <Content />}
     </div>
 
-    {guide.data.affiliateProducts && guide.data.affiliateProducts.length > 0 && (
+    {summaryProducts.length > 0 && (
       <section class="guide-recommended-products" aria-label="Recommended Products">
         <h3 class="guide-recommended-heading">Recommended Gear & Tools</h3>
         <div class="guide-product-boxes-list">
-          {guide.data.affiliateProducts.map((p) => {
+          {summaryProducts.map((p) => {
             const offerId = typeof p === 'string' ? p : ('id' in p ? p.id : undefined);
             if (offerId) {
               const note = typeof p === 'object' && 'note' in p ? p.note : undefined;
@@ -353,19 +357,8 @@ const breadcrumbs = [
     gap: var(--space-6, 1.5rem);
   }
 
-  :global(.affiliate-contextual-link) {
-    color: var(--color-primary, #0f766e);
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
-    font-weight: 500;
-    transition: color 0.15s ease;
-  }
-
-  :global(.affiliate-contextual-link:hover) {
-    color: #0d9488;
-    text-decoration-thickness: 2px;
-  }
+  /* Affiliate/inline link styling is defined once in src/styles/global.css so
+     every article template shares the same non-hover appearance. */
 
   @media (max-width: 640px) {
     :global(.product-callout-body) {

@@ -6,6 +6,21 @@
 
 import { renderAffiliateProductBoxHtml, resolveContextualAffiliateOffer } from '../lib/commerce/affiliate-renderer.ts';
 
+/**
+ * True when an article body contains affiliate markup that only the shared
+ * renderer resolves (`::product-box{...}`, `[product-box:id]`, `[text](aff:id)`
+ * or `[text](product:id)`). Both the editorial preview and the published page
+ * use this single check so their affiliate placement can never diverge.
+ */
+export function needsAffiliateAwareRendering(markdown: string): boolean {
+  if (!markdown) return false;
+  return (
+    /::product-box\{/.test(markdown) ||
+    /\[product-box:[a-z0-9-]+\]/i.test(markdown) ||
+    /\]\(\s*(?:aff|product):[a-z0-9-]+\s*\)/i.test(markdown)
+  );
+}
+
 export function cleanUtf8Characters(str: string): string {
   if (!str) return '';
   return str;

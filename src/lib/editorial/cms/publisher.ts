@@ -1,5 +1,6 @@
 import { resolve, relative, join } from 'node:path';
 import { stat, readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { z } from 'zod';
 import { GitCli } from '../git-publisher/git-cli.ts';
 import { writeGuideFile, computeReadingTime } from './guides.ts';
@@ -8,6 +9,10 @@ import { writeChecklistFile } from './checklists.ts';
 import { saveLifeHack, extractYouTubeVideoId, getYouTubeThumbnailUrl } from './life-hacks.ts';
 import { writePicksArticleFile, parseMarkdownFile } from './picks.ts';
 import { normalizePicksCategories } from '../../../utils/picks-categories.ts';
+import {
+  extractProductBoxIds,
+  findUnrenderableProductBoxIds,
+} from '../../commerce/affiliate-renderer.ts';
 import {
   guidePublicPath,
   normalizeGuideCategory,
@@ -315,10 +320,56 @@ export interface PublishResult {
   commitHash?: string;
   message: string;
   errors?: string[];
+  targets?: string[];
 }
 
 export type PublishGuideOptions = PublishOptions;
 export type PublishGuideResult = PublishResult;
+
+// -------------------------------------------------------------
+// 4b. Affiliate Product Box Guards
+// -------------------------------------------------------------
+
+/**
+ * A product box only renders when its offer exists in the catalog that ships
+ * with the repository, is ACTIVE, and is eligible for the target context.
+ * Publishing an article whose box cannot render would silently strip the box
+ * from the live page while the local preview (which reads the working-tree
+ * catalog) still shows it. Block that at publish time instead.
+ */
+function validateAffiliateBoxes(
+  body: string,
+  context: 'guide' | 'picks'
+): string[] {
+  const label = context === 'picks' ? 'Picks' : 'Guides';
+  return findUnrenderableProductBoxIds(body, { context }).map(
+    (id) =>
+      `Affiliate product box "${id}" cannot render publicly: no ACTIVE offer with that id is eligible for ${label} in data/commerce/products.json. Add/activate the offer first, then publish.`
+  );
+}
+
+/**
+ * Offers live in data/commerce/products.json, which is the file Cloudflare
+ * builds from. When a published article embeds affiliate boxes (inline or via
+ * frontmatter), that catalog entry must travel with the article commit or the
+ * box disappears in production. Returns the catalog path to stage, if any.
+ */
+function getAffiliateCatalogStageTarget(
+  git: GitCli,
+  repoRoot: string,
+  options: { body: string; products?: unknown[] }
+): string | null {
+  // Tests and previews point the renderer at a throwaway catalog; never commit that.
+  if (process.env.LIFEMODE_OFFERS_PATH) return null;
+
+  const usesAffiliates =
+    extractProductBoxIds(options.body || '').length > 0 ||
+    (Array.isArray(options.products) && options.products.length > 0);
+  if (!usesAffiliates) return null;
+
+  if (!existsSync(resolve(repoRoot, 'data/commerce/products.json'))) return null;
+  return git.normalizeGitPath('data/commerce/products.json');
+}
 
 // -------------------------------------------------------------
 // 5. Publisher Functions
@@ -343,6 +394,17 @@ export async function publishGuide(
       route: '',
       errors: validation.errors,
       message: `Validation failed: ${validation.errors.join(' | ')}`,
+    };
+  }
+
+  const affiliateErrors = validateAffiliateBoxes(normalizedGuide.content || '', 'guide');
+  if (affiliateErrors.length > 0) {
+    return {
+      status: 'validation-failed',
+      filePath: '',
+      route: '',
+      errors: affiliateErrors,
+      message: `Validation failed: ${affiliateErrors.join(' | ')}`,
     };
   }
 
@@ -372,12 +434,21 @@ export async function publishGuide(
     }
   }
 
+  const affiliateCatalogTarget = getAffiliateCatalogStageTarget(git, repoRoot, {
+    body: normalizedGuide.content || '',
+    products: (normalizedGuide as any).affiliateProducts,
+  });
+  if (affiliateCatalogTarget && !targetsToStage.includes(affiliateCatalogTarget)) {
+    targetsToStage.push(affiliateCatalogTarget);
+  }
+
   if (options.dryRun) {
     return {
       status: 'success',
       filePath: absoluteFilePath,
       route,
-      message: `[DRY RUN] Guide "${normalizedGuide.title}" successfully formatted and written to ${relativeTarget}. No Git changes pushed.`,
+      targets: targetsToStage,
+      message: `[DRY RUN] Guide "${normalizedGuide.title}" successfully formatted and written to ${relativeTarget}. Targets to stage: [${targetsToStage.join(', ')}]. No Git changes pushed.`,
     };
   }
 
@@ -672,6 +743,17 @@ export async function publishPicksArticle(
     };
   }
 
+  const affiliateErrors = validateAffiliateBoxes(article.content || '', 'picks');
+  if (affiliateErrors.length > 0) {
+    return {
+      status: 'validation-failed',
+      filePath: '',
+      route: '',
+      errors: affiliateErrors,
+      message: `Validation failed: ${affiliateErrors.join(' | ')}`,
+    };
+  }
+
   const slug = article.slug.trim();
   const route = `/picks/articles/${slug}/`;
   const repoRoot = resolve(options.repoRoot || process.cwd());
@@ -704,6 +786,14 @@ export async function publishPicksArticle(
     } catch {
       // Local image not found on disk
     }
+  }
+
+  const affiliateCatalogTarget = getAffiliateCatalogStageTarget(git, repoRoot, {
+    body: article.content || '',
+    products: article.affiliateProducts,
+  });
+  if (affiliateCatalogTarget && !targetsToStage.includes(affiliateCatalogTarget)) {
+    targetsToStage.push(affiliateCatalogTarget);
   }
 
   if (options.dryRun) {

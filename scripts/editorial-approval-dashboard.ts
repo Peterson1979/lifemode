@@ -3529,23 +3529,39 @@ window.insertAffiliateBoxIntoArticle = (id, title) => {
 
   const cursorPos = isPicks ? lastPicksCursorPos : lastGuideCursorPos;
   let start = (cursorPos && cursorPos.start >= 0) ? cursorPos.start : targetTextarea.selectionStart;
-  let end = (cursorPos && cursorPos.end >= 0) ? cursorPos.end : targetTextarea.selectionEnd;
   if (start < 0 || start === undefined || isNaN(start)) {
     start = currentText.length;
-    end = currentText.length;
   }
 
+  // Never split a sentence or an emphasis span: if the caret sits inside a line
+  // of text, place the box after the current paragraph instead.
+  const restOfLine = currentText.slice(start).split(/\\r?\\n/, 1)[0];
+  if (/\\S/.test(restOfLine)) {
+    const paragraphBreak = currentText.slice(start).search(/\\r?\\n\\s*\\r?\\n/);
+    start = paragraphBreak === -1 ? currentText.length : start + paragraphBreak;
+  }
+
+  // Preserve all existing article text: never overwrite selected text
+  const before = currentText.slice(0, start);
+  const after = currentText.slice(start);
+
+  // Determine appropriate prefix (blank line before directive unless at document start or preceded by blank line)
   let prefix = '\\n\\n';
-  let suffix = '\\n\\n';
-  if (start === 0 || currentText.slice(0, start).endsWith('\\n\\n')) {
+  if (start === 0 || /\\r?\\n\\s*\\r?\\n\\s*$/.test(before)) {
     prefix = '';
-  } else if (currentText.slice(0, start).endsWith('\\n')) {
+  } else if (/\\r?\\n\\s*$/.test(before)) {
     prefix = '\\n';
   }
 
+  // Determine appropriate suffix (blank line after directive unless at document end or followed by blank line)
+  let suffix = '\\n\\n';
+  if (!after || /^\\s*\\r?\\n\\s*\\r?\\n/.test(after)) {
+    suffix = '';
+  } else if (/^\\s*\\r?\\n/.test(after)) {
+    suffix = '\\n';
+  }
+
   const snippet = prefix + '::product-box{id="' + id + '"}' + suffix;
-  const before = currentText.slice(0, start);
-  const after = currentText.slice(end);
   targetTextarea.value = before + snippet + after;
 
   const newPos = start + snippet.length;

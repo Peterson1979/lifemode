@@ -10,7 +10,8 @@ import {
   generateBreadcrumbSchema,
 } from '../../utils/seo';
 import { isPubliclyVisibleGuide, guideSlug } from '../../utils/guides';
-import { renderMarkdownToHtml } from '../../utils/markdown-renderer';
+import { renderMarkdownToHtml, needsAffiliateAwareRendering } from '../../utils/markdown-renderer';
+import { getArticleSummaryProducts } from '../../lib/commerce/affiliate-renderer';
 import {
   GUIDE_CATEGORY_NAMES,
   normalizeGuideCategory,
@@ -38,13 +39,17 @@ const { Content } = await render(guide);
 const slug = guideSlug(guide.id);
 const categoryName = GUIDE_CATEGORY_NAMES[category];
 
-// Guides that embed affiliate product-box directives render through the shared
-// markdown renderer so the boxes resolve inline at their source positions.
+// Guides that embed affiliate markup (product-box directives or aff: links) are
+// rendered through the shared markdown renderer so boxes/links resolve inline at
+// their source positions. The same check runs in the editorial preview, so the
+// two rendering paths cannot drift apart.
 const rawBody = guide.body || '';
-const hasProductBoxDirective = /::product-box\{|\[product-box:/.test(rawBody);
-const renderedBodyHtml = hasProductBoxDirective
+const renderedBodyHtml = needsAffiliateAwareRendering(rawBody)
   ? renderMarkdownToHtml(rawBody, { context: 'guide' })
   : '';
+// The end-of-article summary only carries products that are not already embedded
+// inline at their contextual position and that can actually render publicly.
+const summaryProducts = getArticleSummaryProducts(rawBody, guide.data.affiliateProducts);
 
 const canonicalUrl = getCanonicalUrl(`/${category}/${slug}`);
 
@@ -122,11 +127,11 @@ const breadcrumbs = [
       {renderedBodyHtml ? <Fragment set:html={renderedBodyHtml} /> : <Content />}
     </div>
 
-    {guide.data.affiliateProducts && guide.data.affiliateProducts.length > 0 && (
+    {summaryProducts.length > 0 && (
       <section class="guide-recommended-products" aria-label="Recommended Products">
         <h3 class="guide-recommended-heading">Recommended Gear & Tools</h3>
         <div class="guide-product-boxes-list">
-          {guide.data.affiliateProducts.map((p: any) => {
+          {summaryProducts.map((p: any) => {
             const offerId = typeof p === 'string' ? p : ('id' in p ? p.id : undefined);
             if (offerId) {
               const note = typeof p === 'object' && 'note' in p ? p.note : undefined;

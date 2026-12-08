@@ -72,7 +72,3 @@ These products solve different problems, so the more useful choice depends on yo
 A smoother packing routine does not necessarily require expensive luggage or complicated travel accessories. Packing cubes can make it easier to organize belongings, while a digital luggage scale helps check baggage weight before leaving home.
 
 Both are practical additions to a travel kit, provided their dimensions, features, and specifications match your actual needs.
-
-::product-box{id="compression-packing-cubes"}
-
-::product-box{id="digital-luggage-scale"}

@@ -27,10 +27,7 @@ relatedTools: []
 relatedChecklists: []
 relatedVideos: []
 affiliateProducts:
-  - id: "mavely-LT948gFPl8b"
-    note: ""
-    ctaText: "Search Tripadvisor Hotel Reviews"
-  - id: "mavely-LT948gFPl8b"
+  - id: "mavely-lt948gfpl8b"
     note: ""
     ctaText: "Book Your Ideal Hotel"
 ---

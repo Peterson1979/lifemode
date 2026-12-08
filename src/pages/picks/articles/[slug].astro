@@ -10,6 +10,7 @@ import {
 } from '../../../utils/seo';
 import { isPubliclyVisiblePicksArticle, picksArticleSlug, getPicksArticleCategories } from '../../../utils/picks';
 import { renderMarkdownToHtml } from '../../../utils/markdown-renderer';
+import { getArticleSummaryProducts } from '../../../lib/commerce/affiliate-renderer';
 import { getPublishedPicksArticle } from '../../../lib/editorial/cms/picks';
 
 export async function getStaticPaths() {
@@ -141,13 +142,7 @@ const breadcrumbSchema = generateBreadcrumbSchema([
 
     <!-- Product Summary List if affiliateProducts are configured (skipping offers already embedded inline in body) -->
     {(() => {
-      const inlineBoxIds = new Set(
-        Array.from((article.body || '').matchAll(/::product-box\{id=["']?([a-z0-9-]+)["']?/gi)).map((m) => m[1])
-      );
-      const remainingProducts = (article.data.affiliateProducts || []).filter((p) => {
-        const offerId = typeof p === 'string' ? p : ('id' in p ? p.id : undefined);
-        return offerId && !inlineBoxIds.has(offerId);
-      });
+      const remainingProducts = getArticleSummaryProducts(rawBody, article.data.affiliateProducts);
       if (remainingProducts.length === 0) return null;
       return (
         <section class="picks-recommended-products" aria-label="Featured Picks in This Article">

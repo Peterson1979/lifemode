@@ -27,12 +27,9 @@ relatedTools: []
 relatedChecklists: []
 relatedVideos: []
 affiliateProducts:
-  - id: "mavely-e/kh4q35bJ8Qb"
+  - id: "mavely-kh4q35bj8qb"
     note: ""
     ctaText: "Compare Vacation Rental Options"
-  - id: "mavely-e/kh4q35bJ8Qb"
-    note: ""
-    ctaText: "Book Your Perfect Stay"
 ---
 
 # Vacation Rentals vs. Hotels: How to Choose the Best Stay for Your Next Trip

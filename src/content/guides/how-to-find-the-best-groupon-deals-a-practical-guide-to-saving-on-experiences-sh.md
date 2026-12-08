@@ -207,10 +207,8 @@ Take a few minutes to compare the offers, read the conditions, and calculate the
 
 **[Explore Groupon Deals and Discover Available Offers](https://mavely.app.link/e/BkQUR9mnuPb)**
 
----
-
-*Affiliate Disclosure: This
-
 ::product-box{id="bkqur9mnupb"}
 
- article contains affiliate links. If you make a purchase through these links, LifeMode may earn a commission at no additional cost to you. Our recommendations and shopping guidance are intended to help readers make informed purchasing decisions.*
+---
+
+*Affiliate Disclosure: This article contains affiliate links. If you make a purchase through these links, LifeMode may earn a commission at no additional cost to you. Our recommendations and shopping guidance are intended to help readers make informed purchasing decisions.*

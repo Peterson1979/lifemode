@@ -131,6 +131,117 @@ export function resolveContextualAffiliateOffer(
   };
 }
 
+const PRODUCT_BOX_DIRECTIVE_RE = /::product-box\{\s*id=["'\u201c\u201d\u2018\u2019]?([a-z0-9-]+)["'\u201c\u201d\u2018\u2019]?/gi;
+const PRODUCT_BOX_SHORTCODE_RE = /\[product-box:([a-z0-9-]+)\]/gi;
+
+/**
+ * Extracts every affiliate product box referenced by an article body, in source order.
+ * Supports `::product-box{id="slug"}` and `[product-box:slug]`.
+ */
+export function extractProductBoxIds(content: string): string[] {
+  if (!content) return [];
+  const ids: string[] = [];
+  const seen = new Set<string>();
+  for (const match of content.matchAll(PRODUCT_BOX_DIRECTIVE_RE)) {
+    addUnique(ids, seen, match[1]);
+  }
+  for (const match of content.matchAll(PRODUCT_BOX_SHORTCODE_RE)) {
+    addUnique(ids, seen, match[1]);
+  }
+  return ids;
+}
+
+function addUnique(list: string[], seen: Set<string>, rawId: string): void {
+  const id = (rawId || '').trim().toLowerCase();
+  if (!id || seen.has(id)) return;
+  seen.add(id);
+  list.push(id);
+}
+
+/**
+ * Returns the product box ids that would render nothing on the published page
+ * (unknown offer, inactive offer, or offer not eligible for the given context).
+ * Publishing guards use this so an article can never silently lose a box.
+ */
+export function findUnrenderableProductBoxIds(
+  content: string,
+  options: ProductBoxRenderOptions = {}
+): string[] {
+  return extractProductBoxIds(content).filter(
+    (id) => !renderAffiliateProductBoxHtml(id, options)
+  );
+}
+
+/**
+ * Drops frontmatter `affiliateProducts` that are already embedded inline via a
+ * product-box directive or a legacy `<div class="product-callout">` block, so an
+ * article never shows the same box twice (once at its contextual position and
+ * once in the end-of-article product summary). Also drops repeated ids so a
+ * duplicated reference cannot render two boxes.
+ * Shared by the guide, category and picks article templates.
+ */
+export function filterProductsEmbeddedInline<T>(
+  body: string,
+  products: T[] | undefined
+): T[] {
+  if (!Array.isArray(products) || products.length === 0) return [];
+  const source = body || '';
+  const inlineIds = new Set(extractProductBoxIds(source));
+  const catalog = getCatalogCache();
+  const seen = new Set<string>();
+
+  return products.filter((product) => {
+    const id = typeof product === 'string' ? product : (product as any)?.id;
+    if (!id) return false;
+    const key = String(id).trim();
+
+    // An article never renders the same referenced product twice.
+    if (seen.has(key.toLowerCase())) return false;
+    seen.add(key.toLowerCase());
+
+    if (inlineIds.has(key.toLowerCase())) return false;
+
+    // Legacy inline boxes are raw HTML, not directives. If the body already
+    // links to this offer's exact affiliate URL, the box is already on the page.
+    const offer = catalog.find((o) => o.id === key);
+    const url = offer?.affiliateUrl?.trim();
+    if (url && source.includes(url)) return false;
+
+    return true;
+  });
+}
+
+/**
+ * Drops summary products that would render nothing publicly (unknown offer,
+ * inactive offer, or offer not eligible for guides/picks). Without this the
+ * end-of-article summary could render an empty "Recommended Gear" heading.
+ */
+export function filterRenderableAffiliateProducts<T>(products: T[] | undefined): T[] {
+  if (!Array.isArray(products) || products.length === 0) return [];
+  const catalog = getCatalogCache();
+  return products.filter((product) => {
+    const id = typeof product === 'string' ? product : (product as any)?.id;
+    if (!id) return false;
+    const offer = catalog.find((o) => o.id === String(id).trim());
+    if (!offer) return false;
+    const isActive = offer.status === 'ACTIVE' || offer.state === 'ACTIVE';
+    const isEligible = offer.eligibleForGuides === true || offer.eligibleForPicks === true;
+    return isActive && isEligible;
+  });
+}
+
+/**
+ * The products that belong in an article's end-of-article summary: frontmatter
+ * products minus anything already embedded inline, minus anything unrenderable.
+ * Shared by every article template so placement rules cannot diverge.
+ */
+export function getArticleSummaryProducts<T>(
+  body: string,
+  products: T[] | undefined
+): T[] {
+  return filterRenderableAffiliateProducts(filterProductsEmbeddedInline(body, products));
+}
+
 /**
  * Replaces both product box shortcodes and contextual affiliate links in Markdown/HTML.
  *
