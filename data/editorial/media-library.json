@@ -1,11 +1,11 @@
 [
   {
-    "id": "med-6b7fa434",
-    "fileName": "test-pixel.png",
-    "url": "/images/guides/test-pixel-6b7fa434f92a.png",
-    "mimeType": "image/png",
-    "size": 70,
-    "uploadedAt": "2026-12-08T18:40:25.347Z"
+    "id": "med-98efd0a0",
+    "fileName": "test-printable-checklist.pdf",
+    "url": "/images/guides/test-printable-checklist-98efd0a0397d.pdf",
+    "mimeType": "application/pdf",
+    "size": 328,
+    "uploadedAt": "2026-11-11T11:20:05.172Z"
   },
   {
     "id": "med-d9db7d55",
@@ -14,46 +14,6 @@
     "mimeType": "image/jpeg",
     "size": 1772033,
     "uploadedAt": "2026-12-08T16:29:42.006Z"
-  },
-  {
-    "id": "med-6b7fa434",
-    "fileName": "browser-test-featured.png",
-    "url": "/images/guides/browser-test-featured-6b7fa434f92a.png",
-    "mimeType": "image/png",
-    "size": 70,
-    "uploadedAt": "2026-12-08T16:12:54.531Z"
-  },
-  {
-    "id": "med-9650f149",
-    "fileName": "test-replacement-upload.jpg",
-    "url": "/images/guides/test-replacement-upload-9650f149d622.jpg",
-    "mimeType": "image/jpeg",
-    "size": 134,
-    "uploadedAt": "2026-12-08T16:12:53.877Z"
-  },
-  {
-    "id": "med-2feae2af",
-    "fileName": "test-cheat-sheet.pdf",
-    "url": "/images/guides/test-cheat-sheet-2feae2af448d.pdf",
-    "mimeType": "application/pdf",
-    "size": 22,
-    "uploadedAt": "2026-12-08T16:12:29.329Z"
-  },
-  {
-    "id": "med-572298bc",
-    "fileName": "test-recipe-card.png",
-    "url": "/images/guides/test-recipe-card-572298bc5b1a.png",
-    "mimeType": "image/png",
-    "size": 24,
-    "uploadedAt": "2026-12-08T16:12:29.024Z"
-  },
-  {
-    "id": "med-98efd0a0",
-    "fileName": "test-printable-checklist.pdf",
-    "url": "/images/guides/test-printable-checklist-98efd0a0397d.pdf",
-    "mimeType": "application/pdf",
-    "size": 328,
-    "uploadedAt": "2026-12-08T16:12:28.450Z"
   },
   {
     "id": "med-cffc929e",
