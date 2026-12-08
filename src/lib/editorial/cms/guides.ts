@@ -143,6 +143,22 @@ export function formatGuideMarkdown(guide: GuideData, lifecycleStatus: 'PUBLISHE
     }
   }
 
+  // Strip metadata labels that should never appear in the article body.
+  // These labels (Category, Meta description, Suggested slug) belong in
+  // frontmatter only, not in the visible body text.
+  const metadataLabelPatterns = [
+    /^\*\*Category:\*\*.*$/m,
+    /^\*\*Meta description:\*\*.*$/m,
+    /^\*\*Suggested slug:\*\*.*$/m,
+    /^\*\*Meta Description:\*\*.*$/m,
+    /^\*\*Suggested Slug:\*\*.*$/m,
+  ];
+  for (const pattern of metadataLabelPatterns) {
+    bodyContent = bodyContent.replace(pattern, '').trim();
+  }
+  // Clean up any resulting double blank lines
+  bodyContent = bodyContent.replace(/\n{3,}/g, '\n\n');
+
   const yamlStr = yaml.dump(cleanFrontmatter, { lineWidth: -1, noCompatMode: true });
   return `---\n${yamlStr}---\n\n${bodyContent}\n`;
 }
@@ -161,9 +177,16 @@ const STOP_WORDS = new Set([
 ]);
 
 export function parseArticleTitleAndBody(raw: string): { title: string; body: string } {
-  const trimmed = (raw || '').trim();
+  let trimmed = (raw || '').trim();
   if (!trimmed) {
     return { title: 'Untitled Guide', body: '' };
+  }
+
+  // Strip YAML frontmatter if present so the title/body extraction operates
+  // on the actual markdown body, not on frontmatter fields.
+  const fmMatch = trimmed.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n([\s\S]*)$/);
+  if (fmMatch) {
+    trimmed = fmMatch[1].trim();
   }
 
   const lines = trimmed.split(/\r?\n/);
