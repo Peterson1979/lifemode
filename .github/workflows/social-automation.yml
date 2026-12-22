@@ -1,9 +1,9 @@
 name: Scheduled Social Automation
 
 on:
-  schedule:
-    # Runs at 12:30 UTC / 14:30 CEST daily (after 06:00 editorial and 09:00 watchdog catch-up, allowing site build and deploy)
-    - cron: '30 12 * * *'
+  # Schedule disabled 2026-12-21: this pipeline reads empty data/topics/published.json
+  # and removed pillar directories, so scheduled runs found no candidates.
+  # Superseded by guide-social-automation.yml (src/content/guides). Manual dispatch only.
   workflow_dispatch:
     inputs:
       publish:
