@@ -1,7 +1,8 @@
 import { promises as fs } from 'node:fs';
 import { resolve, join } from 'node:path';
 import yaml from 'js-yaml';
-export type { GuideCategory, GuideData } from './types.ts';
+import type { GuideCategory, GuideData } from './types.ts';
+export type { GuideCategory, GuideData };
 import { slugify } from './drafts.ts';
 import { AIRouter } from '../../ai/router.ts';
 import { normalizeGuideCategory } from '../guide-categories.ts';
@@ -33,24 +34,25 @@ export function parseMarkdownFile(raw: string): { frontmatter: Record<string, an
       const colonIndex = line.indexOf(':');
       if (colonIndex === -1) continue;
       const key = line.slice(0, colonIndex).trim();
-      let val = line.slice(colonIndex + 1).trim();
+      const rawVal = line.slice(colonIndex + 1).trim();
+      let val: unknown = rawVal;
 
-      if (val.startsWith('"') && val.endsWith('"')) {
+      if (rawVal.startsWith('"') && rawVal.endsWith('"')) {
         try {
-          val = JSON.parse(val);
+          val = JSON.parse(rawVal);
         } catch {
-          val = val.slice(1, -1);
+          val = rawVal.slice(1, -1);
         }
-      } else if (val.startsWith('[') && val.endsWith(']')) {
+      } else if (rawVal.startsWith('[') && rawVal.endsWith(']')) {
         try {
-          val = JSON.parse(val);
+          val = JSON.parse(rawVal);
         } catch {
           val = [];
         }
-      } else if (val === 'true') {
-        val = true as any;
-      } else if (val === 'false') {
-        val = false as any;
+      } else if (rawVal === 'true') {
+        val = true;
+      } else if (rawVal === 'false') {
+        val = false;
       }
       frontmatter[key] = val;
     }
@@ -317,6 +319,8 @@ Return ONLY valid raw JSON without markdown code fences or extra commentary.`;
 
     const res = await router.route({
       prompt,
+      // AIRequest.taskType is required; this call generates SEO metadata.
+      taskType: 'content_generation',
       temperature: 0.2,
       maxOutputTokens: 250,
     });

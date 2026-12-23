@@ -301,7 +301,7 @@ export async function runScheduledEditorialAutomation(
       `Scheduled Editorial Run: [${scheduledStatus}]`,
       `Duration: ${Math.max(1, Date.now() - startTime)}ms`,
       `Processed: ${counts.processed} (Succeeded: ${counts.succeeded}, Rejected: ${counts.rejected}, Published: ${counts.published})`,
-      guideResult ? `Guides Cadence: [${guideResult.status}] ${guideResult.action || 'NONE'} ${guideResult.slug || ''}` : '',
+      // No Guides Cadence line: guideResult is always undefined (step 5 above).
       `Push to Remote: ${pushedToRemote ? 'COMPLETED' : 'SKIPPED'}`,
       `\nPipeline Details:\n${automationResult.summary}`,
     ].filter(Boolean);

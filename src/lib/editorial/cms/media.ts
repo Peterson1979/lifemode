@@ -74,7 +74,9 @@ export async function uploadMediaAsset(input: {
   if (r2Storage.isConfigured()) {
     const r2Result = await r2Storage.uploadAsset({
       topicId: input.topicId || 'editorial',
-      pillar: 'guides',
+      // Editorial uploads have no pillar ('guides' is not a PillarSlug) and the
+      // R2 provider never reads this field; customKey below sets the path.
+      pillar: 'life',
       assetHash: hash,
       buffer,
       mimeType,

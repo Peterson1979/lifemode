@@ -10,15 +10,17 @@ const MIN_SOURCE_WIDTH = 800;
 const MIN_SOURCE_HEIGHT = 600;
 
 /** Builds a short, English, topic-focused query for the Pexels search endpoint. */
-export function buildPexelsQuery(request: Pick<ImageGenerationRequest, 'articleTitle' | 'pillar' | 'prompt' | 'category'>): string {
-  const raw = request.articleTitle || request.prompt || request.category || request.pillar;
+export function buildPexelsQuery(request: Pick<ImageGenerationRequest, 'articleTitle' | 'pillar' | 'prompt'>): string {
+  // ImageGenerationRequest has no category field; both callers passed
+  // category === pillar, so falling back to pillar is behavior-identical.
+  const raw = request.articleTitle || request.prompt || request.pillar;
   const cleaned = raw
     .replace(/[^a-zA-Z0-9\s-]/g, ' ')
     .replace(/\b(complete|ultimate|practical|guide|everything|you|need|to|know|about|202\d)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  const category = (request.category || request.pillar || '').replace(/-/g, ' ');
-  return `${cleaned || category} editorial lifestyle photograph`.slice(0, 120).trim();
+  const pillarLabel = (request.pillar || '').replace(/-/g, ' ');
+  return `${cleaned || pillarLabel} editorial lifestyle photograph`.slice(0, 120).trim();
 }
 
 export class PexelsSocialImageProvider implements ISocialImageProvider {

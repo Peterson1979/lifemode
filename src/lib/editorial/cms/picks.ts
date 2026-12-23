@@ -31,24 +31,25 @@ export function parseMarkdownFile(raw: string): { frontmatter: Record<string, an
       const colonIndex = line.indexOf(':');
       if (colonIndex === -1) continue;
       const key = line.slice(0, colonIndex).trim();
-      let val = line.slice(colonIndex + 1).trim();
+      const rawVal = line.slice(colonIndex + 1).trim();
+      let val: unknown = rawVal;
 
-      if (val.startsWith('"') && val.endsWith('"')) {
+      if (rawVal.startsWith('"') && rawVal.endsWith('"')) {
         try {
-          val = JSON.parse(val);
+          val = JSON.parse(rawVal);
         } catch {
-          val = val.slice(1, -1);
+          val = rawVal.slice(1, -1);
         }
-      } else if (val.startsWith('[') && val.endsWith(']')) {
+      } else if (rawVal.startsWith('[') && rawVal.endsWith(']')) {
         try {
-          val = JSON.parse(val);
+          val = JSON.parse(rawVal);
         } catch {
           val = [];
         }
-      } else if (val === 'true') {
-        val = true as any;
-      } else if (val === 'false') {
-        val = false as any;
+      } else if (rawVal === 'true') {
+        val = true;
+      } else if (rawVal === 'false') {
+        val = false;
       }
       frontmatter[key] = val;
     }

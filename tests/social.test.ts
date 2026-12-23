@@ -34,6 +34,7 @@ import {
   type ISocialPlatformAdapter,
   type SocialPlatform,
   type ISocialHistoryRepository,
+  type SocialManifestEntry,
   resolveDestinationUrl,
   runGuideSocialPipeline,
 } from '../src/lib/social/index.ts';
@@ -128,6 +129,41 @@ function createMockValidVisualAsset(overrides: Partial<SocialVisualAsset> = {}):
     buffer: Buffer.from('<svg width="1080" height="1350"></svg>'),
     url: 'https://images.lifemode.life/social/asset-12345.svg',
     ...overrides,
+  };
+}
+
+function createMockGuide(overrides: {
+  slug: string;
+  topicId: string;
+  title: string;
+  pubDate: string;
+  pillar?: StoredArticle['pillar'];
+  category?: string;
+}): StoredArticle {
+  const pillar = overrides.pillar ?? 'food-drink';
+  return {
+    identity: { slug: overrides.slug, topicId: overrides.topicId, pillar },
+    slug: overrides.slug,
+    pillar,
+    filePath: `src/content/guides/${overrides.slug}.md`,
+    content: `# ${overrides.title}`,
+    frontmatter: {
+      title: overrides.title,
+      description: `${overrides.title} — practical step-by-step guide.`,
+      pubDate: overrides.pubDate,
+      author: 'LifeMode',
+      tags: [pillar],
+      featured: false,
+      draft: false,
+      format: 'guide',
+      primaryIntent: 'informational',
+      affiliateIntent: false,
+      riskLevel: 'low',
+      sources: [],
+      version: 1,
+      lifecycleStatus: 'PUBLISHED',
+      ...(overrides.category ? { category: overrides.category } : {}),
+    } as StoredArticle['frontmatter'],
   };
 }
 
@@ -360,8 +396,8 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     const pkg = await fbAdapter.prepare(content, asset);
     assert.equal(pkg.platform, 'facebook');
     assert.ok(pkg.caption.includes('Calm Workspace Design Principles'));
-    assert.ok(pkg.caption.includes('Read the full article at https://lifemode.life/'));
-    assert.ok(pkg.caption.includes('https://lifemode.life/'));
+    assert.ok(pkg.caption.includes('Read the full article at https://lifemode.site/'));
+    assert.ok(pkg.caption.includes('https://lifemode.site/'));
     assert.ok(pkg.caption.includes('#LifeMode'));
     assert.ok(pkg.idempotencyKey.startsWith('lm-soc-top-12345-facebook-'));
   });
@@ -844,7 +880,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
 
     assert.equal(res.success, true);
     assert.equal(res.status, 'SUCCESS');
-    assert.equal(res.publicUrl, 'https://media.lifemode.life/social/offline-test/fedcba9876543210.svg');
+    assert.equal(res.publicUrl, 'https://media.lifemode.site/social/offline-test/fedcba9876543210.svg');
   });
 
   await t.test('33. No fabricated URL when storage is unavailable in live mode', async () => {
@@ -3062,44 +3098,44 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     assert.ok(destinationUrl.startsWith('https://lifemode.life/food-kitchen/'));
   });
 
-  await t.test('79. Discovered Guide routing: Morning sunlight / blue-light guide maps to operational pillar health and public URL under /guides/', async () => {
+  await t.test('79. Discovered Guide routing: Morning sunlight / blue-light guide maps to operational pillar health and public URL under /everyday-how-to/', async () => {
     const title = 'How to use morning sunlight and evening blue‑light control for deeper sleep';
     const slug = 'circadian-light-morning-sun-blue-light-sleep';
     const routing = resolveGuideRouting('everyday-how-to', title, slug);
 
     assert.equal(routing.pillar, 'health', 'Operational pillar must be health via keyword inference');
-    assert.equal(routing.publicRoute, 'guides', 'Public route must be guides');
-    assert.equal(routing.publicSection, 'guides', 'Public section must be guides');
+    assert.equal(routing.publicRoute, 'everyday-how-to', 'Public route must be the guide category');
+    assert.equal(routing.publicSection, 'everyday-how-to', 'Public section must be the guide category');
     assert.equal(routing.isGuide, true, 'Guide marker must be true');
 
-    const destinationUrl = resolveDestinationUrl('https://lifemode.life', {
+    const destinationUrl = resolveDestinationUrl('https://lifemode.site', {
       pillar: routing.pillar,
       slug,
       publicRoute: routing.publicRoute,
       isGuide: routing.isGuide,
     });
-    assert.equal(destinationUrl, `https://lifemode.life/guides/${slug}`);
-    assert.ok(destinationUrl.startsWith('https://lifemode.life/guides/'));
+    assert.equal(destinationUrl, `https://lifemode.site/everyday-how-to/${slug}`);
+    assert.ok(destinationUrl.startsWith('https://lifemode.site/everyday-how-to/'));
   });
 
-  await t.test('80. Discovered Guide routing: Claude/ChatGPT daily-life guide maps to operational pillar tech-ai and public URL under /guides/', async () => {
+  await t.test('80. Discovered Guide routing: Claude/ChatGPT daily-life guide maps to operational pillar tech-ai and public URL under /everyday-how-to/', async () => {
     const title = 'Organizing daily life and work with Claude and ChatGPT';
     const slug = 'organizing-daily-life-work-with-claude-chatgpt';
     const routing = resolveGuideRouting('everyday-how-to', title, slug);
 
     assert.equal(routing.pillar, 'tech-ai', 'Operational pillar must be tech-ai via keyword inference');
-    assert.equal(routing.publicRoute, 'guides', 'Public route must be guides');
-    assert.equal(routing.publicSection, 'guides', 'Public section must be guides');
+    assert.equal(routing.publicRoute, 'everyday-how-to', 'Public route must be the guide category');
+    assert.equal(routing.publicSection, 'everyday-how-to', 'Public section must be the guide category');
     assert.equal(routing.isGuide, true, 'Guide marker must be true');
 
-    const destinationUrl = resolveDestinationUrl('https://lifemode.life', {
+    const destinationUrl = resolveDestinationUrl('https://lifemode.site', {
       pillar: routing.pillar,
       slug,
       publicRoute: routing.publicRoute,
       isGuide: routing.isGuide,
     });
-    assert.equal(destinationUrl, `https://lifemode.life/guides/${slug}`);
-    assert.ok(destinationUrl.startsWith('https://lifemode.life/guides/'));
+    assert.equal(destinationUrl, `https://lifemode.site/everyday-how-to/${slug}`);
+    assert.ok(destinationUrl.startsWith('https://lifemode.site/everyday-how-to/'));
   });
 
   await t.test('81. Candidates with internal life pillar remain strictly excluded from standard social selection', async () => {
@@ -3124,55 +3160,132 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
   });
 
   await t.test('82. FilesystemContentRepository isolates standard articles and discovers guides via listGuides', async () => {
-    const contentRepo = new FilesystemContentRepository({
-      contentRoot: path.resolve(process.cwd(), 'src/content'),
-    });
+    // Synthetic content root: the three guides this test originally looked up
+    // in the live src/content tree no longer exist there, and repository
+    // behaviour must not depend on whichever guides happen to be published.
+    const contentRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'lm-content-repo-'));
+    try {
+      const guideFixture = (category: string, title: string) =>
+        [
+          '---',
+          `title: ${JSON.stringify(title)}`,
+          'description: "Fixture guide description."',
+          'pubDate: "2026-10-20"',
+          `category: ${JSON.stringify(category)}`,
+          'author: "LifeMode"',
+          'tags: ["guide"]',
+          'featured: false',
+          'draft: false',
+          'format: "guide"',
+          'primaryIntent: "informational"',
+          'affiliateIntent: false',
+          'riskLevel: "low"',
+          'sources: []',
+          'version: 1',
+          'lifecycleStatus: "PUBLISHED"',
+          '---',
+          '',
+          `# ${title}`,
+          '',
+        ].join('\n');
 
-    // Standard list() must NOT return guides (preserving standard social run and editorial isolation)
-    const articles = await contentRepo.list();
-    const hasGuidesInStandardList = articles.some((a) => a.isGuide || a.filePath.includes(path.join('content', 'guides')));
-    assert.equal(hasGuidesInStandardList, false, 'Standard list() must not include articles from guides collection');
+      await fs.mkdir(path.join(contentRoot, 'guides'), { recursive: true });
+      await fs.mkdir(path.join(contentRoot, 'home'), { recursive: true });
+      await fs.writeFile(
+        path.join(contentRoot, 'guides', 'how-to-clean-and-season-cast-iron-skillet-oil-polymerization.md'),
+        guideFixture('food-kitchen', 'How to clean and season a cast iron skillet using the oil polymerization protocol')
+      );
+      await fs.writeFile(
+        path.join(contentRoot, 'guides', 'circadian-light-morning-sun-blue-light-sleep.md'),
+        guideFixture('everyday-how-to', 'How to use morning sunlight and evening blue-light control for deeper sleep')
+      );
+      await fs.writeFile(
+        path.join(contentRoot, 'guides', 'organizing-daily-life-work-with-claude-chatgpt.md'),
+        guideFixture('everyday-how-to', 'Organizing daily life and work with Claude and ChatGPT')
+      );
+      // A standard (non-guide) article in a pillar directory.
+      await fs.writeFile(
+        path.join(contentRoot, 'home', 'standard-home-article.md'),
+        guideFixture('home', 'Standard Home Article').replace('format: "guide"', 'format: "standard"')
+      );
 
-    // listGuides() discovers guides with resolved operational pillar and public route
-    const guides = await contentRepo.listGuides();
-    assert.ok(guides.length >= 3, 'Should discover at least 3 guides');
+      const contentRepo = new FilesystemContentRepository({ contentRoot });
 
-    const castIron = guides.find((a) => a.slug === 'how-to-clean-and-season-cast-iron-skillet-oil-polymerization');
-    const morningLight = guides.find((a) => a.slug === 'circadian-light-morning-sun-blue-light-sleep');
-    const claudeChatgpt = guides.find((a) => a.slug === 'organizing-daily-life-work-with-claude-chatgpt');
+      // Standard list() must NOT return guides (preserving standard social run and editorial isolation)
+      const articles = await contentRepo.list();
+      assert.ok(articles.some((a) => a.slug === 'standard-home-article'), 'Standard list() must include the pillar article');
+      const hasGuidesInStandardList = articles.some((a) => a.isGuide || a.filePath.includes(path.join('content', 'guides')) || a.filePath.includes(`${path.sep}guides${path.sep}`));
+      assert.equal(hasGuidesInStandardList, false, 'Standard list() must not include articles from guides collection');
 
-    assert.ok(castIron, 'Cast-iron skillet guide should be discovered');
-    assert.equal(castIron.pillar, 'home', 'Cast-iron guide operational pillar must be home');
-    assert.equal(castIron.publicRoute, 'food-kitchen', 'Cast-iron guide public route must be food-kitchen');
+      // listGuides() discovers guides with resolved operational pillar and public route
+      const guides = await contentRepo.listGuides();
+      assert.equal(guides.length, 3, 'Should discover exactly the 3 fixture guides');
 
-    assert.ok(morningLight, 'Morning sunlight guide should be discovered');
-    assert.equal(morningLight.pillar, 'health', 'Morning sunlight guide operational pillar must be health');
-    assert.equal(morningLight.publicRoute, 'guides', 'Morning sunlight guide public route must be guides');
+      const castIron = guides.find((a) => a.slug === 'how-to-clean-and-season-cast-iron-skillet-oil-polymerization');
+      const morningLight = guides.find((a) => a.slug === 'circadian-light-morning-sun-blue-light-sleep');
+      const claudeChatgpt = guides.find((a) => a.slug === 'organizing-daily-life-work-with-claude-chatgpt');
 
-    assert.ok(claudeChatgpt, 'Claude/ChatGPT guide should be discovered');
-    assert.equal(claudeChatgpt.pillar, 'tech-ai', 'Claude/ChatGPT guide operational pillar must be tech-ai');
-    assert.equal(claudeChatgpt.publicRoute, 'guides', 'Claude/ChatGPT guide public route must be guides');
+      assert.ok(castIron, 'Cast-iron skillet guide should be discovered');
+      assert.equal(castIron.pillar, 'home', 'Cast-iron guide operational pillar must be home');
+      assert.equal(castIron.publicRoute, 'food-kitchen', 'Cast-iron guide public route must be food-kitchen');
 
-    const castIronUrl = resolveDestinationUrl('https://lifemode.life', castIron);
-    const morningLightUrl = resolveDestinationUrl('https://lifemode.life', morningLight);
-    const claudeChatgptUrl = resolveDestinationUrl('https://lifemode.life', claudeChatgpt);
+      assert.ok(morningLight, 'Morning sunlight guide should be discovered');
+      assert.equal(morningLight.pillar, 'health', 'Morning sunlight guide operational pillar must be health');
+      assert.equal(morningLight.publicRoute, 'everyday-how-to', 'Morning sunlight guide public route must be its category');
 
-    assert.equal(castIronUrl, 'https://lifemode.life/food-kitchen/how-to-clean-and-season-cast-iron-skillet-oil-polymerization');
-    assert.equal(morningLightUrl, 'https://lifemode.life/guides/circadian-light-morning-sun-blue-light-sleep');
-    assert.equal(claudeChatgptUrl, 'https://lifemode.life/guides/organizing-daily-life-work-with-claude-chatgpt');
+      assert.ok(claudeChatgpt, 'Claude/ChatGPT guide should be discovered');
+      assert.equal(claudeChatgpt.pillar, 'tech-ai', 'Claude/ChatGPT guide operational pillar must be tech-ai');
+      assert.equal(claudeChatgpt.publicRoute, 'everyday-how-to', 'Claude/ChatGPT guide public route must be its category');
+
+      const castIronUrl = resolveDestinationUrl('https://lifemode.site', castIron);
+      const morningLightUrl = resolveDestinationUrl('https://lifemode.site', morningLight);
+      const claudeChatgptUrl = resolveDestinationUrl('https://lifemode.site', claudeChatgpt);
+
+      assert.equal(castIronUrl, 'https://lifemode.site/food-kitchen/how-to-clean-and-season-cast-iron-skillet-oil-polymerization');
+      assert.equal(morningLightUrl, 'https://lifemode.site/everyday-how-to/circadian-light-morning-sun-blue-light-sleep');
+      assert.equal(claudeChatgptUrl, 'https://lifemode.site/everyday-how-to/organizing-daily-life-work-with-claude-chatgpt');
+    } finally {
+      await fs.rm(contentRoot, { recursive: true, force: true }).catch(() => {});
+    }
   });
 
   await t.test('83. Separate Guide publishing task runs independently and enforces at most 1 post per destination', async () => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'lm-guide-test-'));
     try {
       const historyRepo = new FilesystemSocialHistoryRepository(tmpDir);
-      const contentRepo = new FilesystemContentRepository({
-        contentRoot: path.resolve(process.cwd(), 'src/content'),
-      });
+      // Synthetic fresh guides: no live guide was published within the
+      // 24-hour freshness window of the fixed referenceDate, so running
+      // against src/content correctly returns SKIPPED and proves nothing
+      // about per-destination limits or deduplication.
+      const freshGuides = [
+        createMockGuide({
+          slug: 'fresh-guide-one',
+          topicId: 'lm-guide-fresh-one',
+          title: 'Fresh Guide One: Cast Iron Skillet Care',
+          pubDate: '2026-10-20T08:00:00Z',
+          category: 'food-kitchen',
+        }),
+        createMockGuide({
+          slug: 'fresh-guide-two',
+          topicId: 'lm-guide-fresh-two',
+          title: 'Fresh Guide Two: Morning Sunlight and Sleep',
+          pubDate: '2026-10-20T09:00:00Z',
+          pillar: 'health',
+          category: 'health-wellness',
+        }),
+        createMockGuide({
+          slug: 'fresh-guide-three',
+          topicId: 'lm-guide-fresh-three',
+          title: 'Fresh Guide Three: Organizing Work with Claude and ChatGPT',
+          pubDate: '2026-10-20T10:00:00Z',
+          pillar: 'tech-ai',
+          category: 'everyday-essentials',
+        }),
+      ];
 
       // 1. First execution: dry-run safe mode
       const result1 = await runGuideSocialPipeline({
-        contentRepository: contentRepo,
+        guides: freshGuides,
         historyRepository: historyRepo,
         referenceDate: '2026-10-20T12:00:00Z',
         dryRun: true,
@@ -3205,7 +3318,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
       }
 
       const result2 = await runGuideSocialPipeline({
-        contentRepository: contentRepo,
+        guides: freshGuides,
         historyRepository: historyRepo,
         referenceDate: '2026-10-20T12:00:00Z',
         dryRun: true,
@@ -3239,11 +3352,11 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
       const standardSelected = await selectSocialOpportunities([mockStandardTopic], {
         maxOpportunities: 1,
         publishedOnly: true,
-        baseUrl: 'https://lifemode.life',
+        baseUrl: 'https://lifemode.site',
       });
 
       assert.equal(standardSelected.length, 1);
-      assert.equal(standardSelected[0].destinationUrl, 'https://lifemode.life/home/standard-home-topic');
+      assert.equal(standardSelected[0].destinationUrl, 'https://lifemode.site/home/standard-home-topic');
       assert.equal((standardSelected[0] as any).isGuide, undefined);
     } finally {
       await fs.rm(tmpDir, { recursive: true, force: true }).catch(() => {});
@@ -3258,18 +3371,28 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
       recordEntry: async () => {
         recordEntryCalls++;
       },
+      isTopicRecentlyPublished: async () => false,
       isPlatformPublished: async () => false,
       isPillarRecentlyPublished: async () => false,
-      getHistoryForTopic: async () => [],
+      isContentDuplicate: async () => false,
+      isAssetDuplicate: async () => false,
     };
 
-    const contentRepo = new FilesystemContentRepository({
-      contentRoot: path.resolve(process.cwd(), 'src/content'),
-    });
+    // Synthetic fresh guide (see test 83: live content is outside the
+    // 24-hour freshness window of the fixed referenceDate).
+    const freshGuides = [
+      createMockGuide({
+        slug: 'fresh-guide-history',
+        topicId: 'lm-guide-fresh-history',
+        title: 'Fresh Guide: Cast Iron Skillet Care',
+        pubDate: '2026-10-20T08:00:00Z',
+        category: 'food-kitchen',
+      }),
+    ];
 
     // 1. Dry run execution: must NOT call recordEntry
     const dryRunResult = await runGuideSocialPipeline({
-      contentRepository: contentRepo,
+      guides: freshGuides,
       historyRepository: mockHistoryRepo,
       referenceDate: '2026-10-20T12:00:00Z',
       dryRun: true,
@@ -3283,15 +3406,21 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     // 2. Live run execution: must preserve normal history recording
     const mockLiveAdapter: ISocialPlatformAdapter = {
       platform: 'facebook',
+      name: 'Mock Live Facebook Adapter',
+      isConfigured: () => true,
       prepare: async (content, asset, options) => ({
         platform: 'facebook',
         topicId: content.topicId,
-        destinationUrl: options?.destinationUrl || 'https://lifemode.life',
-        content,
+        contentHash: 'mock-live-content-hash',
+        caption: content.shortCaption,
+        title: content.title,
+        hashtags: content.hashtags,
+        destinationUrl: options?.destinationUrl || 'https://lifemode.site',
         mediaAsset: asset,
+        preparedPayload: {},
         idempotencyKey: 'mock-live-key',
       }),
-      validate: () => ({ valid: true, errors: [] }),
+      validate: () => ({ valid: true, errors: [], warnings: [] }),
       publish: async () => ({
         platform: 'facebook',
         status: 'PUBLISHED',
@@ -3307,7 +3436,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     ]);
 
     const liveResult = await runGuideSocialPipeline({
-      contentRepository: contentRepo,
+      guides: freshGuides,
       historyRepository: mockHistoryRepo,
       platformAdapters: liveAdapters,
       referenceDate: '2026-10-20T12:00:00Z',
@@ -3324,7 +3453,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     try {
       const historyRepo = new FilesystemSocialHistoryRepository(tmpDir);
       const staleGuide: StoredArticle = {
-        identity: { slug: 'stale-guide', topicId: 'lm-guide-stale' },
+        identity: { slug: 'stale-guide', topicId: 'lm-guide-stale', pillar: 'food-drink' },
         slug: 'stale-guide',
         pillar: 'food-drink',
         filePath: 'src/content/guides/stale-guide.md',
@@ -3339,6 +3468,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
           draft: false,
           format: 'guide',
           primaryIntent: 'informational',
+          affiliateIntent: false,
           riskLevel: 'low',
           sources: [],
           version: 1,
@@ -3362,7 +3492,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
 
       // 2. Guide published within 24 hours (e.g. 2 hours before referenceDate)
       const freshGuide: StoredArticle = {
-        identity: { slug: 'fresh-guide', topicId: 'lm-guide-fresh' },
+        identity: { slug: 'fresh-guide', topicId: 'lm-guide-fresh', pillar: 'food-drink' },
         slug: 'fresh-guide',
         pillar: 'food-drink',
         filePath: 'src/content/guides/fresh-guide.md',
@@ -3377,6 +3507,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
           draft: false,
           format: 'guide',
           primaryIntent: 'informational',
+          affiliateIntent: false,
           riskLevel: 'low',
           sources: [],
           version: 1,
@@ -3425,7 +3556,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     try {
       const historyRepo = new FilesystemSocialHistoryRepository(tmpDir);
       const testGuide: StoredArticle = {
-        identity: { slug: 'test-cast-iron', topicId: 'lm-guide-cast-iron' },
+        identity: { slug: 'test-cast-iron', topicId: 'lm-guide-cast-iron', pillar: 'food-drink' },
         slug: 'test-cast-iron',
         pillar: 'food-drink',
         filePath: 'src/content/guides/test-cast-iron.md',
@@ -3440,6 +3571,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
           draft: false,
           format: 'guide',
           primaryIntent: 'informational',
+          affiliateIntent: false,
           riskLevel: 'low',
           sources: [],
           version: 1,
@@ -3457,7 +3589,9 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
 
       assert.equal(pipeResult.status, 'DRY_RUN');
       assert.equal(pipeResult.manifestEntries.length, 1);
-      const entry = pipeResult.manifestEntries[0];
+      const entry = pipeResult.manifestEntries[0] as SocialManifestEntry & {
+        imageSelection?: { provider: string; status: string; error?: string };
+      };
       assert.ok(entry.imageSelection, 'Manifest must record imageSelection info');
       assert.equal(entry.imageSelection.provider, 'Pexels Social Image Provider');
       assert.equal(entry.imageSelection.status, 'BRANDED_FALLBACK');
@@ -3470,7 +3604,7 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     // 1. Verify default board configuration
     const config = loadSocialConfig();
     assert.equal(config.credentials.pinterest.boardId, '495607202683261049', 'LifeMode Pinterest default board');
-    assert.equal(config.credentials.everydayPinterest.boardId, '1033646620665404418', 'Everyday Ideas Pinterest default board');
+    assert.equal(config.credentials.everydayPinterest?.boardId, '1033646620665404418', 'Everyday Ideas Pinterest default board');
 
     // 2. LifeMode adapter isolation
     const lifeAdapter = new PinterestPlatformAdapter(undefined, 'lifemode');
@@ -3480,10 +3614,16 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     const mockContent: GeneratedSocialContent = {
       topicId: 'lm-guide-organization',
       pillar: 'home',
+      concept: 'Small pantry, fully usable storage.',
+      hook: 'Maximize every square inch of your pantry.',
       title: 'Small Pantry Organization',
       shortCaption: 'Maximize every square inch of your pantry.',
+      callToAction: 'Read the full guide on LifeMode.',
       hashtags: ['#Pantry', '#Organization'],
-      destinationUrl: 'https://lifemode.life/guides/how-to-organize-small-pantry',
+      visualConcept: 'Tidy small pantry with labelled jars.',
+      imageText: { headline: 'Small Pantry Organization' },
+      targetPlatforms: ['pinterest', 'pinterest-everyday'],
+      destinationUrl: 'https://lifemode.site/guides/how-to-organize-small-pantry',
     };
     const mockAsset: SocialVisualAsset = {
       assetId: 'asset-test',
@@ -3492,7 +3632,8 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
       height: 1350,
       mimeType: 'image/jpeg',
       assetHash: 'hash123',
-      url: 'https://pub-assets.lifemode.life/social/guides/pantry.jpg',
+      altText: 'Small Pantry Organization visual on LifeMode',
+      url: 'https://pub-assets.lifemode.site/social/guides/pantry.jpg',
     };
 
     const lifePkg = await lifeAdapter.prepare(mockContent, mockAsset);

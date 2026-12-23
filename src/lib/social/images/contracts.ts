@@ -10,6 +10,9 @@ export interface ImageGenerationRequest {
   articleImage?: string | Buffer | Uint8Array;
   articleTitle?: string;
   ctaText?: string;
+  // Callers pass the guide/article category here (currently the pillar);
+  // providers may use it for image search context.
+  category?: string;
 }
 
 export interface ImageGenerationResult {

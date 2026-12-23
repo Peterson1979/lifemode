@@ -207,12 +207,14 @@ const GUIDES_DIR = resolve(process.cwd(), 'src', 'content', 'guides');
 export async function scanGuideAffiliateProducts(): Promise<{
   discovered: DiscoveredGuideOffer[];
   uncatalogedCount: number;
+  catalogedCount: number;
+  totalFound: number;
 }> {
   let fileNames: string[] = [];
   try {
     fileNames = (await fs.readdir(GUIDES_DIR)).filter((f) => f.endsWith('.md'));
   } catch {
-    return { discovered: [], uncatalogedCount: 0 };
+    return { discovered: [], uncatalogedCount: 0, catalogedCount: 0, totalFound: 0 };
   }
 
   const catalogRecords = await listOfferRecords();

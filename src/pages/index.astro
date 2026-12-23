@@ -375,10 +375,10 @@ const featuredStoreProducts = storeOffers.slice(0, 3);
                 <a href="/daily-ideas/" class="store-mini-card">
                   {img && (
                     <div class="store-mini-img-wrap">
-                      <img src={img.url} alt={img.alt || prod.title} class="store-mini-img" loading="lazy" decoding="async" />
+                      <img src={img.url} alt={img.alt || prod.name} class="store-mini-img" loading="lazy" decoding="async" />
                     </div>
                   )}
-                  <span class="store-mini-name">{prod.name || prod.title}</span>
+                  <span class="store-mini-name">{prod.name}</span>
                 </a>
               );
             })}
