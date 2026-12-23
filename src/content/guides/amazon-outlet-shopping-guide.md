@@ -104,7 +104,7 @@ There are "good" reasons and "bad" reasons for excess inventory:
 - **Confirm Return Terms:** Review the return policy shown directly on the product detail page. Confirm whether free returns apply, especially for clothing, footwear, or bulky home items.
 - **Understand Limited Inventory:** Clearance stock can sell out quickly, and exchanges for a different size or color may not be possible once remaining units are gone. In those cases, a refund is usually the only option.
 
-For a broader look at checking price trends and navigating seasonal promotions, compare these tactics with our [Amazon Holiday Deals shopping guide](/guides/how-to-find-real-value-amazon-holiday-deals/) and our [Black Friday and Cyber Monday verification guide](/guides/black-friday-cyber-monday-real-deals-avoid-overspending/).
+For a broader look at checking price trends and navigating seasonal promotions, compare these tactics with our [Amazon Holiday Deals shopping guide](/guides/how-to-find-real-value-amazon-holiday-deals/) and our [guide to spotting real deals](/guides/black-friday-cyber-monday-real-deals-avoid-overspending/).
 
 ## When a Discounted Product Is Not Worth Buying
 

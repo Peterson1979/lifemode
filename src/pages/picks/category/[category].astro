@@ -7,7 +7,7 @@ import { getPrimaryProductImage, getOfferCtaLabel } from '../../../lib/commerce/
 import { getCanonicalUrl, generateBreadcrumbSchema } from '../../../utils/seo';
 import { isPubliclyVisiblePicksArticle, picksArticleSlug, getPicksArticleCategories } from '../../../utils/picks';
 import { getAllPicksCategories, getPicksCategory, type PicksCategoryMeta } from '../../../utils/picks-categories';
-import { isProductInPicksCategory } from '../../../utils/picks-product-categories';
+import { isProductInPicksCategory, getPicksDisplayTitle } from '../../../utils/picks-product-categories';
 import AffiliateDisclosure from '../../../components/AffiliateDisclosure.astro';
 
 export async function getStaticPaths() {
@@ -182,7 +182,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
                   <div class="offer-image-wrap">
                     <img
                       src={primaryImage.url}
-                      alt={primaryImage.alt || offer.title || offer.name}
+                      alt={primaryImage.alt || getPicksDisplayTitle(offer)}
                       class="offer-img"
                       loading="lazy"
                       decoding="async"
@@ -195,7 +195,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
                 )}
                 <div class="offer-info">
                   {offer.badge && <span class="offer-badge">{offer.badge}</span>}
-                  <h3 class="offer-title">{offer.title || offer.name}</h3>
+                  <h3 class="offer-title">{getPicksDisplayTitle(offer)}</h3>
                   {offer.editorialNote && (
                     <p class="offer-editorial-note">&ldquo;{offer.editorialNote}&rdquo;</p>
                   )}

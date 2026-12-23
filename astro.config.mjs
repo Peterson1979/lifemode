@@ -66,6 +66,12 @@ export default defineConfig({
       '/deals-coupons/how-to-save-money-at-target',
     '/guides/shopping-for-household-essentials-groceries-clothing-beauty-products-and-home-ac':
       '/guides/how-to-save-money-at-target',
+    // Merged duplicate Pet Essentials guide into the longer article;
+    // its URLs permanently redirect to the canonical article.
+    '/pets-pet-care/everyday-pet-essentials-useful-products-dogs-cats':
+      '/pets-pet-care/pet-essentials-practical-everyday-picks-for-dogs-and-cats',
+    '/guides/everyday-pet-essentials-useful-products-dogs-cats':
+      '/guides/pet-essentials-practical-everyday-picks-for-dogs-and-cats',
   },
   markdown: {
     shikiConfig: {

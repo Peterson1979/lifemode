@@ -251,7 +251,7 @@ If you want to try this approach, start with these questions:
 6. Am I making decisions based on my own values?
 7. What is one small change I can make this week?
 
-You can write your answers in a journal and revisit them after a few weeks. The purpose is to notice changes in your thinking, not to find a perfect astrological explanation for everything.
+You can write your answers in a journal and revisit them after a few weeks, the same way you would [keep a dream journal](/health-wellness/how-to-keep-a-dream-journal-a-simple-morning-routine/). The purpose is to notice changes in your thinking, not to find a perfect astrological explanation for everything.
 
 ## Frequently Asked Questions
 

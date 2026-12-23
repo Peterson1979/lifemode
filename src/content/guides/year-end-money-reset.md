@@ -139,7 +139,7 @@ A simple monthly budget can include four main areas:
 
 Your budget should reflect your real circumstances.
 
-If holiday spending was higher than expected, account for that in January instead of pretending it didn't happen.
+If [holiday spending](/money-personal-finance/holiday-spending-budget-avoid-debt/) was higher than expected, account for that in January instead of pretending it didn't happen.
 
 A realistic plan is more useful than a perfect-looking budget that you abandon after two weeks.
 

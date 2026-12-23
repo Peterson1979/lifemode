@@ -9,6 +9,8 @@ import {
   PICKS_CATEGORY_EXCLUSIONS,
   getPicksProductCategories,
   isProductInPicksCategory,
+  isExcludedFromPicksList,
+  getPicksDisplayTitle,
 } from '../src/utils/picks-product-categories.ts';
 import { PICKS_CATEGORIES } from '../src/utils/picks-categories.ts';
 
@@ -115,11 +117,24 @@ test('Learning & Education and Digital Tools hold no unrelated products', () => 
   }
 });
 
-test('exclusions stay off category pages but are documented', () => {
+test('exclusions stay off category pages and the main list, but are documented', () => {
   for (const [id, reason] of Object.entries(PICKS_CATEGORY_EXCLUSIONS)) {
     assert.deepEqual(getPicksProductCategories({ id }), []);
+    assert.equal(isExcludedFromPicksList({ id }), true);
     assert.ok(reason.length > 10, `exclusion for "${id}" needs a reason`);
   }
+  assert.equal(isExcludedFromPicksList({ id: 'stanley' }), false);
+});
+
+test('display title override replaces the raw STANLEY brand title', () => {
+  assert.equal(
+    getPicksDisplayTitle({ id: 'stanley', title: 'STANLEY', name: 'STANLEY' }),
+    'STANLEY Insulated Stainless Steel Water Bottle',
+  );
+  assert.equal(
+    getPicksDisplayTitle({ id: 'other-product', title: 'Real Title', name: 'Name' }),
+    'Real Title',
+  );
 });
 
 test('unknown product falls back to a valid own category, never a guess', () => {

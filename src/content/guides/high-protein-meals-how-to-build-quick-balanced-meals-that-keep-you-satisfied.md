@@ -252,7 +252,7 @@ Finish with lemon juice.
 
 ### 7. Lentil and Tofu Power Bowl
 
-Plant-based meals can provide substantial amounts of protein without relying on meat or dairy.
+Plant-based meals can provide substantial amounts of protein without relying on meat or dairy, and [beans are one of the easiest affordable ways to add more of it](/food-kitchen/the-power-of-beans-easy-affordable-ways-to-add-more-beans-to-your-everyday-meals/).
 
 **Ingredients:**
 - Cooked lentils

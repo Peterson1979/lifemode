@@ -115,8 +115,10 @@ export const PICKS_PRODUCT_CATEGORIES: Record<string, PicksCategorySlug[]> = {
 
 /**
  * Products deliberately kept off every category page, with the reason.
- * They still appear in the main Picks list; removing an entry here puts
- * the product back into its category. Keep this list short and dated.
+ * Since 2026-12-23 they are also kept off the main Picks list
+ * (isExcludedFromPicksList below), so a duplicate record or an
+ * out-of-season product does not show anywhere on Picks. Removing an
+ * entry here puts the product back. Keep this list short and dated.
  */
 export const PICKS_CATEGORY_EXCLUSIONS: Record<string, string> = {
   // Duplicate record of jelly-gel-mask-with-salmon-dna-pdrn-pink-collagen
@@ -133,6 +135,33 @@ export const PICKS_CATEGORY_EXCLUSIONS: Record<string, string> = {
   'cyskxyi-swinging-ghost-decoration':
     'seasonal Halloween product, hidden from category pages until September 2027',
 };
+
+/**
+ * Editorial display-title overrides for products whose stored title is a
+ * raw marketplace string (e.g. just the brand). Display only: the stored
+ * record in products.json is untouched. Add an entry when a card title
+ * would otherwise read as a brand name or keyword stuffing.
+ */
+export const PICKS_DISPLAY_TITLES: Record<string, string> = {
+  stanley: 'STANLEY Insulated Stainless Steel Water Bottle',
+};
+
+export function getPicksDisplayTitle(product: {
+  id: string;
+  title?: string;
+  name?: string;
+}): string {
+  return PICKS_DISPLAY_TITLES[product.id] ?? product.title ?? product.name ?? product.id;
+}
+
+/**
+ * True when a product must not appear anywhere on Picks (main list or
+ * category pages): duplicate records and out-of-season products listed
+ * in PICKS_CATEGORY_EXCLUSIONS.
+ */
+export function isExcludedFromPicksList(product: { id: string }): boolean {
+  return product.id in PICKS_CATEGORY_EXCLUSIONS;
+}
 
 export interface PicksCategorizableProduct {
   id: string;

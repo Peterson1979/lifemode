@@ -143,6 +143,8 @@ Some travelers combine both: book a vacation rental for the main stay to benefit
 
 ### For Hotels
 
+When you decide to [choose a hotel](/travel/how-to-choose-the-right-hotel/), work through the same checks every time:
+
 1. **Read recent reviews** (within the last 3 months) focusing on cleanliness, noise and staff responsiveness.
 2. **Check the cancellation policy** before booking — free cancellation provides flexibility.
 3. **Confirm total cost** including taxes, resort fees and parking before committing.

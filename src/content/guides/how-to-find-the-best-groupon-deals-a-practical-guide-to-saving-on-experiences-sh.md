@@ -193,7 +193,7 @@ These habits can help:
 
 ## Is Groupon Worth Using?
 
-Groupon can be a useful starting point for discovering local experiences, shopping promotions, and travel offers in one place. It is particularly worth exploring if you enjoy comparing different providers or are looking for activities and services you have not tried before.
+Groupon can be a useful starting point for discovering [local experiences](/travel/how-to-find-and-book-travel-tours-and-activities/), shopping promotions, and travel offers in one place. It is particularly worth exploring if you enjoy comparing different providers or are looking for activities and services you have not tried before.
 
 However, the value of each deal depends on its actual price, merchant quality, location, availability, and restrictions.
 
