@@ -10,9 +10,8 @@ import {
 // section allowlist in resolveDestinationUrl only contained legacy sections
 // plus food-kitchen/home-garden, so fresh guides in the other seven active
 // categories crashed selection with "Invalid Guide public route".
-// Kept in its own file with a direct import because tests/social.test.ts
-// currently fails to load on an unrelated missing index export
-// (PexelsSocialImageProvider).
+// Kept in its own file with a direct import so it can run as a fast,
+// proven-green CI gate independently of the larger tests/social.test.ts.
 
 const ACTIVE_CATEGORIES = [
   'food-kitchen',

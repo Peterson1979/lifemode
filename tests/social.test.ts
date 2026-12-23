@@ -21,7 +21,6 @@ import {
   InstagramPlatformAdapter,
   PinterestPlatformAdapter,
   FixtureSocialImageProvider,
-  PexelsSocialImageProvider,
   isValidJpegBuffer,
   FixtureSocialGenerationProvider,
   FixtureSocialAssetStorageProvider,
@@ -41,6 +40,8 @@ import {
 import type { StoredArticle } from '../src/lib/editorial/storage/types.ts';
 import { resolveGuideRouting } from '../src/lib/editorial/normalization.ts';
 import { AIRouterSocialGenerationProvider } from '../src/lib/social/generation/providers/ai-router.ts';
+// Not re-exported from src/lib/social/index.ts; import from the defining module.
+import { PexelsSocialImageProvider } from '../src/lib/social/images/providers/pexels.ts';
 import { loadAIConfig } from '../src/lib/ai/config.ts';
 import { parseGroqRetryDuration } from '../src/lib/ai/providers/groq.ts';
 import type { AIRouter } from '../src/lib/ai/router.ts';

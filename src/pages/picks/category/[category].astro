@@ -7,6 +7,7 @@ import { getPrimaryProductImage, getOfferCtaLabel } from '../../../lib/commerce/
 import { getCanonicalUrl, generateBreadcrumbSchema } from '../../../utils/seo';
 import { isPubliclyVisiblePicksArticle, picksArticleSlug, getPicksArticleCategories } from '../../../utils/picks';
 import { getAllPicksCategories, getPicksCategory, type PicksCategoryMeta } from '../../../utils/picks-categories';
+import { isProductInPicksCategory } from '../../../utils/picks-product-categories';
 import AffiliateDisclosure from '../../../components/AffiliateDisclosure.astro';
 
 export async function getStaticPaths() {
@@ -33,26 +34,14 @@ const categoryArticles = allArticles.filter((article) => {
   });
 }).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 
-// Fetch all public picks offers
+// Fetch all public picks offers. Category membership is an explicit
+// per-product assignment (src/utils/picks-product-categories.ts), not a
+// keyword match over the product text: the old regex put a meat
+// thermometer and a handheld vacuum into Learning & Education.
 const allPicksOffers = await listPublicPicksOffers();
-// Filter offers matching category by offerType, title, description, or editorialNote
-const categoryOffers = allPicksOffers.filter((offer) => {
-  const text = `${offer.name} ${offer.title || ''} ${offer.description || ''} ${offer.editorialNote || ''} ${offer.badge || ''}`.toLowerCase();
-  // Check if category slug or topics match text
-  if (categoryMeta.slug === 'kitchen-cooking' && /kitchen|cook|chef|scale|blender|pan|skillet|coffee|knife|baking/i.test(text)) return true;
-  if (categoryMeta.slug === 'tech-smart-home' && /tech|smart|plug|charge|cable|audio|phone|monitor|desk|wifi/i.test(text)) return true;
-  if (categoryMeta.slug === 'home-living' && /home|decor|bed|lamp|light|chair|cushion|blanket|room|living/i.test(text)) return true;
-  if (categoryMeta.slug === 'beauty-personal-care' && /skin|groom|beauty|shave|hygiene|care|soap|cream/i.test(text)) return true;
-  if (categoryMeta.slug === 'fashion-accessories' && /wallet|bag|pack|leather|watch|wear|jacket|shoe/i.test(text)) return true;
-  if (categoryMeta.slug === 'health-fitness' && /fitness|workout|gym|muscle|health|recovery|water|bottle/i.test(text)) return true;
-  if (categoryMeta.slug === 'pets' && /pet|dog|cat|feeder|toy|collar|leash/i.test(text)) return true;
-  if (categoryMeta.slug === 'travel-experiences' && /travel|luggage|suitcase|pack|cube|adapter|trip/i.test(text)) return true;
-  if (categoryMeta.slug === 'digital-tools-software' && (offer.offerType === 'software' || offer.offerType === 'digital' || /software|app|tool|cloud|backup/i.test(text))) return true;
-  if (categoryMeta.slug === 'learning-education' && (offer.offerType === 'course' || /book|learn|course|read|guide/i.test(text))) return true;
-  if (categoryMeta.slug === 'gifts-occasions' && /gift|holiday|present|box|special/i.test(text)) return true;
-  if (categoryMeta.slug === 'outdoor-garden' && /garden|outdoor|plant|patio|yard|lawn|grill/i.test(text)) return true;
-  return false;
-});
+const categoryOffers = allPicksOffers.filter((offer) =>
+  isProductInPicksCategory(offer, categoryMeta.slug),
+);
 
 const canonicalUrl = getCanonicalUrl(`/picks/category/${categoryMeta.slug}`);
 

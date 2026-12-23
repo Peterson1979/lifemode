@@ -224,7 +224,7 @@ If you want to put these ideas into practice, try this manageable seven-day plan
 | Day 6 | Spend 30 minutes on an offline hobby. |
 | Day 7 | Review your screen-time habits and choose two changes to continue. |
 
-The purpose is not to achieve a perfect result in seven days. It is to discover which small changes make your everyday life feel better.
+The purpose is not to achieve a perfect result in seven days. It is to discover which small changes make your everyday life feel better. Readers who prefer a guided version can try the [gentle 7-day reset for women](/health-wellness/a-gentle-7-day-reset-for-women-who-feel-behind-on-everything/) — one small step a day, with a 2-minute version for busy days.
 
 ## Frequently Asked Questions
 

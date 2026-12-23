@@ -183,7 +183,7 @@ Keep your conclusions open-ended. A journal is most useful when it helps you exp
 
 ## 8. Build a Relaxing Evening Routine
 
-Although dream recording usually happens in the morning, a simple evening routine can help you stay consistent.
+Although dream recording usually happens in the morning, a [simple evening routine](/health-wellness/better-bedtime-routine/) can help you stay consistent.
 
 Before going to bed, take a few minutes to prepare for the next morning.
 

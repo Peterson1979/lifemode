@@ -122,7 +122,7 @@ Once you arrive, hotel staff, restaurant servers and shopkeepers can provide rec
 Use this comprehensive checklist to organize every aspect of your trip:
 
 - [ ] Research and read recent reviews on Tripadvisor and other platforms
-- [ ] Compare hotel options using the framework in our companion guide
+- [ ] Compare hotel options using the framework in our [companion guide](/travel/how-to-choose-the-right-hotel/)
 - [ ] Book accommodations with flexible cancellation policies
 - [ ] Identify must-see attractions vs. off-beat gems
 - [ ] Reserve popular tours and restaurants in advance

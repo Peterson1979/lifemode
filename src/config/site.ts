@@ -284,7 +284,7 @@ export const SITE_CONFIG = {
     (typeof import.meta !== 'undefined' && (import.meta as any).env?.PUBLIC_GA_MEASUREMENT_ID) ||
     ((globalThis as any).process?.env?.PUBLIC_GA_MEASUREMENT_ID as string) ||
     'G-V06H9EB5QK',
-  defaultOgImage: '/og-default.svg',
+  defaultOgImage: '/og-default.png',
   locale: 'en_US',
   twitterHandle: '@LifeModeMag',
   author: 'LifeMode Editorial',

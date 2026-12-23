@@ -113,7 +113,7 @@ This simple approach prevents storage spaces from becoming increasingly crowded.
 
 ## 6. Refresh Your Bedroom and Bedding
 
-After several busy days, the bedroom deserves some attention too.
+After several busy days, the [bedroom](/home-garden/how-to-make-your-bedroom-feel-like-a-luxury-hotel-10-affordable-ideas/) deserves some attention too.
 
 Change the bed sheets, wash used blankets, clear bedside tables, and put away clothes that have accumulated during the holidays.
 

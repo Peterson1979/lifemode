@@ -40,7 +40,7 @@ Packing well is not about bringing more luggage—it is about packing with clari
 
 Keeping garments organized prevents luggage rummaging and saves significant suitcase space:
 
-- **Compression Packing Cubes:** Compress bulky clothing and divide your wardrobe by outfit or garment type, allowing carry-on-only travel for longer trips.
+- **Compression Packing Cubes:** Compress bulky clothing and divide your wardrobe by outfit or garment type, allowing [carry-on-only travel](/travel/carry-on-only-packing-strategy/) for longer trips.
 - **Hanging Toiletry Bags:** Keep personal care liquids, skincare, and dental supplies upright and visible. Hanging them on bathroom hooks frees up limited counter space in hotel rooms.
 - **Shoe Bags & Laundry Pouches:** Separate dirty footwear and worn garments from fresh clothes to keep luggage clean throughout multi-city trips.
 
