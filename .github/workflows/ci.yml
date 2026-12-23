@@ -9,11 +9,14 @@ name: CI
 #     - targeted test files that are proven green today (listed below)
 #     - npm run build
 #   NOT gates yet, run for visibility only (continue-on-error, labelled):
-#     - npm run check  (astro check): 59 pre-existing errors as of 2026-12-23
-#     - npm test       (full suite): known pre-existing failures, e.g.
-#       tests/social.test.ts loads again after its import fix but still has
-#       21 failing subtests; some tests also write data files as a side
+#     - npm run check  (astro check): 10 remaining errors as of 2026-12-23,
+#       all in src/lib/social/guides.ts and runner.ts, rooted in missing
+#       fields in src/lib/social/types.ts (imageSelection, fullPost,
+#       platformCopy, imagePrompt, keyTakeaways). Fix types.ts, then gate it.
+#     - npm test       (full suite, 74 files): not yet proven green end to
+#       end and long-running; some tests also write data files as a side
 #       effect (harmless here: the runner is ephemeral and read-only).
+#       tests/social.test.ts is green since 2026-12-23 and is a gate below.
 #   When the pre-existing errors are fixed, drop continue-on-error from
 #   those steps so they become real gates. Do not silence them any other way.
 
@@ -48,7 +51,7 @@ jobs:
         run: npm ci
 
       # Mandatory gate: only test files verified green on 2026-12-23
-      # (22/22 passing, no repository file writes).
+      # (115/115 passing incl. social.test.ts, no repository file writes).
       # Extend this list file by file as more of the suite is fixed;
       # never add a file here before it passes locally.
       - name: "Gate: targeted tests (proven green)"
@@ -58,23 +61,23 @@ jobs:
           tests/sanitization.test.ts
           tests/dry-run-safety.test.ts
           tests/picks-product-categories.test.ts
+          tests/social.test.ts
 
       # Mandatory gate.
       - name: "Gate: build"
         run: npm run build
 
-      # Not a gate: 59 pre-existing astro check errors (2026-12-23).
-      # The step is allowed to fail so the known errors stay visible in the
-      # log without masking the real gates above.
-      - name: "Info only (NOT a gate): astro check, 59 known pre-existing errors"
+      # Not a gate: 10 remaining astro check errors (2026-12-23), all in
+      # src/lib/social/guides.ts + runner.ts, rooted in types.ts.
+      - name: "Info only (NOT a gate): astro check, 10 known remaining errors"
         id: astro-check
         if: ${{ !cancelled() }}
         continue-on-error: true
         run: npm run check
 
-      # Not a gate: the full suite has known pre-existing failures
-      # (tests/social.test.ts alone: 21 failing subtests on 2026-12-23).
-      - name: "Info only (NOT a gate): full test suite, known pre-existing failures"
+      # Not a gate: the full suite (74 files) is not yet proven green end
+      # to end and is long-running. Promote file by file into the gate.
+      - name: "Info only (NOT a gate): full test suite, not yet proven green"
         id: full-test
         if: ${{ !cancelled() }}
         continue-on-error: true
@@ -90,8 +93,8 @@ jobs:
           {
             echo "## CI result"
             echo ""
-            echo "- Mandatory gates: targeted tests (guide-social-selection, sanitization, dry-run-safety, picks-product-categories) and \`npm run build\`. If this run is red, one of those failed."
-            echo "- Info only, NOT a gate: \`npm run check\` outcome = \`$CHECK_OUTCOME\` (59 pre-existing errors known on 2026-12-23)."
-            echo "- Info only, NOT a gate: full \`npm test\` outcome = \`$TEST_OUTCOME\` (known pre-existing failures, incl. 21 failing subtests in tests/social.test.ts on 2026-12-23)."
+            echo "- Mandatory gates: targeted tests (guide-social-selection, sanitization, dry-run-safety, picks-product-categories, social) and \`npm run build\`. If this run is red, one of those failed."
+            echo "- Info only, NOT a gate: \`npm run check\` outcome = \`$CHECK_OUTCOME\` (10 remaining errors known on 2026-12-23, all in src/lib/social/guides.ts + runner.ts)."
+            echo "- Info only, NOT a gate: full \`npm test\` outcome = \`$TEST_OUTCOME\` (not yet proven green end to end; social.test.ts is green and gated separately)."
             echo "- A green run therefore means: build + targeted tests pass. It does NOT mean astro check or the full suite pass."
           } >> "$GITHUB_STEP_SUMMARY"
