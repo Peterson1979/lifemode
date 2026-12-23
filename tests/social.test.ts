@@ -396,8 +396,8 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     const pkg = await fbAdapter.prepare(content, asset);
     assert.equal(pkg.platform, 'facebook');
     assert.ok(pkg.caption.includes('Calm Workspace Design Principles'));
-    assert.ok(pkg.caption.includes('Read the full article at https://lifemode.site/'));
-    assert.ok(pkg.caption.includes('https://lifemode.site/'));
+    assert.ok(pkg.caption.includes(`Read the full article at ${content.destinationUrl}`));
+    assert.equal(pkg.destinationUrl, content.destinationUrl);
     assert.ok(pkg.caption.includes('#LifeMode'));
     assert.ok(pkg.idempotencyKey.startsWith('lm-soc-top-12345-facebook-'));
   });
@@ -425,8 +425,8 @@ test('LifeMode Social Automation V1 Test Suite', async (t) => {
     assert.equal(pkg.platform, 'pinterest');
     assert.ok(pkg.title && pkg.title.length <= 100);
     assert.ok(pkg.caption.length <= 500);
-    assert.ok(pkg.caption.includes('https://lifemode.bio.link'));
-    assert.ok(pkg.destinationUrl?.startsWith('http'));
+    assert.ok(pkg.caption.includes(content.destinationUrl));
+    assert.equal(pkg.destinationUrl, content.destinationUrl);
   });
 
   await t.test('16. Platform isolation: failure in Pinterest does not break Facebook or Instagram', async () => {

@@ -65,12 +65,12 @@ export class PinterestPlatformAdapter implements ISocialPlatformAdapter {
     asset: SocialVisualAsset,
     options?: PlatformPrepareOptions
   ): Promise<SocialPlatformPackage> {
-    const link = 'https://lifemode.bio.link';
+    const link = options?.destinationUrl || content.destinationUrl || 'https://lifemode.site';
     const tagString = content.hashtags.slice(0, 5).join(' ');
 
     // Truncate title to <= 100 characters for Pinterest API
     const pinTitle = content.title.length > 95 ? `${content.title.slice(0, 92)}...` : content.title;
-    const pinterestCta = 'https://lifemode.bio.link';
+    const pinterestCta = link;
     const captionWithCta = content.shortCaption.includes(pinterestCta)
       ? content.shortCaption
       : `${content.shortCaption}\n\n${pinterestCta}`;
