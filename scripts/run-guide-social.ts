@@ -49,37 +49,56 @@ async function main() {
   });
 
   let pushedToRemote = false;
-  if (config.allowCommit && !config.dryRun && result.status === 'COMPLETED') {
+  let gitPersistenceError: string | null = null;
+  // Persist the history entry for FAILED runs too: a platform failure is
+  // evidence, and it must not vanish with the runner. SKIPPED/DRY_RUN runs
+  // write no history entry, so there is nothing to commit for them.
+  if (
+    config.allowCommit &&
+    !config.dryRun &&
+    (result.status === 'COMPLETED' || result.status === 'FAILED')
+  ) {
     try {
       const gitCli = new GitCli();
       const repoRoot = path.resolve(process.cwd());
       const isRepo = await gitCli.isGitRepo(repoRoot);
-      if (isRepo) {
-        const historyRelPath = gitCli.normalizeGitPath(
-          path.relative(repoRoot, path.resolve(process.cwd(), config.storageDir, 'history.json'))
+      if (!isRepo) {
+        throw new Error(`Working directory is not a git repository: ${repoRoot}`);
+      }
+      const historyRelPath = gitCli.normalizeGitPath(
+        path.relative(repoRoot, path.resolve(process.cwd(), config.storageDir, 'history.json'))
+      );
+      const currentStatus = await gitCli.getRepoStatus(repoRoot, historyRelPath);
+      let committedHistory = false;
+      if (
+        currentStatus.modifiedFiles.includes(historyRelPath) ||
+        currentStatus.untrackedFiles.includes(historyRelPath)
+      ) {
+        await gitCli.stageSingleFile(repoRoot, historyRelPath);
+        await gitCli.createCommit(
+          repoRoot,
+          result.status === 'COMPLETED'
+            ? 'chore(social): publish guide social [skip ci]'
+            : 'chore(social): record failed guide social attempt [skip ci]',
+          {
+            name: 'LifeMode Guide Social Automation',
+            email: 'social-automation@lifemode.local',
+          }
         );
-        const currentStatus = await gitCli.getRepoStatus(repoRoot, historyRelPath);
-        if (
-          currentStatus.modifiedFiles.includes(historyRelPath) ||
-          currentStatus.untrackedFiles.includes(historyRelPath)
-        ) {
-          await gitCli.stageSingleFile(repoRoot, historyRelPath);
-          await gitCli.createCommit(
-            repoRoot,
-            'chore(social): publish guide social [skip ci]',
-            {
-              name: 'LifeMode Guide Social Automation',
-              email: 'social-automation@lifemode.local',
-            }
-          );
-        }
-        if (config.allowPush) {
-          await gitCli.push(repoRoot, config.gitRemote, config.gitBranch);
-          pushedToRemote = true;
-        }
+        committedHistory = true;
+      }
+      // Only push when this run actually committed history evidence; never
+      // push unrelated local commits as a side effect.
+      if (config.allowPush && committedHistory) {
+        await gitCli.push(repoRoot, config.gitRemote, config.gitBranch);
+        pushedToRemote = true;
       }
     } catch (gitErr: any) {
-      console.error('[Guide Social Git Persistence Notice]', gitErr?.message || gitErr);
+      // Do not swallow this: if the evidence cannot be persisted, the run
+      // must fail loudly below instead of looking like a clean success.
+      // The publishing result itself is still reported unchanged.
+      gitPersistenceError = gitErr?.message || String(gitErr);
+      console.error('[Guide Social Git Persistence Error]', gitPersistenceError);
     }
   }
 
@@ -95,7 +114,13 @@ async function main() {
     console.log('====================================================\n');
   }
 
-  if (result.status === 'FAILED') {
+  if (result.status === 'FAILED' || gitPersistenceError) {
+    if (gitPersistenceError && result.status !== 'FAILED') {
+      console.error(
+        '[Guide Social] Publishing finished, but history evidence could not be persisted:',
+        gitPersistenceError
+      );
+    }
     process.exit(1);
   }
 }

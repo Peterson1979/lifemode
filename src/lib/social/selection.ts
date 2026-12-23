@@ -1,4 +1,5 @@
 import type { EditorialTopic, PillarSlug } from '../editorial/types.ts';
+import { GUIDE_CATEGORY_SLUGS } from '../editorial/guide-categories.ts';
 import type { SocialOpportunity, SocialPlatform } from './types.ts';
 import type { ISocialHistoryRepository } from './storage/repository.ts';
 import type { IContentRepository } from '../editorial/storage/types.ts';
@@ -93,10 +94,13 @@ export function resolveDestinationUrl(
   }
 ): string {
   if (topic.isGuide) {
-    const allowedSections = new Set([
+    // Active Guide categories come from the shared routing source of truth so
+    // this allowlist cannot drift from the public category routes again
+    // (that drift crashed the 2026-12-21/22 guide-social runs). Legacy
+    // sections stay allowed for historical content.
+    const allowedSections = new Set<string>([
+      ...GUIDE_CATEGORY_SLUGS,
       'everyday-how-to',
-      'food-kitchen',
-      'home-garden',
       'storage-organization',
       'guides',
     ]);
