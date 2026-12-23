@@ -8,6 +8,7 @@ import { getAllPicksCategories } from '../utils/picks-categories';
 import { listPublicOffers } from '../lib/commerce/offer-store';
 import { getPrimaryProductImage } from '../lib/commerce/types';
 import { LIFE_HACK_VIDEOS } from '../utils/life-hacks';
+import ResetCta from '../components/ResetCta.astro';
 
 // 1. Picks Articles (up to 3, sorted newest first)
 const allPicksArticles = await getCollection('picks', isPubliclyVisiblePicksArticle);
@@ -122,6 +123,10 @@ const featuredStoreProducts = storeOffers.slice(0, 3);
       </div>
     </div>
   </section>
+
+  <div class="container">
+    <ResetCta medium="homepage" />
+  </div>
 
   <!-- 2. Practical Guides Section -->
   <section class="guides-homepage-section">

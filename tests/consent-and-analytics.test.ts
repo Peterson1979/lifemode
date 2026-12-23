@@ -28,6 +28,7 @@ test('LifeMode GA4 & Cookie Consent Architecture Suite', async (t) => {
     assert.ok(baseLayoutContent.includes("'ad_personalization': 'denied'"), 'ad_personalization must default to denied');
     assert.ok(baseLayoutContent.includes("'wait_for_update': 500"), 'wait_for_update must be set');
     assert.ok(baseLayoutContent.includes('<CookieConsent />'), 'BaseLayout must mount CookieConsent component');
+    assert.ok(!/infolinks/i.test(baseLayoutContent), 'BaseLayout must not load the Infolinks advertising script');
   });
 
   await t.test('3. Cookie Consent Component: CookieConsent.astro contains full accessible UI and logic', () => {

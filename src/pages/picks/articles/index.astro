@@ -5,6 +5,7 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import { getCanonicalUrl, generateBreadcrumbSchema } from '../../../utils/seo';
 import { isPubliclyVisiblePicksArticle, picksArticleSlug, getPicksArticleCategories } from '../../../utils/picks';
 import { getAllPicksCategories } from '../../../utils/picks-categories';
+import AffiliateDisclosure from '../../../components/AffiliateDisclosure.astro';
 
 const articles = (await getCollection('picks', isPubliclyVisiblePicksArticle)).sort(
   (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
@@ -36,7 +37,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
 
 <BaseLayout
   title="Editorial Picks Articles & Buying Roundups — LifeMode"
-  description="Editorially vetted product roundups, gift guides, lifestyle essentials, and curated gear reviews tested for practical utility."
+  description="Editorially researched product roundups, gift guides, lifestyle essentials, and curated gear comparisons for practical utility."
   canonicalUrl={canonicalUrl}
   jsonLd={breadcrumbSchema}
 >
@@ -50,8 +51,10 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
       </div>
       <h1 class="directory-title">LifeMode Picks Articles</h1>
       <p class="directory-subtitle">
-        In-depth buying guides, gift roundups, and vetted gear lists. Every recommendation is researched, tested, or editorially chosen for real-world value.
+        In-depth buying guides, gift roundups, and researched gear lists. Every recommendation is researched, compared, and editorially chosen for real-world value.
       </p>
+
+      <AffiliateDisclosure />
 
       <!-- Category Filter Pills -->
       <nav class="picks-category-nav" aria-label="Picks categories">
@@ -72,7 +75,7 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
         <span class="picks-empty-icon" aria-hidden="true">🛍️</span>
         <h2 class="picks-empty-title">Picks articles are coming soon</h2>
         <p class="picks-empty-text">
-          Our editorial team is compiling our next set of tested roundups and curated gift guides. In the meantime, browse our <a href="/picks/">curated product picks</a> or explore our <a href="/guides/">practical household guides</a>.
+          Our editorial team is compiling our next set of researched roundups and curated gift guides. In the meantime, browse our <a href="/picks/">curated product picks</a> or explore our <a href="/guides/">practical household guides</a>.
         </p>
       </div>
     ) : (

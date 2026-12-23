@@ -1,0 +1,36 @@
+---
+interface Props {
+  amazon?: boolean;
+}
+
+const { amazon = false } = Astro.props;
+---
+
+<p class="affiliate-disclosure-note" role="note">
+  <strong>Affiliate disclosure:</strong> Some links on this page are affiliate links. If you buy
+  through them, LifeMode may earn a commission at no extra cost to you. Our recommendations are
+  based on research and comparison against practical criteria such as utility, durability, and
+  everyday value. See our <a href="/editorial-standards/">Editorial Standards</a> for how we choose
+  what to recommend.
+  {amazon && (
+    <span> As an Amazon Associate I earn from qualifying purchases.</span>
+  )}
+</p>
+
+<style>
+  .affiliate-disclosure-note {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--color-text-secondary, #475569);
+    background: var(--color-surface-subtle, #f8fafc);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-md, 8px);
+    padding: var(--space-3, 0.75rem) var(--space-4, 1rem);
+    margin: var(--space-4, 1rem) 0;
+  }
+
+  .affiliate-disclosure-note a {
+    color: inherit;
+    text-decoration: underline;
+  }
+</style>

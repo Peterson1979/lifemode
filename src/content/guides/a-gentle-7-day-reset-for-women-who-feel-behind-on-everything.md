@@ -6,7 +6,7 @@ seoDescription: Some weeks, everything feels slightly out of place. The mornings
 category: health-wellness
 pubDate: '2026-12-22'
 publishedDate: '2026-12-22'
-updatedDate: '2026-12-22'
+updatedDate: '2026-12-23'
 author: LifeMode Editorial
 tags:
   - health wellness
@@ -33,19 +33,19 @@ Big plans usually fail for a simple reason: they ask for energy you do not have 
 
 That is exactly how the free **7-Day Gentle Reset** from LifeMode is built. Each day focuses on one area of everyday life:
 
-- **Day 1 — Morning:** start the day on purpose, not in a rush
-- **Day 2 — Home:** clear one small space so your mind can breathe
-- **Day 3 — Food:** simple meals without decision fatigue
-- **Day 4 — Money:** one calm look at your spending, no guilt
-- **Day 5 — Body:** gentle movement that fits a real schedule
-- **Day 6 — Mind:** gratitude and a short evening wind-down
-- **Day 7 — Week ahead:** plan the next week in 15 quiet minutes
+- **Day 1 — A softer morning:** start the day on purpose, not in a rush
+- **Day 2 — A calmer evening:** wind down so the day ends gently
+- **Day 3 — Gratitude:** three good things, noticed on purpose
+- **Day 4 — Gentle movement:** movement that fits a real schedule
+- **Day 5 — One calm corner:** clear one small space at home so your mind can breathe
+- **Day 6 — Simpler meals:** easy meals without decision fatigue
+- **Day 7 — Your word for the week ahead:** one word and a few gentle goals for the coming week
 
-Every day takes just a few minutes, and the mini app tracks your check-ins so you can see your progress build.
+Each day takes about 10 minutes, and every step has a 2-minute version for busy days. The mini app tracks your check-ins so you can see your progress build.
 
 ## How to start, free
 
-The 7-Day Gentle Reset is free. Enter your email, confirm, and your personal access link arrives right away — open it on your phone and add it to your home screen like an app.
+The 7-Day Gentle Reset is free. Enter your email and we will send you a confirmation email first — click the confirmation link in it, and your personal access link arrives right after. Open it on your phone and add it to your home screen like an app.
 
 **[Start your free 7-Day Gentle Reset](https://reset.lifemode.site/?utm_source=lifemode&utm_medium=guides&utm_campaign=free-reset)**
 

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCanonicalUrl } from '../utils/seo';
+import ResetCta from '../components/ResetCta.astro';
 
 const canonicalUrl = getCanonicalUrl('/about');
 ---
@@ -74,7 +75,7 @@ const canonicalUrl = getCanonicalUrl('/about');
           <strong><a href="/daily-ideas/">Daily Ideas Store</a>:</strong> Curated everyday essentials vetted for real-world utility, durability, and practical value.
         </li>
         <li>
-          <strong><a href="/picks/">LifeMode Picks</a>:</strong> Independent recommendations across gear, software, courses, travel, and lifestyle essentials.
+          <strong><a href="/picks/">LifeMode Picks</a>:</strong> Researched recommendations across gear, software, courses, travel, and lifestyle essentials.
         </li>
       </ul>
 
@@ -82,6 +83,8 @@ const canonicalUrl = getCanonicalUrl('/about');
       <p>
         All content published on LifeMode undergoes strict research, cross-referencing with authoritative extension offices, agricultural guidelines, manufacturer technical manuals, and consumer safety testing standards.
       </p>
+
+      <ResetCta medium="about" />
 
       <h2>Publisher &amp; Contact</h2>
       <p>

@@ -31,8 +31,8 @@ export const PICKS_CATEGORIES: Record<string, PicksCategoryMeta> = {
     slug: 'kitchen-cooking',
     title: 'Kitchen & Cooking',
     shortTitle: 'Kitchen & Cooking',
-    description: 'Chef-tested cookware, precision appliances, specialty coffee gear, and functional kitchen tools.',
-    metaDescription: 'Expert-tested kitchen gear, specialty coffee setups, premium cookware, and culinary workhorses that last.',
+    description: 'Carefully chosen cookware, precision appliances, specialty coffee gear, and functional kitchen tools.',
+    metaDescription: 'Researched kitchen gear, specialty coffee setups, premium cookware, and culinary workhorses that last.',
     icon: '🍳',
     badgeColor: '#ea580c', // Warm Paprika / Orange
     lightBg: '#fff7ed',
@@ -45,7 +45,7 @@ export const PICKS_CATEGORIES: Record<string, PicksCategoryMeta> = {
     title: 'Tech & Smart Home',
     shortTitle: 'Tech & Smart Home',
     description: 'Practical consumer tech, smart home devices, home office upgrades, and reliable connectivity accessories.',
-    metaDescription: 'Tested smart home hardware, audio gear, productive desk accessories, and modern technology essentials.',
+    metaDescription: 'Researched smart home hardware, audio gear, productive desk accessories, and modern technology essentials.',
     icon: '⚡',
     badgeColor: '#0284c7', // Sky Blue
     lightBg: '#f0f9ff',
@@ -84,7 +84,7 @@ export const PICKS_CATEGORIES: Record<string, PicksCategoryMeta> = {
     title: 'Health & Fitness',
     shortTitle: 'Health & Fitness',
     description: 'Recovery gear, home gym equipment, biomechanics accessories, sleep optimization, and hydration tools.',
-    metaDescription: 'Tested workout gear, muscle recovery equipment, sleep tracking, and functional health essentials.',
+    metaDescription: 'Researched workout gear, muscle recovery equipment, sleep tracking, and functional health essentials.',
     icon: '🏃',
     badgeColor: '#16a34a', // Emerald/Green
     lightBg: '#f0fdf4',
@@ -110,7 +110,7 @@ export const PICKS_CATEGORIES: Record<string, PicksCategoryMeta> = {
     title: 'Travel & Experiences',
     shortTitle: 'Travel & Experiences',
     description: 'Ultralight luggage, packing cubes, universal adapters, noise-canceling gear, and journey essentials.',
-    metaDescription: 'Tested travel gear: carry-on luggage, compression packing cubes, power adapters, and travel accessories.',
+    metaDescription: 'Researched travel gear: carry-on luggage, compression packing cubes, power adapters, and travel accessories.',
     icon: '✈️',
     badgeColor: '#0891b2', // Cyan
     lightBg: '#ecfeff',

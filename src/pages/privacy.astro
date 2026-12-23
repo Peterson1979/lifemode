@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '../config/site';
 
-const lastUpdated = 'October 9, 2026';
+const lastUpdated = 'December 23, 2026';
 const canonicalUrl = 'https://lifemode.site/privacy';
 ---
 
@@ -21,7 +21,7 @@ const canonicalUrl = 'https://lifemode.site/privacy';
         Your privacy, digital security, and trust are fundamental to LifeMode. This Privacy Policy details how we handle information across our publication and integrated platform services.
       </p>
       <div style="font-family: var(--font-sans); font-size: 0.8125rem; color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-2);">
-        <span>Effective Date:</span>
+        <span>Last updated:</span>
         <strong style="color: var(--color-text-primary); font-weight: 600;">{lastUpdated}</strong>
       </div>
     </header>
@@ -33,7 +33,7 @@ const canonicalUrl = 'https://lifemode.site/privacy';
           LifeMode (accessible at <a href="https://lifemode.site">https://lifemode.site</a>, operated by Oberhauser Péter Zoltán, referred to as &ldquo;LifeMode&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) is an independent digital publication dedicated to modern living, thoughtful travel, emerging technology, personal finance, wellbeing, design, and cultural insights.
         </p>
         <p>
-          This Privacy Policy applies to visitors and readers of our website, content feeds, and editorial tools. The Pinterest Developer Platform integration is not currently active in production and is not used to process visitor or account data through the live site.
+          This Privacy Policy applies to visitors and readers of our website, content feeds, and editorial tools, and to readers who sign up for our free email programs through our reset.lifemode.site subdomain. The Pinterest Developer Platform integration is not currently active in production and is not used to process visitor or account data through the live site.
         </p>
       </section>
 
@@ -44,14 +44,15 @@ const canonicalUrl = 'https://lifemode.site/privacy';
         </p>
         <ul>
           <li><strong>No Mandatory Account Registration:</strong> You do not need to register, create a profile, or provide personal credentials to browse, read, search, or share articles on LifeMode.</li>
-          <li><strong>Direct Inquiries &amp; Correspondence:</strong> When you voluntarily contact our editorial or privacy desk by email (such as via <a href="mailto:contact@lifemode.site">contact@lifemode.site</a> or <a href="mailto:privacy@lifemode.site">privacy@lifemode.site</a>), we process your email address, name (if provided), and message contents solely to respond to your inquiry. We do not use inquiry correspondence for unsolicited marketing, and we do not operate an online form database for visitor submissions.</li>
+          <li><strong>Direct Inquiries &amp; Correspondence:</strong> When you voluntarily contact our editorial or privacy desk by email (such as via <a href="mailto:contact@lifemode.site">contact@lifemode.site</a> or <a href="mailto:privacy@lifemode.site">privacy@lifemode.site</a>), we process your email address, name (if provided), and message contents solely to respond to your inquiry. Messages sent to our lifemode.site addresses are forwarded to our mailbox through Porkbun, our domain and email-forwarding provider. We do not use inquiry correspondence for unsolicited marketing.</li>
+          <li><strong>Free Email Programs:</strong> If you sign up for a free LifeMode email program (such as the 7-Day Gentle Reset at reset.lifemode.site), we collect your email address through our email service provider, Sender. Sign-up uses double opt-in: you only receive the program after clicking the confirmation link in the email we send you. Every email includes an unsubscribe link, and you can withdraw consent at any time.</li>
         </ul>
       </section>
 
       <section id="technical-data">
         <h2>3. Automatically Collected Technical Information</h2>
         <p>
-          When you access LifeMode, the hosting and content-delivery infrastructure may process technical request data needed to deliver pages and help maintain service availability:
+          LifeMode is hosted and delivered through Cloudflare (hosting, content delivery, and security services). When you access LifeMode, Cloudflare may process technical request data needed to deliver pages and help maintain service availability:
         </p>
         <ul>
           <li>Browser type, version, and operating system (User-Agent string)</li>
@@ -61,7 +62,7 @@ const canonicalUrl = 'https://lifemode.site/privacy';
           <li>HTTP response status codes and byte sizes</li>
         </ul>
         <p>
-          These data may be used for delivery, security diagnostics, abuse prevention, and service reliability. The exact provider-side log fields and retention periods depend on the production hosting configuration and are not specified here.
+          These data may be used for delivery, security diagnostics, abuse prevention, and service reliability. Cloudflare processes this data under its own privacy policy and retains it according to its service configuration.
         </p>
       </section>
 
@@ -75,13 +76,13 @@ const canonicalUrl = 'https://lifemode.site/privacy';
             <strong>Default Denied State (Basic Consent Mode):</strong> By default, all optional analytics and advertising consent signals default strictly to <code>denied</code> before any scripts run. No Google Analytics scripts are loaded and zero analytics pings or cookies are generated unless and until you explicitly grant consent.
           </li>
           <li>
-            <strong>Google Analytics 4 (Opt-In Only):</strong> When you explicitly grant analytics permission, Google Analytics 4 (Measurement ID: <code>{SITE_CONFIG.gaMeasurementId}</code>) is initialized to measure aggregate audience metrics, popular guides, and navigation journeys. Google Analytics may process IP addresses to derive coarse geographic location. The exact Google property settings, reporting treatment, and retention period have not been confirmed here. GA4 may set pseudonymous session cookies (<code>_ga</code> and <code>_ga_*</code>).
+            <strong>Google Analytics 4 (Opt-In Only):</strong> When you explicitly grant analytics permission, Google Analytics 4 (Measurement ID: <code>{SITE_CONFIG.gaMeasurementId}</code>) is initialized to measure aggregate audience metrics, popular guides, and navigation journeys. Google Analytics may process IP addresses to derive coarse geographic location, and may set pseudonymous session cookies (<code>_ga</code> and <code>_ga_*</code>). Analytics data is retained according to the settings of our Google Analytics property and Google's own policies.
           </li>
           <li>
             <strong>Essential Browser Storage (LocalStorage):</strong> We use local device storage for functional features such as saving your completed checklist items (<code>lifemode-checklist-*</code>) and remembering your privacy choices (<code>lifemode_consent_v2</code>). LocalStorage data is stored locally on your device and is not sent to our servers in HTTP request headers.
           </li>
           <li>
-            <strong>No Third-Party Behavioral Advertising:</strong> We do not deploy invasive cross-site tracking cookies, behavioral ad scripts, or keystroke loggers. Marketing consent toggles manage standard Consent Mode signals and do not load advertising scripts.
+            <strong>Advertising &amp; Verification Tags:</strong> We do not load in-text or behavioral advertising scripts on our pages, and we do not serve third-party behavioral ads. Our pages carry static site-verification tags for Google AdSense and impact.com; these tags identify our site to those services, do not serve ads, and do not load advertising scripts. The marketing toggle in our consent settings manages Google Consent Mode advertising signals.
           </li>
           <li>
             <strong>Consent Management &amp; Withdrawal:</strong> You can inspect, modify, or withdraw your cookie and analytics consent at any time using the <strong>Cookie Settings</strong> button located in our website footer, or by reviewing our dedicated <a href="/cookies">Cookie &amp; Browser Storage Policy</a>. Withdrawing analytics consent takes effect immediately for future browsing, disables tracking pings via browser opt-out controls, and clears analytics cookies. Revocation cannot retroactively recall already transmitted aggregate metrics.
@@ -96,20 +97,24 @@ const canonicalUrl = 'https://lifemode.site/privacy';
         <h2>5. Data Retention &amp; Deletion</h2>
         <ul>
           <li><strong>Browser storage:</strong> Consent and checklist data remain on your device until you clear them or they are removed by the site feature.</li>
-          <li><strong>Analytics:</strong> GA4 retention is controlled by the configured Google Analytics property and has not been confirmed here.</li>
-          <li><strong>Other records:</strong> The retention periods for hosting logs and email correspondence depend on the operator's hosting and mailbox practices and are not specified here.</li>
+          <li><strong>Analytics:</strong> GA4 data is retained according to the settings of our Google Analytics property and Google's policies.</li>
+          <li><strong>Email programs:</strong> Subscriber data is kept in Sender while you remain subscribed; unsubscribing stops further program emails.</li>
+          <li><strong>Other records:</strong> Hosting and security logs are retained by Cloudflare under its service configuration. Email correspondence is kept only as long as needed to handle your inquiry and related follow-up.</li>
         </ul>
       </section>
 
       <section id="third-parties">
         <h2>6. Third-Party Service Providers</h2>
         <p>
-          The live site's provider configuration may involve third-party infrastructure and analytics services. The following disclosures describe the intended integrations without asserting unverified production settings:
+          We use the following categories of service providers to operate LifeMode. Each provider processes data under its own privacy policy:
         </p>
         <ul>
-          <li><strong>Analytics:</strong> Google Analytics 4 is enabled only after valid visitor consent. Its production property settings have not yet been confirmed.</li>
-          <li><strong>Infrastructure:</strong> The repository contains Cloudflare CDN/R2 integration code, but the exact production services and configurations should be confirmed by the operator.</li>
-          <li><strong>AI-assisted editorial work:</strong> AI may be used for editorial/background work. The operator states that visitor-submitted personal data is not sent to external AI providers.</li>
+          <li><strong>Hosting, delivery &amp; security:</strong> Cloudflare serves our pages and provides content delivery and security services.</li>
+          <li><strong>Analytics:</strong> Google Analytics 4, enabled only after you grant analytics consent.</li>
+          <li><strong>Advertising verification:</strong> We do not load in-text or behavioral advertising scripts. Our pages carry static Google AdSense and impact.com site-verification tags, which identify our site to those services and do not serve ads.</li>
+          <li><strong>Email:</strong> Sender sends our email programs (with double opt-in sign-up); Porkbun forwards messages sent to our lifemode.site addresses to our mailbox.</li>
+          <li><strong>Affiliate merchants:</strong> When you follow an affiliate link (for example to Amazon), the merchant processes your visit and any purchase under its own privacy policy.</li>
+          <li><strong>AI-assisted editorial work:</strong> AI tools may assist with editorial planning and drafting. Visitor-submitted personal data is not sent to external AI providers.</li>
         </ul>
       </section>
 
@@ -155,11 +160,11 @@ const canonicalUrl = 'https://lifemode.site/privacy';
       <section id="security">
         <h2>10. Data Security Practices</h2>
         <p>
-          LifeMode uses the security controls provided by its hosting, email, and other configured service providers. Specific production controls and provider settings are not fully documented in this repository.
+          LifeMode relies on the security controls of its service providers, including Cloudflare's delivery and security services and the access controls of our email providers.
         </p>
         <ul>
-          <li>The site is intended to be served over HTTPS.</li>
-          <li>Server-side credentials, where used, are intended to remain outside client-facing code.</li>
+          <li>The site is served over HTTPS.</li>
+          <li>Access credentials for our services are kept outside the public website code.</li>
         </ul>
       </section>
 
@@ -173,14 +178,14 @@ const canonicalUrl = 'https://lifemode.site/privacy';
       <section id="international-transfers">
         <h2>12. International Data Transfers</h2>
         <p>
-          Depending on the production hosting, analytics, email, and other provider configurations, technical or voluntarily submitted data may be processed in countries outside your own. The exact locations and transfer safeguards have not been confirmed here; consult the relevant provider terms and the operator's current configuration for those details.
+          Our service providers (including Cloudflare, Google, Sender, and Porkbun) may process technical or voluntarily submitted data in countries outside your own, including the United States. Each provider describes its transfer safeguards in its own privacy policy and terms.
         </p>
       </section>
 
       <section id="policy-updates">
         <h2>13. Changes to This Privacy Policy</h2>
         <p>
-          We may update this Privacy Policy from time to time to reflect modifications in our editorial workflows, technological infrastructure, or legal compliance standards (such as Pinterest Developer policy updates). Any changes will be posted on this page with an updated &ldquo;Effective Date&rdquo;. We encourage readers to review this page periodically.
+          We may update this Privacy Policy from time to time to reflect changes in our editorial workflows, service providers, or legal requirements. Any changes will be posted on this page with an updated &ldquo;Last updated&rdquo; date. We encourage readers to review this page periodically.
         </p>
       </section>
 

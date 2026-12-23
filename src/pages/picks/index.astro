@@ -6,6 +6,8 @@ import { getPrimaryProductImage, getOfferCtaLabel, type CanonicalAffiliateOffer 
 import { generateBreadcrumbSchema, getCanonicalUrl } from '../../utils/seo';
 import { isPubliclyVisiblePicksArticle, picksArticleSlug, getPicksArticleCategories } from '../../utils/picks';
 import { getAllPicksCategories } from '../../utils/picks-categories';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+import ResetCta from '../../components/ResetCta.astro';
 
 const allPicks = await listPublicPicksOffers();
 const hasAmazonRecommendations = allPicks.some((pick) => /amazon(?:\.|\/)/i.test(pick.affiliateUrl));
@@ -95,8 +97,10 @@ function getTypeBadge(type?: string): string {
       </div>
       <h1 class="picks-title">LifeMode Picks</h1>
       <p class="picks-lead">
-        Hand-selected gear, tools, software, courses, and resources tested or rigorously evaluated by LifeMode editors. Every recommendation is chosen for real utility, durability, and practical everyday value.
+        Gear, tools, software, courses, and resources researched and compared by LifeMode editors against practical criteria. Every recommendation is chosen for real utility, durability, and everyday value.
       </p>
+
+      <AffiliateDisclosure amazon={hasAmazonRecommendations} />
 
       <!-- Lifestyle Topics Bar -->
       <div class="picks-topics-bar">
@@ -152,10 +156,10 @@ function getTypeBadge(type?: string): string {
         <div class="editorial-section-header">
           <div>
             <div class="editorial-kicker">
-              <span>⭐ Tested & Vetted</span>
+              <span>⭐ Researched &amp; Compared</span>
             </div>
             <h2 class="editorial-section-title">LifeMode Picks Articles & Roundups</h2>
-            <p class="editorial-section-lead">In-depth buying guides, gift roundups, and vetted gear lists.</p>
+            <p class="editorial-section-lead">In-depth buying guides, gift roundups, and researched gear lists.</p>
           </div>
           <a href="/picks/articles/" class="view-all-articles-link">
             All Articles ({picksArticles.length}) &rarr;
@@ -215,13 +219,17 @@ function getTypeBadge(type?: string): string {
     </section>
   )}
 
+  <div class="container">
+    <ResetCta medium="picks" />
+  </div>
+
   <!-- Product Catalog Grid -->
   <section class="section" style="padding-top: var(--space-4); padding-bottom: var(--space-16);">
     <div class="container">
       {allPicks.length === 0 ? (
         <div class="picks-empty-state">
           <h3>No active recommendations</h3>
-          <p>Our editorial team is currently vetting items for this section. Check back soon for updated recommendations.</p>
+          <p>Our editorial team is currently researching items for this section. Check back soon for updated recommendations.</p>
         </div>
       ) : (
         <div class="picks-grid" id="picks-catalog-grid">
@@ -319,7 +327,7 @@ function getTypeBadge(type?: string): string {
       <div class="disclosure-card">
         <h4 class="disclosure-heading">Editorial Standards & Affiliate Disclosure</h4>
         <p class="disclosure-text">
-          LifeMode Picks is an editorially independent recommendation directory. When you purchase or subscribe through links on this page, we may earn an affiliate commission at no extra cost to you. Our editors select and review all items independently based on utility, performance, and craftsmanship.
+          LifeMode Picks is an editorially independent recommendation directory. When you purchase or subscribe through links on this page, we may earn an affiliate commission at no extra cost to you. Our editors research and compare items against criteria such as utility, durability, and everyday value before recommending them.
         </p>
         {hasAmazonRecommendations && (
           <p class="disclosure-text amazon-clause">

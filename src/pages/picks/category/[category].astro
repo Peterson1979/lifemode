@@ -7,6 +7,7 @@ import { getPrimaryProductImage, getOfferCtaLabel } from '../../../lib/commerce/
 import { getCanonicalUrl, generateBreadcrumbSchema } from '../../../utils/seo';
 import { isPubliclyVisiblePicksArticle, picksArticleSlug, getPicksArticleCategories } from '../../../utils/picks';
 import { getAllPicksCategories, getPicksCategory, type PicksCategoryMeta } from '../../../utils/picks-categories';
+import AffiliateDisclosure from '../../../components/AffiliateDisclosure.astro';
 
 export async function getStaticPaths() {
   const categories = getAllPicksCategories();
@@ -105,6 +106,8 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
         )}
       </div>
     </header>
+
+    <AffiliateDisclosure />
 
     <!-- Sub-navigation between categories -->
     <nav class="categories-nav" aria-label="Other Picks Categories">

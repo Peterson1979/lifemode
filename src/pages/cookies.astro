@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_CONFIG } from '../config/site';
 import { getCanonicalUrl } from '../utils/seo';
 
-const lastUpdated = 'October 9, 2026';
+const lastUpdated = 'December 23, 2026';
 const canonicalUrl = getCanonicalUrl('/cookies');
 ---
 
@@ -22,7 +22,7 @@ const canonicalUrl = getCanonicalUrl('/cookies');
         LifeMode is designed with data-minimization and reader transparency at its core. This policy details how we use browser cookies, local storage technologies, and how you can inspect, modify, or withdraw your consent at any time.
       </p>
       <div style="font-family: var(--font-sans); font-size: 0.8125rem; color: var(--color-text-muted); display: flex; align-items: center; gap: var(--space-2);">
-        <span>Effective Date:</span>
+        <span>Last updated:</span>
         <strong style="color: var(--color-text-primary); font-weight: 600;">{lastUpdated}</strong>
       </div>
     </header>
@@ -56,7 +56,7 @@ const canonicalUrl = getCanonicalUrl('/cookies');
             <strong>Zero Tracking Without Explicit Consent:</strong> Google Analytics tags are <strong>not loaded</strong> and zero analytics pings or cookies are generated until you explicitly select <strong>Accept All</strong> or enable <strong>Analytics &amp; Measurement</strong> in your preferences.
           </li>
           <li>
-            <strong>Zero Third-Party Advertising Tags:</strong> LifeMode does not currently deploy behavioral advertising networks, tracking pixels, or third-party ad tags.
+            <strong>Advertising &amp; Verification Tags:</strong> We do not load in-text or behavioral advertising scripts on our pages. Our pages carry static site-verification tags for Google AdSense and impact.com; these tags identify our site to those services, do not serve ads, and do not load advertising scripts. The consent settings on this page control Google Analytics and Google advertising signals.
           </li>
           <li>
             <strong>CMP Clarification:</strong> LifeMode provides a custom lightweight Consent Mode v2 interface to manage reader choices. It is not an IAB TCF registered or Google-certified CMP.
@@ -99,8 +99,8 @@ const canonicalUrl = getCanonicalUrl('/cookies');
                 <td style="padding: 10px 14px;"><code>__cf_bm</code></td>
                 <td style="padding: 10px 14px;">HTTP Cookie</td>
                 <td style="padding: 10px 14px;">Cloudflare (CDN)</td>
-                <td style="padding: 10px 14px;">If set by the configured Cloudflare security service, it may help identify automated bot traffic.</td>
-                <td style="padding: 10px 14px;">Provider-configured; not confirmed here</td>
+                <td style="padding: 10px 14px;">Set by Cloudflare's security service to help identify automated bot traffic.</td>
+                <td style="padding: 10px 14px;">Short-lived; set by Cloudflare</td>
               </tr>
             </tbody>
           </table>
@@ -110,7 +110,7 @@ const canonicalUrl = getCanonicalUrl('/cookies');
       <section id="analytics-cookies">
         <h2>4. Analytics &amp; Performance Cookies (Strictly Opt-In)</h2>
         <p>
-          When you explicitly grant permission for Analytics, Google Analytics 4 (Measurement ID: <code>{SITE_CONFIG.gaMeasurementId}</code>) is initialized to help us understand aggregate traffic volume, popular reference guides, and reader navigation patterns. Google Analytics may process IP addresses to derive coarse geographic location. The exact Google property settings, reporting treatment, and retention period have not been confirmed here.
+          When you explicitly grant permission for Analytics, Google Analytics 4 (Measurement ID: <code>{SITE_CONFIG.gaMeasurementId}</code>) is initialized to help us understand aggregate traffic volume, popular reference guides, and reader navigation patterns. Google Analytics may process IP addresses to derive coarse geographic location. Analytics data is retained according to the settings of our Google Analytics property and Google's own policies.
         </p>
         <div class="table-container" style="overflow-x: auto; margin: var(--space-6) 0;">
           <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left;">
@@ -129,14 +129,14 @@ const canonicalUrl = getCanonicalUrl('/cookies');
                 <td style="padding: 10px 14px;">HTTP Cookie</td>
                 <td style="padding: 10px 14px;">Google Analytics (GA4)</td>
                 <td style="padding: 10px 14px;">Calculates visitor, session, and campaign data for aggregated publication analytics.</td>
-                <td style="padding: 10px 14px;">Configured by the GA4 property; not confirmed here</td>
+                <td style="padding: 10px 14px;">Set by Google Analytics; duration depends on the GA4 property settings</td>
               </tr>
               <tr style="border-bottom: 1px solid var(--color-border);">
                 <td style="padding: 10px 14px;"><code>_ga_*</code></td>
                 <td style="padding: 10px 14px;">HTTP Cookie</td>
                 <td style="padding: 10px 14px;">Google Analytics (GA4)</td>
                 <td style="padding: 10px 14px;">Used to maintain and persist session state for the specific GA4 measurement property.</td>
-                <td style="padding: 10px 14px;">Configured by the GA4 property; not confirmed here</td>
+                <td style="padding: 10px 14px;">Set by Google Analytics; duration depends on the GA4 property settings</td>
               </tr>
             </tbody>
           </table>
@@ -146,7 +146,7 @@ const canonicalUrl = getCanonicalUrl('/cookies');
       <section id="marketing-policy">
         <h2>5. Marketing &amp; Behavioral Advertising Disclosure</h2>
         <p>
-          LifeMode does <strong>not</strong> deploy advertising tracking cookies, retargeting pixels, or behavioral ad scripts. While our consent interface provides a granular Marketing toggle for standard Google Consent Mode v2 signal management, granting marketing consent will not trigger any advertising integrations.
+          LifeMode does not load in-text or behavioral advertising scripts, and does not serve third-party behavioral ads. Our pages carry static site-verification tags for Google AdSense and impact.com; these tags identify our site to those services, do not serve ads, and do not load advertising scripts. Our consent interface provides a Marketing toggle that manages Google Consent Mode v2 advertising signals.
         </p>
       </section>
 
