@@ -741,5 +741,68 @@
     "overallStatus": "PARTIAL",
     "createdAt": "2026-10-05T13:17:47.673Z",
     "updatedAt": "2026-10-05T13:17:47.673Z"
+  },
+  {
+    "runId": "lm-guide-soc-run-20261223-4056",
+    "topicId": "lm-guide-a-gentle-7-day-reset-for-women-who-feel-behind-on-everything",
+    "pillar": "health",
+    "canonicalTopic": "A Gentle 7-Day Reset for Women Who Feel Behind on Everything",
+    "contentHash": "bcef02ab2f4c5bad56dbe03ced39fa469e69f161339aee315a73b5e4fe71f734",
+    "assetHash": "d84267a4dfdaf4a9fd61f4d96b66a3f7e09787471abede84f51da8f0807769cf",
+    "idempotencyKey": "lm-guide-soc-lm-guide-a-gentle-7-day-reset-for-women-who-feel-behind-on-everything-bcef02ab",
+    "targetPlatforms": [
+      "pinterest",
+      "pinterest-everyday",
+      "instagram",
+      "facebook",
+      "threads"
+    ],
+    "platformResults": {
+      "pinterest": {
+        "platform": "pinterest",
+        "status": "FAILED",
+        "error": "Pinterest publish failed: Pinterest API HTTP 401: {\"code\":2,\"message\":\"Authentication failed.\",\"status\":\"failure\"}",
+        "publishedAt": "2026-12-23T19:12:25.734Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-gentle-7-day-reset-for-women-who-feel-behind-on-everything-pinterest-9fada68ea5f2"
+      },
+      "pinterest-everyday": {
+        "platform": "pinterest-everyday",
+        "status": "FAILED",
+        "error": "Pinterest publish failed: Pinterest API HTTP 401: {\"code\":2,\"message\":\"Authentication failed.\",\"status\":\"failure\"}",
+        "publishedAt": "2026-12-23T19:12:25.875Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-gentle-7-day-reset-for-women-who-feel-behind-on-everything-pinterest-everyday-9fada68ea5f2"
+      },
+      "instagram": {
+        "platform": "instagram",
+        "status": "PUBLISHED",
+        "postId": "18115349735626421",
+        "postUrl": "https://instagram.com/p/18115349735626421",
+        "publishedAt": "2026-12-23T19:12:25.967Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-gentle-7-day-reset-for-women-who-feel-behind-on-everything-instagram-3f5e79086144"
+      },
+      "facebook": {
+        "platform": "facebook",
+        "status": "PUBLISHED",
+        "postId": "122339099642197726",
+        "postUrl": "https://facebook.com/122339099642197726",
+        "publishedAt": "2026-12-23T19:12:38.267Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-gentle-7-day-reset-for-women-who-feel-behind-on-everything-facebook-cb88844246dd"
+      },
+      "threads": {
+        "platform": "threads",
+        "status": "FAILED",
+        "error": "Threads publish failed: Threads image container creation failed HTTP 400: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AT9IhvO9osHQ5zC18wSHiQK\"}}",
+        "publishedAt": "2026-12-23T19:12:45.725Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-gentle-7-day-reset-for-women-who-feel-behind-on-everything-threads-eccf0c9d27c0"
+      }
+    },
+    "reviewScore": 90,
+    "imageSelection": {
+      "provider": "Fixture Social Image Provider",
+      "status": "STOCK_PHOTO"
+    },
+    "overallStatus": "COMPLETED",
+    "createdAt": "2026-12-23T19:12:46.142Z",
+    "updatedAt": "2026-12-23T19:12:46.142Z"
   }
 ]
