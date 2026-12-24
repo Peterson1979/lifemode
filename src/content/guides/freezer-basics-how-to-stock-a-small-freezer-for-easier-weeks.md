@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "A small freezer earns its space when it holds a short list of things you actually use: a few proteins, frozen vegetables, bread, one or two ready meals and small flavour helpers. Label everything with name and date, rotate oldest to the front, and plan one freezer dinner a week so nothing sits forgotten."
 primaryKeyword: freezer organization small freezer
-image: /images/guides/Refrigerator-f4e5d0f4d8e5.jpg
-imageAlt: "A tidy small freezer with labelled containers, frozen vegetables and neatly stacked portions"
+image: "https://images.pexels.com/photos/30635703/pexels-photo-30635703.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "Meal prep containers of frozen food ready for easier weeks"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 A small freezer can be the kindest appliance in your kitchen — or a cold, frosty mystery box where good intentions go to be forgotten. The difference is not size. It is having a short, deliberate stock list, labels you can read, and one simple habit that keeps everything moving. Here is how to set that up in about half an hour.

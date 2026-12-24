@@ -21,8 +21,10 @@ readingTime: 6 min read
 readTime: 6 min read
 quickSummary: "Most households pay for at least one subscription nobody uses. This audit takes about an hour: find every recurring payment, judge each by actual use, cancel in the right order, and set a quarterly reminder so they never pile up again."
 primaryKeyword: cancel forgotten subscriptions subscription audit
-image: /images/guides/holiday-spending-budget-calculator-desk.jpg
-imageAlt: A notebook, calculator and laptop on a desk during a subscription audit
+image: "https://images.pexels.com/photos/7821552/pexels-photo-7821552.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "Checking payments and subscriptions on a smartphone"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 Somewhere in your bank statement there is probably a payment you would not recognise if someone read it aloud. A streaming service from a free trial two years ago. A meditation app you opened twice. Cloud storage you upgraded during a phone change and never needed again. None of these amounts is large on its own, which is exactly why they survive: each one is too small to trigger alarm, while together they quietly add up to a noticeable monthly sum.

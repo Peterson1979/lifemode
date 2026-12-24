@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "The three good things practice asks for two minutes before sleep: three things that went well today, and one honest sentence about why each happened. Here is how to do it without it turning into forced positivity, plus a 7-day way to try it."
 primaryKeyword: gratitude practice two minutes three good things
-image: /images/guides/dream-journal-morning-routine-db7bb79896ff.jpg
-imageAlt: An open notebook with three short lines written in evening light
+image: "https://images.pexels.com/photos/28699944/pexels-photo-28699944.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "Writing in a gratitude journal beside a cup of coffee"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 Some evenings, your head replays the day like a highlight reel of everything that went wrong: the awkward reply, the forgotten errand, the thing you said at lunch. The good parts of the day rarely get the same airtime, not because they were not there, but because the brain is built to scan for problems.

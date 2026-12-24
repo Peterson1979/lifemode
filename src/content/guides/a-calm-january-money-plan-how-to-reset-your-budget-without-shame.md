@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "A shame-free January budget reset in four steps — look at balances honestly, list fixed costs, set one realistic spending frame, and review for ten minutes each week."
 primaryKeyword: january budget reset
-image: /images/guides/year-end-money-reset.jpg
-imageAlt: "A tidy desk with a notebook, calculator and warm light for planning a January budget"
+image: "https://images.pexels.com/photos/20251480/pexels-photo-20251480.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A notebook and calculator on a desk for calm budget planning"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 January has a particular kind of money stress. The holidays were warm and generous, and then the statements arrive. Many women respond in one of two ways: avoid looking at the numbers altogether, or swing into a strict "no-spend" punishment month that collapses by the second week.

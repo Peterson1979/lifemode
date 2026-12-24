@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "A winter entryway works when everything has a zone: one hook per person, a tray for wet boots, a landing spot for bags and keys, and a two-minute evening reset. Here is how to set it up in an afternoon, even in a small hall."
 primaryKeyword: entryway organization winter coats boots
-image: /images/guides/day-after-christmas-home-reset.jpg
-imageAlt: A tidy winter entryway with coats on hooks and boots on a tray
+image: "https://images.pexels.com/photos/19846374/pexels-photo-19846374.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "An organized entryway with coats hanging in a hallway"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 Every winter, the entryway tells the truth about the household. Coats land on the nearest chair, boots form a damp obstacle course, bags migrate to the kitchen counter, and somebody is always searching for gloves while already late. It is not a character flaw; it is what happens when the bulkiest season of the year meets a space that was organised — if it was organised at all — for sandals and a light jacket.

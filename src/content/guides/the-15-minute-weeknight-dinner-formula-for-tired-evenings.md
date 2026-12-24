@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "A four-part dinner formula — protein, vegetable, base, sauce — with six 15-minute combinations, a small pantry list, and timing tips for tired weeknights."
 primaryKeyword: 15 minute dinner ideas
-image: /images/guides/pexels-kampus-8629103-52777aa1c3ba.jpg
-imageAlt: "A simple bowl dinner seen from above in natural light"
+image: "https://images.pexels.com/photos/6287499/pexels-photo-6287499.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A quick weeknight pasta dinner cooking in a pan"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 It is 6:40 p.m. You are tired in the specific way that makes even choosing a recipe feel like work, someone is asking what is for dinner, and the fridge contains ingredients but no obvious meal. This is not a cooking problem. It is a decision problem — and decisions are exactly what a formula removes.

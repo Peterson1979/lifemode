@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: Let go of the perfect-evening script, try three small slowing-down rituals, spend ten minutes preparing tomorrow morning, and make room for whatever this Christmas actually feels like.
 primaryKeyword: calm christmas eve slow down
-image: /images/guides/pexels-christmas-gifts-wrapped-boxes-1303082.jpg
-imageAlt: Wrapped Christmas gifts in soft evening light
+image: "https://images.pexels.com/photos/5994739/pexels-photo-5994739.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "Lit candles and evergreen sprigs on a wooden table on a calm Christmas evening"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 By Christmas Eve afternoon, most of the work is already done — or it is not going to get done, and that is information too. The food is bought, the gifts are wrapped or they are in gift bags, and whatever is still on the list will not make or break the evening.

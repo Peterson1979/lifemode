@@ -20,8 +20,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "Five tool categories that genuinely help a gentler morning — a sunrise alarm clock, a paper notebook, a quiet kettle, a phone charging spot outside the bedroom and one good mug — with honest pros, cons and who should skip each."
 primaryKeyword: morning routine essentials gentle morning tools
-image: /images/guides/offline-reset-phone-free-routine.jpg
-imageAlt: A calm morning table with a notebook, a warm drink and soft light
+image: "https://images.pexels.com/photos/7623546/pexels-photo-7623546.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A bedside table with an alarm clock and warm drink in morning light"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 *This guide contains affiliate links. If you buy through links on our Picks pages, we may earn a small commission at no extra cost to you. The categories below were researched and compared from product information and owner reviews; they were not lab-tested by LifeMode.*

@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: Start with a five-minute fridge inventory, then turn leftovers into a soup, a one-pan skillet meal, and wraps or sandwiches. Eat refrigerated leftovers within three to four days, freeze the rest in labelled portions, and reheat thoroughly.
 primaryKeyword: holiday leftovers meals
-image: /images/guides/christmas-dinner-made-easier.jpg
-imageAlt: A holiday table with dishes that can become planned leftover meals
+image: "https://images.pexels.com/photos/28913737/pexels-photo-28913737.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A bowl of homemade soup on a kitchen table"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 Open the fridge the day after a holiday meal and you will probably find a small crowd: half a roast, a bowl of potatoes, cooked vegetables, a sauce in a jar, cheese, bread going slightly stale, and something sweet you cannot quite identify. It is all good food. It is also, without a plan, three days of picking at containers and then throwing half of it away.

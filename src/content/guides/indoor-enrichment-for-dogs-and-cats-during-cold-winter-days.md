@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "When walks get shorter and the garden is frozen, ten focused minutes of scent games, box challenges and short training blocks can tire a dog or cat out more kindly than an hour of restless pacing. Here is a simple daily plan for both."
 primaryKeyword: indoor enrichment dogs cats winter
-image: /images/guides/pexels-pet-safe-home-golden-retriever-2253275.jpg
-imageAlt: A dog playing a scent game indoors on a cold winter day
+image: "https://images.pexels.com/photos/20211109/pexels-photo-20211109.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A cat playing with a toy indoors at home"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 The walk was shorter than usual, the garden is frozen, and by seven in the evening your dog is pacing from door to door while your cat has already knocked two things off the shelf. Winter boredom is real for pets, and it usually shows up as exactly the behaviour we find hardest: chewing, scratching, night-time zoomies and attention-seeking that never quite settles.

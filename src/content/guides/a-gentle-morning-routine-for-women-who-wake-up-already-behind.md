@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "A 10-minute morning frame — light, water, one sentence of focus, one small tidy act — with a 2-minute version for rushed days, so the day starts on purpose instead of in catch-up mode."
 primaryKeyword: gentle morning routine for women
-image: /images/guides/healthy morning routine natural light.jpg
-imageAlt: "A calm morning table with tea and a notebook in soft natural light"
+image: "https://images.pexels.com/photos/6633774/pexels-photo-6633774.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A woman stretching gently in morning sunlight"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 Some mornings begin before you are ready for them. The alarm goes off, your mind is already listing everything from yesterday that did not get done, and before your feet touch the floor you feel behind. If that sounds familiar, the problem is probably not discipline. It is that the day starts with demands instead of a beginning.

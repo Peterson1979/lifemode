@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: A slow Christmas morning needs only a simple frame — daylight, a glass of water, ten quiet minutes, an easy breakfast, and a day paced with real rest built in.
 primaryKeyword: slow christmas morning gentle start
-image: /images/guides/gentle-7-day-reset-morning-jou-a4b0b9599951.jpg
-imageAlt: A quiet morning moment with a journal and a warm drink
+image: "https://images.pexels.com/photos/10069257/pexels-photo-10069257.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A woman enjoying a slow morning coffee by a bright window"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 Christmas morning has a way of starting at full speed: early wake-ups, wrapping paper everywhere, someone already asking what time lunch is, and you in the kitchen before you have had a glass of water. It does not have to begin that way — even with children, even with guests, even with a big meal ahead.

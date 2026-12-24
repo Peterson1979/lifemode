@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: A calm home after a celebration comes from clear surfaces, not a deep clean. Work in five short zones for 30 minutes, give gifts and wrapping one temporary home, and leave the bigger jobs for January.
 primaryKeyword: day after reset tidy
-image: /images/guides/day-after-christmas-home-reset.jpg
-imageAlt: A calm living room being gently tidied after a celebration
+image: "https://images.pexels.com/photos/6580222/pexels-photo-6580222.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A calm, tidy living room with a sofa and soft natural light"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 The day after a celebration has its own particular kind of mess. Wrapping paper curls under the sofa, new gifts sit in cheerful piles with no home yet, the kitchen counters have disappeared under dishes and serving spoons, and every flat surface seems to be holding something that belongs somewhere else.

@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "Cold air outside and heated air inside pull moisture from hair, while hats and scarves add friction — together they cause static, dryness and breakage. Wash a little less often, condition the lengths, dry gently, protect hair under hats, and give it a simple night routine. Small changes, repeated, beat a shelf of new products."
 primaryKeyword: winter hair care static dryness
-image: /images/guides/pexels-sora-shimazaki-5938601-bd2e3b0b6732.jpg
-imageAlt: "A woman brushing smooth, healthy-looking hair in soft winter light at home"
+image: "https://images.pexels.com/photos/19573585/pexels-photo-19573585.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A woman brushing her long hair gently at home"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 Winter hair has a particular personality: flat at the roots, flyaway at the ends, crackling with static every time you pull off a hat, and snapping more easily than it did in autumn. You do not need a new shelf of products to fix it. You need to understand what winter is doing to your hair, then adjust a few habits you already have.

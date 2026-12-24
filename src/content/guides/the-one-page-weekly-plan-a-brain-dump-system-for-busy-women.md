@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "One page, once a week: empty your head onto paper, pick three priorities that would make the week feel successful, give each day a single focus, and spend five minutes each evening closing the day. No app, no colour-coded system to maintain."
 primaryKeyword: weekly planning brain dump
-image: /images/guides/everyday-essentials-household-items-organized-on-table.jpg
-imageAlt: "Everyday household items organised on a table next to a simple one-page weekly plan"
+image: "https://images.pexels.com/photos/5124868/pexels-photo-5124868.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A weekly planner notebook open on a desk with a pen"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 If your week lives in your head — appointments, groceries, the form you still need to sign, the message you meant to answer — it is no wonder you feel behind before Monday even starts. A one-page weekly plan gives all of that a home outside your head. One sheet of paper, about twenty minutes once a week, and five quiet minutes each evening. That is the whole system.

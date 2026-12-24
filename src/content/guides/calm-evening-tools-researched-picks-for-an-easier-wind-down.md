@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "Four tool categories make evenings calmer without a big spend: warm, dimmable light; a small tea ritual; a paper notebook for the day's loose ends; and a blanket with real weight and warmth. Here is what we researched, what to look for in each category, and what you can skip."
 primaryKeyword: evening wind down routine essentials
-image: "/images/guides/better bedtime routine peaceful bedroom.jpg"
-imageAlt: "A peaceful bedroom in warm evening light, ready for a calm wind-down routine"
+image: "https://images.pexels.com/photos/6653913/pexels-photo-6653913.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A woman relaxing with a warm drink and blanket in the evening"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 *This guide contains affiliate links. If you buy through links on our Picks pages, we may earn a small commission at no extra cost to you. The categories below were researched and compared from product specifications and owner reviews; they were not lab-tested by LifeMode.*

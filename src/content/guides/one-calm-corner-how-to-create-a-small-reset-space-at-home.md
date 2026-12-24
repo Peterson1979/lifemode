@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "Create one calm corner at home in about 30 minutes — choose the spot, clear the surface, add soft light and one textile, place one personal object, and keep it with a two-minute daily rule."
 primaryKeyword: calm corner at home
-image: /images/guides/simple-ways-to-make-home-feel-put-together-hero.jpg
-imageAlt: "An armchair with a lamp, blanket and book in a bright, calm corner at home"
+image: "https://images.pexels.com/photos/20688052/pexels-photo-20688052.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A cozy reading corner with an armchair, plant and window light"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 When the whole home feels like too much — laundry on the chair, post on the table, a corner that has become a landing strip for everything — the usual advice is to declutter room by room. That is good advice for a free weekend. It is useless on a tired Tuesday.

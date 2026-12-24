@@ -21,8 +21,10 @@ readingTime: 5 min read
 readTime: 5 min read
 quickSummary: "Why skin gets dry and tight in winter, a minimal morning and evening barrier-care routine, what to pause for a few weeks, and when to see a dermatologist."
 primaryKeyword: winter dry skin barrier repair
-image: /images/guides/pexels-skincare-routine-serum-bottle-4041392.jpg
-imageAlt: "A cream jar and soft towel on a bright bathroom surface"
+image: "https://images.pexels.com/photos/4612152/pexels-photo-4612152.jpeg?auto=compress&cs=tinysrgb&w=1600"
+imageAlt: "A woman gently applying face cream as part of a skincare routine"
+imageSource: Pexels
+imageLicense: Pexels License
 ---
 
 By January, many women notice the same thing: skin that was fine in autumn now feels tight after washing, flakes around the nose, stings when moisturizer goes on, and looks dull no matter what they add. The instinct is to buy something stronger. Usually, the skin is asking for the opposite.
