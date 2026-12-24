@@ -1,12 +1,13 @@
 import { getCollection } from 'astro:content';
 import { CATEGORIES, getCategory } from '../utils/categories';
+import { isPubliclyVisibleGuide } from '../utils/guides';
 
 export async function GET() {
   const legacyToolSlugs = new Set(['protein-intake-calculator', 'zone-2-heart-rate-calculator']);
   const [tools, checklists, guides] = await Promise.all([
     getCollection('tools').catch(() => []),
     getCollection('checklists').catch(() => []),
-    getCollection('guides').catch(() => []),
+    getCollection('guides', isPubliclyVisibleGuide).catch(() => []),
   ]);
 
   const visibleTools = tools.filter((t) => !legacyToolSlugs.has(t.id.replace(/\.[^/.]+$/, '')));

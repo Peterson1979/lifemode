@@ -14,7 +14,17 @@ import type { CollectionEntry } from 'astro:content';
  * generation.
  */
 export function isPubliclyVisibleGuide(entry: CollectionEntry<'guides'>): boolean {
-  return entry.data.draft !== true && entry.data.lifecycleStatus === 'PUBLISHED';
+  if (entry.data.draft === true || entry.data.lifecycleStatus !== 'PUBLISHED') return false;
+  // Scheduled publishing: a guide with a future pubDate stays hidden until the
+  // daily rebuild on/after that date (Europe/Budapest calendar day).
+  const todayBudapest = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Budapest',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+  const pubDay = entry.data.pubDate.toISOString().slice(0, 10);
+  return pubDay <= todayBudapest;
 }
 
 /**
