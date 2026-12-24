@@ -369,7 +369,7 @@ export async function composeSocialCard(options: ComposeSocialCardOptions): Prom
     .join('\n');
 
   // Pillar badge dynamic width calculation for 2x typography scale
-  const pillarBadgeWidth = Math.max(160, Math.round(56 + theme.displayName.length * 20));
+  const pillarBadgeWidth = Math.max(180, Math.round(84 + theme.displayName.length * 22));
   const ctaFontSize = ctaText.length > 40 ? 24 : 28;
 
   const overlaySvg = `

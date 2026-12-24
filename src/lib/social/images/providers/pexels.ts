@@ -49,7 +49,16 @@ export class PexelsSocialImageProvider implements ISocialImageProvider {
     let sourceCredit = '';
     let failureReason = 'PEXELS_API_KEY is not configured; using branded fallback graphic.';
 
-    if (config.imageConfig.pexelsApiKey) {
+    // The article's own hero image is the preferred visual: it is what the
+    // reader sees on the site, so the social card should show the same image.
+    // Pexels stock is only a fallback for articles without an image.
+    const hasArticleImage = Boolean(
+      request.articleImage &&
+      (typeof request.articleImage !== 'string' || request.articleImage.trim().length > 0)
+    );
+    if (hasArticleImage) failureReason = '';
+
+    if (!hasArticleImage && config.imageConfig.pexelsApiKey) {
       try {
         const query = buildPexelsQuery(request);
         const searchResponse = await fetchImpl(`${PEXELS_API}?query=${encodeURIComponent(query)}&orientation=portrait&per_page=8`, {
@@ -89,7 +98,7 @@ export class PexelsSocialImageProvider implements ISocialImageProvider {
         pillar: request.pillar,
         format: request.format,
         title,
-        articleImage: sourceBuffer,
+        articleImage: sourceBuffer || request.articleImage,
         headlineOverlay: headline,
         subheadlineOverlay: request.subheadlineOverlay,
         ctaText: request.ctaText,
