@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import type { ISocialImageProvider, ImageGenerationRequest, ImageGenerationResult } from '../contracts.ts';
 import type { SocialVisualAsset } from '../../types.ts';
 import { composeSocialCard } from '../composer.ts';
+import { resolveArticleImageFromTopic } from '../resolve-article-image.ts';
 
 /**
  * Validates that a buffer is a non-empty, valid JPEG with standard magic bytes (0xFF, 0xD8, 0xFF).
@@ -41,7 +42,9 @@ export class FixtureSocialImageProvider implements ISocialImageProvider {
         pillar: request.pillar,
         format: request.format,
         title,
-        articleImage: request.articleImage,
+        articleImage:
+          request.articleImage ||
+          resolveArticleImageFromTopic(request.topicId, this.baseDir),
         headlineOverlay: headline,
         subheadlineOverlay: request.subheadlineOverlay,
         ctaText: request.ctaText,

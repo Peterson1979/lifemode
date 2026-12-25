@@ -4,6 +4,7 @@ import type { ISocialImageProvider, ImageGenerationRequest, ImageGenerationResul
 import type { SocialVisualAsset } from '../../types.ts';
 import { loadSocialConfig } from '../../config.ts';
 import { composeSocialCard } from '../composer.ts';
+import { resolveArticleImageFromTopic } from '../resolve-article-image.ts';
 
 const PEXELS_API = 'https://api.pexels.com/v1/search';
 const MIN_SOURCE_WIDTH = 800;
@@ -52,9 +53,12 @@ export class PexelsSocialImageProvider implements ISocialImageProvider {
     // The article's own hero image is the preferred visual: it is what the
     // reader sees on the site, so the social card should show the same image.
     // Pexels stock is only a fallback for articles without an image.
+    const resolvedArticleImage =
+      request.articleImage ||
+      resolveArticleImageFromTopic(request.topicId, this.baseDir);
     const hasArticleImage = Boolean(
-      request.articleImage &&
-      (typeof request.articleImage !== 'string' || request.articleImage.trim().length > 0)
+      resolvedArticleImage &&
+      (typeof resolvedArticleImage !== 'string' || resolvedArticleImage.trim().length > 0)
     );
     if (hasArticleImage) failureReason = '';
 
@@ -98,7 +102,7 @@ export class PexelsSocialImageProvider implements ISocialImageProvider {
         pillar: request.pillar,
         format: request.format,
         title,
-        articleImage: sourceBuffer || request.articleImage,
+        articleImage: sourceBuffer || resolvedArticleImage,
         headlineOverlay: headline,
         subheadlineOverlay: request.subheadlineOverlay,
         ctaText: request.ctaText,
