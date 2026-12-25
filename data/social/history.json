@@ -806,26 +806,24 @@
     "updatedAt": "2026-12-23T19:12:46.142Z"
   },
   {
-    "runId": "lm-guide-soc-run-20261224-1402",
+    "runId": "lm-guide-soc-run-20261225-1147",
     "topicId": "lm-guide-a-calm-christmas-eve-small-ways-to-slow-down-tonight",
     "pillar": "home",
     "canonicalTopic": "A Calm Christmas Eve — Small Ways to Slow Down Tonight",
     "contentHash": "2b7f59dd7ca82411cc5341839777412352e9d429cfe430e5eb81cf18cecc14de",
-    "assetHash": "5576495dbce1f6cc82ab9aeb16423d1b3e89d2479d009841dff6f26ed23de37d",
+    "assetHash": "632867fad74ed56ed7b701b275ac24b2508e6ad805e85dbce5c271a41d077af4",
     "idempotencyKey": "lm-guide-soc-lm-guide-a-calm-christmas-eve-small-ways-to-slow-down-tonight-2b7f59dd",
     "targetPlatforms": [
       "pinterest",
-      "pinterest-everyday",
-      "instagram",
-      "facebook",
       "threads"
     ],
     "platformResults": {
       "pinterest": {
         "platform": "pinterest",
-        "status": "FAILED",
-        "error": "Pinterest publish failed: Pinterest API HTTP 401: {\"code\":2,\"message\":\"Authentication failed.\",\"status\":\"failure\"}",
-        "publishedAt": "2026-12-24T19:02:12.567Z",
+        "status": "PUBLISHED",
+        "postId": "495607134018678598",
+        "postUrl": "https://pinterest.com/pin/495607134018678598",
+        "publishedAt": "2026-12-25T18:54:03.595Z",
         "idempotencyKey": "lm-soc-lm-guide-a-calm-christmas-eve-small-ways-to-slow-down-tonight-pinterest-66171df3d45a"
       },
       "pinterest-everyday": {
@@ -855,8 +853,8 @@
       "threads": {
         "platform": "threads",
         "status": "FAILED",
-        "error": "Threads publish failed: Threads image container creation failed HTTP 400: {\"error\":{\"message\":\"Failed to decrypt\",\"code\":190,\"type\":\"OAuthException\",\"fbtrace_id\":\"AbHNZ8YGr1Grr574x_5EoJC\"}}",
-        "publishedAt": "2026-12-24T19:02:31.773Z",
+        "error": "Threads publish failed: Threads container publish failed HTTP 400: {\"error\":{\"message\":\"The requested resource does not exist\",\"code\":24,\"type\":\"OAuthException\",\"error_subcode\":4279009,\"is_transient\":false,\"error_user_msg\":\"The media with id 17994344481139258 cannot be found.\",\"error_user_title\":\"Media Not Found\",\"fbtrace_id\":\"A3OcHu66liIC0eXHGZtkdJW\"}}",
+        "publishedAt": "2026-12-25T18:54:04.691Z",
         "idempotencyKey": "lm-soc-lm-guide-a-calm-christmas-eve-small-ways-to-slow-down-tonight-threads-be5996c11153"
       }
     },
@@ -865,9 +863,9 @@
       "provider": "Fixture Social Image Provider",
       "status": "STOCK_PHOTO"
     },
-    "overallStatus": "COMPLETED",
-    "createdAt": "2026-12-24T19:02:32.019Z",
-    "updatedAt": "2026-12-24T19:02:32.019Z"
+    "overallStatus": "PARTIAL",
+    "createdAt": "2026-12-25T18:54:10.246Z",
+    "updatedAt": "2026-12-25T18:54:10.247Z"
   },
   {
     "runId": "lm-guide-soc-run-20261225-5280",
