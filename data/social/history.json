@@ -868,5 +868,71 @@
     "overallStatus": "COMPLETED",
     "createdAt": "2026-12-24T19:02:32.019Z",
     "updatedAt": "2026-12-24T19:02:32.019Z"
+  },
+  {
+    "runId": "lm-guide-soc-run-20261225-5280",
+    "topicId": "lm-guide-a-slow-christmas-morning-a-gentle-start-without-the-rush",
+    "pillar": "health",
+    "canonicalTopic": "A Slow Christmas Morning — A Gentle Start Without the Rush",
+    "contentHash": "48f4a0d11d042d738ae9bddbc4ba2b36c5349a61de09d23f1ec198d51e811a5f",
+    "assetHash": "dcb9b903d0a3e4feae99b1a2a189fb832f99ca9d9f50dd67179e31f18eb3b81a",
+    "idempotencyKey": "lm-guide-soc-lm-guide-a-slow-christmas-morning-a-gentle-start-without-the-rush-48f4a0d1",
+    "targetPlatforms": [
+      "pinterest",
+      "pinterest-everyday",
+      "instagram",
+      "facebook",
+      "threads"
+    ],
+    "platformResults": {
+      "pinterest": {
+        "platform": "pinterest",
+        "status": "PUBLISHED",
+        "postId": "495607134018676893",
+        "postUrl": "https://pinterest.com/pin/495607134018676893",
+        "publishedAt": "2026-12-25T13:03:47.776Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-slow-christmas-morning-a-gentle-start-without-the-rush-pinterest-67eabda8b6e2"
+      },
+      "pinterest-everyday": {
+        "platform": "pinterest-everyday",
+        "status": "PUBLISHED",
+        "postId": "1033646552001041660",
+        "postUrl": "https://pinterest.com/pin/1033646552001041660",
+        "publishedAt": "2026-12-25T13:03:48.762Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-slow-christmas-morning-a-gentle-start-without-the-rush-pinterest-everyday-67eabda8b6e2"
+      },
+      "instagram": {
+        "platform": "instagram",
+        "status": "PUBLISHED",
+        "postId": "17925320385239817",
+        "postUrl": "https://instagram.com/p/17925320385239817",
+        "publishedAt": "2026-12-25T13:03:49.220Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-slow-christmas-morning-a-gentle-start-without-the-rush-instagram-4b5373be5199"
+      },
+      "facebook": {
+        "platform": "facebook",
+        "status": "PUBLISHED",
+        "postId": "122339390420197726",
+        "postUrl": "https://facebook.com/122339390420197726",
+        "publishedAt": "2026-12-25T13:04:01.178Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-slow-christmas-morning-a-gentle-start-without-the-rush-facebook-d7a42bb57dd1"
+      },
+      "threads": {
+        "platform": "threads",
+        "status": "PUBLISHED",
+        "postId": "17965286817268076",
+        "postUrl": "https://www.threads.net/@lifemodehq/post/17965286817268076",
+        "publishedAt": "2026-12-25T13:04:06.279Z",
+        "idempotencyKey": "lm-soc-lm-guide-a-slow-christmas-morning-a-gentle-start-without-the-rush-threads-ae24b991b1dd"
+      }
+    },
+    "reviewScore": 90,
+    "imageSelection": {
+      "provider": "Fixture Social Image Provider",
+      "status": "STOCK_PHOTO"
+    },
+    "overallStatus": "COMPLETED",
+    "createdAt": "2026-12-25T13:04:18.045Z",
+    "updatedAt": "2026-12-25T13:04:18.045Z"
   }
 ]
