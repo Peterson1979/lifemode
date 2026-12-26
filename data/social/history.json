@@ -932,5 +932,71 @@
     "overallStatus": "COMPLETED",
     "createdAt": "2026-12-25T13:04:18.045Z",
     "updatedAt": "2026-12-25T13:04:18.045Z"
+  },
+  {
+    "runId": "lm-guide-soc-run-20261226-1297",
+    "topicId": "lm-guide-the-day-after-reset-a-30-minute-tidy-that-restores-calm",
+    "pillar": "home",
+    "canonicalTopic": "The Day-After Reset: A 30-Minute Tidy That Restores Calm",
+    "contentHash": "a739f110a4dc49b7619ac331cf677a32c1cf5f3a65aa12a5abba3266ec49c3ed",
+    "assetHash": "fd7cc5a1ba34f21a89ce1896a04285b64c33739c6cdeb8b70ab3b9a5863df39b",
+    "idempotencyKey": "lm-guide-soc-lm-guide-the-day-after-reset-a-30-minute-tidy-that-restores-calm-a739f110",
+    "targetPlatforms": [
+      "pinterest",
+      "pinterest-everyday",
+      "instagram",
+      "facebook",
+      "threads"
+    ],
+    "platformResults": {
+      "pinterest": {
+        "platform": "pinterest",
+        "status": "PUBLISHED",
+        "postId": "495607134018685928",
+        "postUrl": "https://pinterest.com/pin/495607134018685928",
+        "publishedAt": "2026-12-26T17:47:22.655Z",
+        "idempotencyKey": "lm-soc-lm-guide-the-day-after-reset-a-30-minute-tidy-that-restores-calm-pinterest-e067e228fce2"
+      },
+      "pinterest-everyday": {
+        "platform": "pinterest-everyday",
+        "status": "PUBLISHED",
+        "postId": "1033646552001074970",
+        "postUrl": "https://pinterest.com/pin/1033646552001074970",
+        "publishedAt": "2026-12-26T17:47:23.925Z",
+        "idempotencyKey": "lm-soc-lm-guide-the-day-after-reset-a-30-minute-tidy-that-restores-calm-pinterest-everyday-e067e228fce2"
+      },
+      "instagram": {
+        "platform": "instagram",
+        "status": "PUBLISHED",
+        "postId": "18107190641067579",
+        "postUrl": "https://instagram.com/p/18107190641067579",
+        "publishedAt": "2026-12-26T17:47:24.457Z",
+        "idempotencyKey": "lm-soc-lm-guide-the-day-after-reset-a-30-minute-tidy-that-restores-calm-instagram-cd3d4a85949a"
+      },
+      "facebook": {
+        "platform": "facebook",
+        "status": "PUBLISHED",
+        "postId": "122339567300197726",
+        "postUrl": "https://facebook.com/122339567300197726",
+        "publishedAt": "2026-12-26T17:47:35.492Z",
+        "idempotencyKey": "lm-soc-lm-guide-the-day-after-reset-a-30-minute-tidy-that-restores-calm-facebook-45449949d4cf"
+      },
+      "threads": {
+        "platform": "threads",
+        "status": "PUBLISHED",
+        "postId": "17918659881288226",
+        "postUrl": "https://www.threads.net/@lifemodehq/post/17918659881288226",
+        "publishedAt": "2026-12-26T17:47:42.020Z",
+        "idempotencyKey": "lm-soc-lm-guide-the-day-after-reset-a-30-minute-tidy-that-restores-calm-threads-c608d4b97e0c"
+      }
+    },
+    "reviewScore": 90,
+    "imageSelection": {
+      "provider": "Fixture Social Image Provider",
+      "status": "STOCK_PHOTO"
+    },
+    "overallStatus": "COMPLETED",
+    "createdAt": "2026-12-26T17:47:56.695Z",
+    "updatedAt": "2026-12-26T17:47:56.695Z"
   }
 ]
