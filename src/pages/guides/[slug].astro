@@ -70,6 +70,13 @@ const breadcrumbSchema = generateBreadcrumbSchema([
 
 const resetCtaCategories = ['health-wellness', 'everyday-essentials', 'home-garden', 'money-personal-finance'];
 const showResetCta = resetCtaCategories.includes(guide.data.category || '');
+const checklistByCategory = {
+  'money-personal-finance': { slug: 'calm-money-monthly-checklist', label: 'Calm Money Monthly Checklist' },
+  'beauty-personal-care': { slug: 'gentle-skincare-weekly-checklist', label: 'Gentle Skincare Weekly Checklist' },
+  'pets-pet-care': { slug: 'happy-pet-weekly-checklist', label: 'Happy Pet Weekly Checklist' },
+  'health-wellness': { slug: 'gentle-health-weekly-checklist', label: 'Gentle Health Weekly Checklist' },
+};
+const categoryChecklist = checklistByCategory[guide.data.category || ''];
 const resetCtaVariant = guide.data.category === 'money-personal-finance' ? 'money' : 'reset';
 
 const breadcrumbs = [
@@ -134,6 +141,12 @@ const breadcrumbs = [
             return null;
           })}
         </div>
+      </section>
+    )}
+
+    {categoryChecklist && (
+      <section class="guide-checklist-box" aria-label="Free printable checklist">
+        <p><strong>Free printable:</strong> <a href={`/checklists/${categoryChecklist.slug}/`}>{categoryChecklist.label}</a> — tick it off on paper or on screen, fifteen minutes at a time.</p>
       </section>
     )}
 
