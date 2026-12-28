@@ -1,4 +1,4 @@
-import { SITE_CONFIG } from '../config/site.ts';
+import { SITE_CONFIG, SOCIAL_LINKS } from '../config/site.ts';
 
 export interface BreadcrumbItem {
   name: string;
@@ -86,6 +86,31 @@ export function parseDurationToISO(timeStr?: string): string | undefined {
   }
 }
 
+
+/**
+ * Generates Schema.org Organization JSON-LD with sameAs profile links,
+ * so search and AI systems can resolve LifeMode as one entity.
+ */
+export function generateOrganizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${SITE_CONFIG.siteUrl}/#organization`,
+    name: SITE_CONFIG.name,
+    url: SITE_CONFIG.siteUrl,
+    description: SITE_CONFIG.description,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_CONFIG.siteUrl}/og-default.png`,
+    },
+    sameAs: [
+      ...SOCIAL_LINKS.map((l) => l.href),
+      'https://www.pinterest.com/lifemodehq/',
+    ],
+    publishingPrinciples: `${SITE_CONFIG.siteUrl}/editorial-standards/`,
+  };
+}
+
 /**
  * Generates Schema.org WebSite JSON-LD data.
  */
@@ -97,13 +122,7 @@ export function generateWebsiteSchema() {
     url: SITE_CONFIG.siteUrl,
     description: SITE_CONFIG.description,
     publisher: {
-      '@type': 'Organization',
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.siteUrl,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_CONFIG.siteUrl}/favicon.svg`,
-      },
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
     },
   };
 }
@@ -128,17 +147,12 @@ export function generateArticleSchema(props: ArticleSchemaProps) {
     datePublished: pubDateISO,
     dateModified: updatedDateISO,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: props.authorName || SITE_CONFIG.author,
+      url: `${SITE_CONFIG.siteUrl}/about/`,
     },
     publisher: {
-      '@type': 'Organization',
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.siteUrl,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_CONFIG.siteUrl}/favicon.svg`,
-      },
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
     },
     articleSection: props.pillarName,
   };
@@ -166,17 +180,12 @@ export function generateRecipeSchema(props: RecipeSchemaProps) {
     datePublished: pubDateISO,
     dateModified: updatedDateISO,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: props.authorName || SITE_CONFIG.author,
+      url: `${SITE_CONFIG.siteUrl}/about/`,
     },
     publisher: {
-      '@type': 'Organization',
-      name: SITE_CONFIG.name,
-      url: SITE_CONFIG.siteUrl,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_CONFIG.siteUrl}/favicon.svg`,
-      },
+      '@id': `${SITE_CONFIG.siteUrl}/#organization`,
     },
   };
 

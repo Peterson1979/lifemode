@@ -9,6 +9,7 @@ import { listPublicOffers } from '../lib/commerce/offer-store';
 import { getPrimaryProductImage } from '../lib/commerce/types';
 import { LIFE_HACK_VIDEOS } from '../utils/life-hacks';
 import ResetCta from '../components/ResetCta.astro';
+import { generateOrganizationSchema, generateWebsiteSchema } from '../utils/seo';
 
 // 1. Picks Articles (up to 3, sorted newest first)
 const allPicksArticles = await getCollection('picks', isPubliclyVisiblePicksArticle);
@@ -93,6 +94,7 @@ const featuredStoreProducts = storeOffers.slice(0, 3);
   title="LifeMode — Practical Tools, Checklists & Ideas for Modern Life"
   description="Practical answers for everyday decisions, problems, and tasks. Interactive tools, printable checklists, life hacks, and everyday ideas."
   canonicalUrl="https://lifemode.site/"
+  jsonLd={[generateOrganizationSchema(), generateWebsiteSchema()]}
 >
   <!-- 1. Hero Section -->
   <section class="hero-section">
