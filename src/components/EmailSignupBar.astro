@@ -1,0 +1,20 @@
+---
+const href = 'https://reset.lifemode.site/free/?utm_source=lifemode&utm_medium=footer-bar&utm_campaign=free-reset';
+---
+<section class="email-signup-bar" aria-label="Free 7-Day Gentle Reset email program">
+  <div class="email-signup-inner">
+    <div>
+      <p class="email-signup-title">One small, doable step a day — free for 7 days</p>
+      <p class="email-signup-text">Join the free 7-Day Gentle Reset email program. Double opt-in, unsubscribe at any time.</p>
+    </div>
+    <a class="email-signup-button" href={href} data-cta="reset" data-cta-medium="footer-bar" data-cta-variant="reset">Start free</a>
+  </div>
+</section>
+<style>
+  .email-signup-bar { border-top: 1px solid var(--color-border, #e2e8f0); background: var(--color-surface-subtle, #f8fafc); }
+  .email-signup-inner { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+  .email-signup-title { font-weight: 700; margin: 0 0 0.25rem; color: var(--color-text-primary, #0f172a); }
+  .email-signup-text { margin: 0; color: var(--color-text-secondary, #475569); font-size: 0.92rem; }
+  .email-signup-button { background: var(--color-primary-accent, #0284c7); color: #fff; font-weight: 600; text-decoration: none; padding: 0.65rem 1.4rem; border-radius: 999px; white-space: nowrap; }
+  .email-signup-button:hover { text-decoration: underline; }
+</style>

@@ -1,28 +1,49 @@
 ---
 interface Props {
-  medium: 'homepage' | 'picks' | 'about';
+  medium: 'homepage' | 'picks' | 'about' | 'guide' | 'footer';
+  variant?: 'reset' | 'money';
 }
 
-const { medium } = Astro.props;
-const href = `https://reset.lifemode.site/?utm_source=lifemode&utm_medium=${medium}&utm_campaign=free-reset`;
+const { medium, variant = 'reset' } = Astro.props;
+const isMoney = variant === 'money';
+const href = isMoney
+  ? `https://reset.lifemode.site/?utm_source=lifemode&utm_medium=${medium}&utm_campaign=money-reset`
+  : `https://reset.lifemode.site/?utm_source=lifemode&utm_medium=${medium}&utm_campaign=free-reset`;
+const kicker = isMoney ? 'From LifeMode' : 'Free from LifeMode';
+const title = isMoney
+  ? 'Want a calmer money routine, too?'
+  : 'Feeling behind on everything? Start with a gentler week.';
+const text = isMoney
+  ? 'The Everyday Reset for Women bundle pairs the gentle daily reset tools with the Money Reset pack: a budget planner, expense tracker, savings goals, debt payoff planner and subscription audit — one small step at a time, without shame.'
+  : 'The free 7-Day Gentle Reset gives you one small, doable step a day — a softer morning, a calmer evening, gratitude, gentle movement, one calm corner at home, simpler meals, and a word for the week ahead. About 10 minutes a day, with a 2-minute version for busy days.';
+const button = isMoney ? 'See the Reset + Money bundle' : 'Start your free 7-Day Gentle Reset';
+const note = isMoney
+  ? 'Our own product, sold via Paddle with a 14-day refund window. Start free with the 7-Day Gentle Reset if you prefer.'
+  : 'Free, no card needed. Enter your email, confirm it via the confirmation email we send, and your access link arrives right after. Unsubscribe at any time.';
 ---
 
 <section class="reset-cta" aria-label="Free 7-Day Gentle Reset">
   <div class="reset-cta-inner">
-    <p class="reset-cta-kicker">Free from LifeMode</p>
-    <h2 class="reset-cta-title">Feeling behind on everything? Start with a gentler week.</h2>
-    <p class="reset-cta-text">
-      The free 7-Day Gentle Reset gives you one small, doable step a day — a softer morning, a
-      calmer evening, gratitude, gentle movement, one calm corner at home, simpler meals, and a
-      word for the week ahead. About 10 minutes a day, with a 2-minute version for busy days.
-    </p>
-    <a class="reset-cta-button" href={href}>Start your free 7-Day Gentle Reset</a>
-    <p class="reset-cta-note">
-      Free, no card needed. Enter your email, confirm it via the confirmation email we send, and
-      your access link arrives right after. Unsubscribe at any time.
-    </p>
+    <p class="reset-cta-kicker">{kicker}</p>
+    <h2 class="reset-cta-title">{title}</h2>
+    <p class="reset-cta-text">{text}</p>
+    <a class="reset-cta-button" href={href} data-cta="reset" data-cta-medium={medium} data-cta-variant={variant}>{button}</a>
+    <p class="reset-cta-note">{note}</p>
   </div>
 </section>
+<script is:inline>
+  document.querySelectorAll('[data-cta="reset"]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'cta_click', {
+          cta_medium: el.getAttribute('data-cta-medium'),
+          cta_variant: el.getAttribute('data-cta-variant'),
+          link_url: el.href
+        });
+      }
+    });
+  });
+</script>
 
 <style>
   .reset-cta {

@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import RelatedCluster from '../../components/RelatedCluster.astro';
+import ResetCta from '../../components/ResetCta.astro';
 import AffiliateProductBox from '../../components/commerce/AffiliateProductBox.astro';
 import {
   getCanonicalUrl,
@@ -64,6 +65,10 @@ const breadcrumbSchema = generateBreadcrumbSchema([
   { name: 'Guides', url: '/guides/' },
   { name: guide.data.title, url: `/guides/${slug}/` },
 ]);
+
+const resetCtaCategories = ['health-wellness', 'everyday-essentials', 'home-garden', 'money-personal-finance'];
+const showResetCta = resetCtaCategories.includes(guide.data.category || '');
+const resetCtaVariant = guide.data.category === 'money-personal-finance' ? 'money' : 'reset';
 
 const breadcrumbs = [
   { label: 'Home', url: '/' },
@@ -128,6 +133,8 @@ const breadcrumbs = [
         </div>
       </section>
     )}
+
+    {showResetCta && <ResetCta medium="guide" variant={resetCtaVariant} />}
 
     <!-- Related Resources & Connected Knowledge -->
     <RelatedCluster

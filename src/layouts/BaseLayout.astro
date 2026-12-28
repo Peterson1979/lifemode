@@ -2,6 +2,7 @@
 import SEO, { type Props as SEOProps } from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import EmailSignupBar from '../components/EmailSignupBar.astro';
 import SearchModal from '../components/SearchModal.astro';
 import PromotionalAppsSection from '../components/PromotionalAppsSection.astro';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -52,6 +53,7 @@ const { showPromotionalApps = true, ...seoProps } = Astro.props;
     </main>
     {showPromotionalApps && <PromotionalAppsSection />}
     <slot name="after-promotional-apps" />
+    <EmailSignupBar />
     <Footer />
     <SearchModal />
     <CookieConsent />
