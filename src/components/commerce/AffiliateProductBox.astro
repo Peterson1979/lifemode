@@ -91,7 +91,7 @@ const buttonText = ctaText || offer.defaultCtaText || 'View recommendation';
           href={offer.affiliateUrl}
           target="_blank"
           rel="nofollow noopener sponsored"
-          class="btn-box-cta"
+          class="btn-box-cta" data-affiliate-link={offer.id || displayTitle}
           aria-label={`${buttonText}: ${displayTitle} (opens in new tab)`}
         >
           <span>{buttonText}</span>
@@ -106,6 +106,20 @@ const buttonText = ctaText || offer.defaultCtaText || 'View recommendation';
     </div>
   </div>
 </aside>
+<script is:inline>
+  document.querySelectorAll('[data-affiliate-link]').forEach(function (el) {
+    if (el.dataset.tracked) return; el.dataset.tracked = '1';
+    el.addEventListener('click', function () {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'affiliate_click', {
+          product_id: el.getAttribute('data-affiliate-link'),
+          link_url: el.href,
+          page_path: window.location.pathname
+        });
+      }
+    });
+  });
+</script>
 
 <style>
   .affiliate-product-box {
