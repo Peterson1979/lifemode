@@ -25,6 +25,15 @@ image: "https://images.pexels.com/photos/5900184/pexels-photo-5900184.jpeg?auto=
 imageAlt: "A person writing in a planner while holding cash, with a calculator on the table"
 imageSource: Pexels
 imageLicense: Pexels License
+faqs:
+  - question: "How do I start budgeting if I have never budgeted before?"
+    answer: "Start by seeing your numbers once, without judgment: account balances, fixed monthly costs, and rough spending last month. Then give the month a simple frame, such as the 50/30/20 guideline adjusted to your situation, and check in for ten minutes a week."
+  - question: "What is the 50/30/20 budget rule?"
+    answer: "A starting guideline that splits take-home pay into about 50 percent needs, 30 percent wants and 20 percent saving or extra debt payments. Treat it as a compass, not a rule, and adjust the percentages to your city, income and season of life."
+  - question: "How much emergency savings should I have first?"
+    answer: "Build a starter buffer first: one week of essential costs, then one month, kept in a separate savings account. Automate a small transfer for the day after payday so saving does not depend on willpower."
+  - question: "How often should I check my budget?"
+    answer: "Once a week for ten minutes is enough for most people: look at balances, glance at what left the account, move anything that needs moving, and note one thing that went well."
 ---
 
 Money stress rarely comes from one big mistake. It comes from not quite knowing where things stand: a balance you avoid checking, subscriptions you half-remember, a month that always feels tighter than it should. This guide is the calm starting point we recommend at LifeMode — no shame, no strict punishment budgets, and no need to become a spreadsheet person.
@@ -64,3 +73,9 @@ If a week goes badly, the check-in is where you adjust the frame — not where y
 Start with the photograph and the one-page frame this week. When you want structure around the daily side of calm — mornings, evenings, home and money together — our free 7-Day Gentle Reset is a gentle first step, and the Everyday Reset bundle adds dedicated money tools: a budget planner, expense tracker, savings goals, debt payoff planner and subscription audit.
 
 Money, calmly, is not about being perfect with numbers. It is about knowing where you stand, choosing where the money goes, and trusting yourself a little more each month.
+
+
+## Sources and further reading
+
+- Consumer Financial Protection Bureau, budgeting basics and worksheets: https://www.consumerfinance.gov/consumer-tools/budgeting/
+- Consumer Financial Protection Bureau, emergency savings guidance: https://www.consumerfinance.gov/start-small-save-up/

@@ -95,7 +95,17 @@ const breadcrumbs = [
   pubDate={guide.data.pubDate}
   updatedDate={guide.data.updatedDate}
   author={guide.data.author}
-  jsonLd={[articleSchema, breadcrumbSchema]}
+  jsonLd={guide.data.faqs && guide.data.faqs.length > 0
+    ? [articleSchema, breadcrumbSchema, {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: guide.data.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      }]
+    : [articleSchema, breadcrumbSchema]}
 >
   <article class="container guide-article-wrapper">
     <Breadcrumbs items={breadcrumbs} />
@@ -110,6 +120,12 @@ const breadcrumbs = [
         {guide.data.readingTime && <span class="meta-item">⏱️ {guide.data.readingTime}</span>}
       </div>
     </header>
+
+    {(guide.data.quickSummary || guide.data.description) && (
+      <aside class="guide-in-short" aria-label="In short">
+        <p><strong>In short:</strong> {guide.data.quickSummary || guide.data.description}</p>
+      </aside>
+    )}
 
     {guide.data.image && (
       <figure class="guide-featured-image-wrapper">
@@ -141,6 +157,18 @@ const breadcrumbs = [
             return null;
           })}
         </div>
+      </section>
+    )}
+
+    {guide.data.faqs && guide.data.faqs.length > 0 && (
+      <section class="guide-faq" aria-label="Frequently asked questions">
+        <h2>Frequently asked questions</h2>
+        {guide.data.faqs.map((f) => (
+          <div class="guide-faq-item">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
       </section>
     )}
 
@@ -226,6 +254,16 @@ const breadcrumbs = [
     display: block;
   }
 
+  .guide-in-short {
+    background: var(--color-surface-subtle, #f8fafc);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: var(--radius-lg, 12px);
+    padding: var(--space-4, 1rem) var(--space-5, 1.25rem);
+    margin-bottom: var(--space-6, 1.5rem);
+    line-height: 1.6;
+  }
+  .guide-faq { margin-top: var(--space-10, 2.5rem); }
+  .guide-faq-item { margin-bottom: var(--space-5, 1.25rem); }
   .guide-article-body {
     margin-top: var(--space-2);
   }
