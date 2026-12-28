@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import InteractiveChecklist from '../components/InteractiveChecklist.astro';
 import RelatedCluster from '../components/RelatedCluster.astro';
+import SenderForm from '../components/SenderForm.astro';
 import { CATEGORIES } from '../utils/categories';
 import { getCanonicalUrl } from '../utils/seo';
 
@@ -99,6 +100,13 @@ const checklistSchema = {
     <article class="prose checklist-article-body">
       <slot />
     </article>
+
+    {slug === 'calm-money-monthly-checklist' && (
+      <section aria-label="Get this checklist by email">
+        <SenderForm formId="4d77225db6d2629dnaT" />
+        <p>Please confirm your subscription: after you sign up, a double opt-in confirmation email will arrive — click the link in it and your checklist email follows. Unsubscribe at any time.</p>
+      </section>
+    )}
 
     <!-- Internal Linking to Related Tools, Checklists, Guides, and Videos -->
     <RelatedCluster
