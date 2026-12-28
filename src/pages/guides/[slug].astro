@@ -48,6 +48,8 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 });
 const pubDateFormatted = dateFormatter.format(guide.data.pubDate);
+const updatedDateFormatted = guide.data.updatedDate ? dateFormatter.format(guide.data.updatedDate) : null;
+const showUpdated = updatedDateFormatted && guide.data.updatedDate.getTime() !== guide.data.pubDate.getTime();
 
 const articleSchema = generateArticleSchema({
   title: guide.data.title,
@@ -95,8 +97,9 @@ const breadcrumbs = [
       <h1 class="guide-article-title">{guide.data.title}</h1>
       <p class="guide-article-description">{guide.data.description}</p>
       <div class="guide-article-meta">
-        <span class="meta-item">By {guide.data.author}</span>
+        <span class="meta-item">By <a href="/about/">{guide.data.author}</a></span>
         <span class="meta-item">Published {pubDateFormatted}</span>
+        {showUpdated && <span class="meta-item">Updated {updatedDateFormatted}</span>}
         {guide.data.readingTime && <span class="meta-item">⏱️ {guide.data.readingTime}</span>}
       </div>
     </header>
