@@ -1196,5 +1196,71 @@
     "overallStatus": "COMPLETED",
     "createdAt": "2026-12-29T20:15:50.932Z",
     "updatedAt": "2026-12-29T20:15:50.932Z"
+  },
+  {
+    "runId": "lm-guide-soc-run-20261230-6550",
+    "topicId": "lm-guide-one-calm-corner-how-to-create-a-small-reset-space-at-home",
+    "pillar": "home",
+    "canonicalTopic": "One Calm Corner: How to Create a Small Reset Space at Home",
+    "contentHash": "b3a08d8bde1fd09e72540ab318313a5478509e4469caab4b58ce8de2a94fd9b4",
+    "assetHash": "c37cc2bc5023f4b69ba026fbeb264513e64d1ad810ec098a0f1278c65c8990eb",
+    "idempotencyKey": "lm-guide-soc-lm-guide-one-calm-corner-how-to-create-a-small-reset-space-at-home-b3a08d8b",
+    "targetPlatforms": [
+      "pinterest",
+      "pinterest-everyday",
+      "instagram",
+      "facebook",
+      "threads"
+    ],
+    "platformResults": {
+      "pinterest": {
+        "platform": "pinterest",
+        "status": "PUBLISHED",
+        "postId": "495607134018716633",
+        "postUrl": "https://pinterest.com/pin/495607134018716633",
+        "publishedAt": "2026-12-30T19:46:57.944Z",
+        "idempotencyKey": "lm-soc-lm-guide-one-calm-corner-how-to-create-a-small-reset-space-at-home-pinterest-515dd4289c61"
+      },
+      "pinterest-everyday": {
+        "platform": "pinterest-everyday",
+        "status": "PUBLISHED",
+        "postId": "1033646552001206936",
+        "postUrl": "https://pinterest.com/pin/1033646552001206936",
+        "publishedAt": "2026-12-30T19:46:59.023Z",
+        "idempotencyKey": "lm-soc-lm-guide-one-calm-corner-how-to-create-a-small-reset-space-at-home-pinterest-everyday-515dd4289c61"
+      },
+      "instagram": {
+        "platform": "instagram",
+        "status": "PUBLISHED",
+        "postId": "18109283312052518",
+        "postUrl": "https://instagram.com/p/18109283312052518",
+        "publishedAt": "2026-12-30T19:46:59.634Z",
+        "idempotencyKey": "lm-soc-lm-guide-one-calm-corner-how-to-create-a-small-reset-space-at-home-instagram-56c2a36d778e"
+      },
+      "facebook": {
+        "platform": "facebook",
+        "status": "PUBLISHED",
+        "postId": "122340292148197726",
+        "postUrl": "https://facebook.com/122340292148197726",
+        "publishedAt": "2026-12-30T19:47:09.874Z",
+        "idempotencyKey": "lm-soc-lm-guide-one-calm-corner-how-to-create-a-small-reset-space-at-home-facebook-37901cbaf75a"
+      },
+      "threads": {
+        "platform": "threads",
+        "status": "PUBLISHED",
+        "postId": "18384356437210247",
+        "postUrl": "https://www.threads.net/@lifemodehq/post/18384356437210247",
+        "publishedAt": "2026-12-30T19:47:13.662Z",
+        "idempotencyKey": "lm-soc-lm-guide-one-calm-corner-how-to-create-a-small-reset-space-at-home-threads-d84d8bf8f658"
+      }
+    },
+    "reviewScore": 90,
+    "imageSelection": {
+      "provider": "Fixture Social Image Provider",
+      "status": "STOCK_PHOTO"
+    },
+    "overallStatus": "COMPLETED",
+    "createdAt": "2026-12-30T19:47:23.021Z",
+    "updatedAt": "2026-12-30T19:47:23.021Z"
   }
 ]
