@@ -1,28 +1,46 @@
 ---
 interface Props {
   medium: 'homepage' | 'picks' | 'about' | 'guide' | 'footer';
-  variant?: 'reset' | 'money';
+  variant?: 'reset' | 'money' | 'nourish';
 }
 
 const { medium, variant = 'reset' } = Astro.props;
-const isMoney = variant === 'money';
-const href = isMoney
-  ? `https://reset.lifemode.site/?utm_source=lifemode&utm_medium=${medium}&utm_campaign=money-reset`
-  : `https://reset.lifemode.site/?utm_source=lifemode&utm_medium=${medium}&utm_campaign=free-reset`;
-const kicker = isMoney ? 'From LifeMode' : 'Free from LifeMode';
-const title = isMoney
-  ? 'Want a calmer money routine, too?'
-  : 'Feeling behind on everything? Start with a gentler week.';
-const text = isMoney
-  ? 'The Everyday Reset for Women bundle pairs the gentle daily reset tools with the Money Reset pack: a budget planner, expense tracker, savings goals, debt payoff planner and subscription audit — one small step at a time, without shame.'
-  : 'The free 7-Day Gentle Reset gives you one small, doable step a day — a softer morning, a calmer evening, gratitude, gentle movement, one calm corner at home, simpler meals, and a word for the week ahead. About 10 minutes a day, with a 2-minute version for busy days.';
-const button = isMoney ? 'See the Reset + Money bundle' : 'Start your free 7-Day Gentle Reset';
-const note = isMoney
-  ? 'Our own product, sold via Paddle with a 14-day refund window. Start free with the 7-Day Gentle Reset if you prefer.'
-  : 'Free, no card needed. Enter your email, confirm it via the confirmation email we send, and your access link arrives right after. Unsubscribe at any time.';
+// UTM convention (existing): utm_source=lifemode, utm_medium=<placement>,
+// utm_campaign=<offer>. Paid variants land on their own product page;
+// the free variant lands on the free signup page its button promises.
+const variants = {
+  reset: {
+    href: `https://reset.lifemode.site/free/?utm_source=lifemode&utm_medium=${medium}&utm_campaign=free-reset`,
+    kicker: 'Free from LifeMode',
+    title: 'Feeling behind on everything? Start with a gentler week.',
+    text: 'The free 7-Day Gentle Reset gives you one small, doable step a day — a softer morning, a calmer evening, gratitude, gentle movement, one calm corner at home, simpler meals, and a word for the week ahead. About 10 minutes a day, with a 2-minute version for busy days.',
+    button: 'Start your free 7-Day Gentle Reset',
+    note: 'Free, no card needed. Enter your email, confirm it via the confirmation email we send, and your access link arrives right after. Unsubscribe at any time.',
+    label: 'Free 7-Day Gentle Reset',
+  },
+  money: {
+    href: `https://reset.lifemode.site/money-reset/?utm_source=lifemode&utm_medium=${medium}&utm_campaign=money-reset`,
+    kicker: 'From LifeMode',
+    title: 'Want a calmer money routine, too?',
+    text: 'Money Reset is our own calm household money system: six connected tools — budget planner, expense tracker, savings goals, debt payoff planner, subscription audit and a weekly check-in — plus a guided 30-day journey, one small step at a time, without shame. $29 USD one-time, VAT included; pair it with Everyday Reset for $39, or take all three Resets for $49.',
+    button: 'See Money Reset — $29',
+    note: 'Our own product, sold via Paddle with a 14-day money-back guarantee. Prefer to start free? The Calm Money Checklist and the free 7-Day Gentle Reset are linked on the product page.',
+    label: 'Money Reset by LifeMode',
+  },
+  nourish: {
+    href: `https://reset.lifemode.site/nourish-reset/?utm_source=lifemode&utm_medium=${medium}&utm_campaign=nourish-reset`,
+    kicker: 'From LifeMode',
+    title: 'Calmer everyday eating, one small step a day',
+    text: 'Nourish Reset pairs a 14-day guided email challenge with eight practical kitchen tools — meal planner, grocery list, pantry inventory, balanced plate builder and a 96-recipe library — so dinner is decided before the tired part of the day. No counting, no restriction, just a gentle system for real life. $29 USD one-time, VAT included; pair it with Everyday Reset for $39, or take all three Resets for $49.',
+    button: 'See Nourish Reset — $29',
+    note: 'Our own product, sold via Paddle with a 14-day money-back guarantee. Prefer to start free? The free Nourish checklists and the 7-Day Gentle Reset are linked on the product page.',
+    label: 'Nourish Reset by LifeMode',
+  },
+};
+const { href, kicker, title, text, button, note, label } = variants[variant];
 ---
 
-<section class="reset-cta" aria-label="Free 7-Day Gentle Reset">
+<section class="reset-cta" aria-label={label}>
   <div class="reset-cta-inner">
     <p class="reset-cta-kicker">{kicker}</p>
     <h2 class="reset-cta-title">{title}</h2>

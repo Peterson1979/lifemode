@@ -316,6 +316,33 @@ function formatInlineMarkdown(
 
   let res = escapeHtml(text);
 
+  // Extract links and images before emphasis processing: underscores in
+  // URLs (e.g. utm_source) must not be read as italic markers.
+  const placeholders: string[] = [];
+  const stash = (html: string): string => {
+    placeholders.push(html);
+    return `\u0000${placeholders.length - 1}\u0000`;
+  };
+
+  // Images: ![alt](url)
+  res = res.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s\)]+|\/[^\s\)]+)\)/g, (_m, alt, url) =>
+    stash(`<img src="${url}" alt="${alt}" class="article-body-img" style="max-width:100%;border-radius:8px;margin:1rem 0;" />`)
+  );
+
+  // Contextual affiliate links: [Label](aff:offer-id) or [Label](product:offer-id)
+  res = res.replace(/(?<!!)(?:\[([^\]]+)\])\((?:aff|product):([a-z0-9-]+)\)/gi, (_match, label, id) => {
+    const resolved = resolveContextualAffiliateOffer(`aff:${id}`, { context: options.context });
+    if (resolved) {
+      return stash(`<a href="${escapeHtml(resolved.url)}" rel="${resolved.rel}" target="_blank" class="affiliate-contextual-link">${label}</a>`);
+    }
+    return label;
+  });
+
+  // Links
+  res = res.replace(/(?<!!)(?:\[([^\]]+)\])\((https?:\/\/[^\s\)]+|\/[^\s\)]+)\)/g, (_m, label, url) =>
+    stash(`<a href="${url}" rel="noopener noreferrer" target="_blank">${label}</a>`)
+  );
+
   // Bold + Italic
   res = res.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
   res = res.replace(/___([^_]+)___/g, '<strong><em>$1</em></strong>');
@@ -334,20 +361,8 @@ function formatInlineMarkdown(
   // Strikethrough
   res = res.replace(/~~([^~]+)~~/g, '<del>$1</del>');
 
-  // Images: ![alt](url)
-  res = res.replace(/!\[([^\]]*)\]\((https?:\/\/[^\s\)]+|\/[^\s\)]+)\)/g, '<img src="$2" alt="$1" class="article-body-img" style="max-width:100%;border-radius:8px;margin:1rem 0;" />');
-
-  // Contextual affiliate links: [Label](aff:offer-id) or [Label](product:offer-id)
-  res = res.replace(/(?<!!)(?:\[([^\]]+)\])\((?:aff|product):([a-z0-9-]+)\)/gi, (_match, label, id) => {
-    const resolved = resolveContextualAffiliateOffer(`aff:${id}`, { context: options.context });
-    if (resolved) {
-      return `<a href="${escapeHtml(resolved.url)}" rel="${resolved.rel}" target="_blank" class="affiliate-contextual-link">${label}</a>`;
-    }
-    return label;
-  });
-
-  // Links
-  res = res.replace(/(?<!!)(?:\[([^\]]+)\])\((https?:\/\/[^\s\)]+|\/[^\s\)]+)\)/g, '<a href="$2" rel="noopener noreferrer" target="_blank">$1</a>');
+  // Restore extracted links and images
+  res = res.replace(/\u0000(\d+)\u0000/g, (_m, i) => placeholders[Number(i)] ?? '');
 
   return res;
 }
