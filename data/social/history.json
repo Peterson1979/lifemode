@@ -1328,5 +1328,71 @@
     "overallStatus": "COMPLETED",
     "createdAt": "2026-12-31T20:03:01.339Z",
     "updatedAt": "2026-12-31T20:03:01.339Z"
+  },
+  {
+    "runId": "lm-guide-soc-run-20270101-6550",
+    "topicId": "lm-guide-winter-skin-barrier-care-how-to-calm-dry-tight-skin-at-home",
+    "pillar": "health",
+    "canonicalTopic": "Winter Skin Barrier Care: How to Calm Dry, Tight Skin at Home",
+    "contentHash": "e96d4eb69ad4755c0864a20e95d8a4014db5cb7f35c8933114d69351c184c2fa",
+    "assetHash": "8d29ccf2f8de94562efaf650c14c167e0499b012f02b676c11cace2437fd7dbd",
+    "idempotencyKey": "lm-guide-soc-lm-guide-winter-skin-barrier-care-how-to-calm-dry-tight-skin-at-home-e96d4eb6",
+    "targetPlatforms": [
+      "pinterest",
+      "pinterest-everyday",
+      "instagram",
+      "facebook",
+      "threads"
+    ],
+    "platformResults": {
+      "pinterest": {
+        "platform": "pinterest",
+        "status": "PUBLISHED",
+        "postId": "495607134018731124",
+        "postUrl": "https://pinterest.com/pin/495607134018731124",
+        "publishedAt": "2027-01-01T20:12:28.017Z",
+        "idempotencyKey": "lm-soc-lm-guide-winter-skin-barrier-care-how-to-calm-dry-tight-skin-at-home-pinterest-d5e121584daa"
+      },
+      "pinterest-everyday": {
+        "platform": "pinterest-everyday",
+        "status": "PUBLISHED",
+        "postId": "1033646552001268333",
+        "postUrl": "https://pinterest.com/pin/1033646552001268333",
+        "publishedAt": "2027-01-01T20:12:29.110Z",
+        "idempotencyKey": "lm-soc-lm-guide-winter-skin-barrier-care-how-to-calm-dry-tight-skin-at-home-pinterest-everyday-d5e121584daa"
+      },
+      "instagram": {
+        "platform": "instagram",
+        "status": "PUBLISHED",
+        "postId": "17951841306373229",
+        "postUrl": "https://instagram.com/p/17951841306373229",
+        "publishedAt": "2027-01-01T20:12:29.661Z",
+        "idempotencyKey": "lm-soc-lm-guide-winter-skin-barrier-care-how-to-calm-dry-tight-skin-at-home-instagram-32f845149891"
+      },
+      "facebook": {
+        "platform": "facebook",
+        "status": "PUBLISHED",
+        "postId": "122340624248197726",
+        "postUrl": "https://facebook.com/122340624248197726",
+        "publishedAt": "2027-01-01T20:12:42.053Z",
+        "idempotencyKey": "lm-soc-lm-guide-winter-skin-barrier-care-how-to-calm-dry-tight-skin-at-home-facebook-d2168ff867b5"
+      },
+      "threads": {
+        "platform": "threads",
+        "status": "PUBLISHED",
+        "postId": "17925714054498054",
+        "postUrl": "https://www.threads.net/@lifemodehq/post/17925714054498054",
+        "publishedAt": "2027-01-01T20:12:46.549Z",
+        "idempotencyKey": "lm-soc-lm-guide-winter-skin-barrier-care-how-to-calm-dry-tight-skin-at-home-threads-db3f40b18903"
+      }
+    },
+    "reviewScore": 90,
+    "imageSelection": {
+      "provider": "Fixture Social Image Provider",
+      "status": "STOCK_PHOTO"
+    },
+    "overallStatus": "COMPLETED",
+    "createdAt": "2027-01-01T20:13:00.132Z",
+    "updatedAt": "2027-01-01T20:13:00.132Z"
   }
 ]
